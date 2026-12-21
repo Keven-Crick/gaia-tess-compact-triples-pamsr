@@ -1,0 +1,396 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{patterns}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=4pt}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\usepackage{seqsplit}
+\renewcommand{\bibfont}{\small}
+\setlength{\bibsep}{2pt plus 1pt}
+
+\newcommand{\tic}[1]{TIC~#1}
+\newcommand{\esinw}{e\sin\omega}
+\newcommand{\ecosw}{e\cos\omega}
+\newcommand{\hexsha}[1]{{\footnotesize\texttt{\seqsplit{#1}}}}
+
+\hypersetup{
+  pdftitle={Real-Sky ESA Gaia DR3 and NASA TESS Disambiguation of Unstudied Compact Hierarchical Triples with Minimum-Epoch Adaptive Follow-Up Scheduling},
+  pdfauthor={Keven Crick},
+  pdfkeywords={hierarchical triple stars, eclipsing binaries, Gaia DR3, TESS, eclipse timing variations, experimental design}
+}
+
+\title{Real-Sky ESA Gaia DR3 and NASA TESS Disambiguation of Unstudied Compact Hierarchical Triples with Minimum-Epoch Adaptive Follow-Up Scheduling}
+\author{Keven Crick\\[2pt]
+\small Independent Researcher \quad ORCID \href{https://orcid.org/0009-0005-1705-5205}{0009-0005-1705-5205} \quad \href{mailto:kevencrick@icloud.com}{kevencrick@icloud.com}}
+\date{\small Version 1.0.0 \textperiodcentered{} December 21, 2026\\
+DOI: \href{https://doi.org/10.5281/zenodo.25496927}{10.5281/zenodo.25496927} (Concept DOI: \href{https://doi.org/10.5281/zenodo.25496926}{10.5281/zenodo.25496926})\\
+Code and data: \url{https://github.com/Keven-Crick/gaia-tess-compact-triples-pamsr} \textperiodcentered{} License: Apache-2.0}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The Gaia DR3 non-single-star and eclipsing-binary catalogues list hundreds of systems in which a short-period eclipsing binary appears to orbit inside a longer astrometric or spectroscopic orbit, but most of these compact hierarchical triple candidates have no dedicated follow-up. We analyse four such candidates that a dated catalogue and literature search found unstudied, combining every public TESS light curve available at MAST with the sparse Gaia DR3 epoch photometry of the same sources. For \tic{331133895} the TESS inner period is $4.9673505$\,d, and the Gaia DR3 period of $9.89698$\,d is an aliasing artefact: three unflagged in-eclipse Gaia epochs span $262.999$ TESS half-cycles, which Gaia's sparse sampling folded as $66$ cycles, predicting the period ratio $2\cdot263/264$ to $0.00091\%$ of the observed value. Primary and secondary eclipse timings shift in lockstep (Pearson $r=0.949$ for adjacent pairs and $0.983$ for sector means), as expected for light-travel-time or dynamical perturbation by a third body, and the Gaia-implied inner eccentricity ($|\ecosw|\approx0.35$) is replaced by $\ecosw=(9.6\pm2.2)\times10^{-5}$ and $|\esinw|\le0.038$ (95\%, central eclipses). For \tic{8716152} two Gaia eclipses $761.709$\,d apart sit $75.4862$ TESS cycles apart, matching the eccentric eclipse spacing to $0.0005$\,cycles. For \tic{206461624} Gaia caught a single achromatic eclipse egress on 2017 April 14, whereas five TESS sectors with full phase coverage show none; we evaluate an outer-orbit eclipse and an inner-orbit nodal-precession hypothesis quantitatively and publish a SHA-256-sealed pre-registered prediction. Finally we cast follow-up planning as an exact minimum-epoch identification problem over finite hypothesis sets and compare it with greedy mutual-information, Bayesian D-optimal, uniform and random cadences; we also show that, in our model, RV plus Gaia DR4 cannot fix the inner sky-plane node of \tic{206461624}, while one interferometric epoch would. All analyses are pure-standard-library Python run on x86\_64 and aarch64 with identical digests. Priority is unassessed.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Compact hierarchical triples, in which a close binary is orbited by a third star on a period of months to a few years, are the systems in which three-body dynamics becomes directly observable on human timescales. The third body imprints light-travel-time and dynamical eclipse timing variations (ETVs) on the inner eclipsing binary \citep{rappaport2013,borkovits2015,borkovits2016}, and when the orbits are mutually inclined the inner orbital plane precesses, so that eclipses can appear, deepen, fade or switch off entirely within years \citep{kozai1962,lidov1962,naoz2016}. TESS \citep{ricker2015} has turned such systems from rare curiosities into a growing population \citep{borkovits2020a,borkovits2020b,mitnyan2024}.
+
+Gaia DR3 \citep{prusti2016,vallenari2023} adds an independent channel. Its non-single-star (NSS) pipeline fits astrometric and spectroscopic orbits \citep{halbwachs2023,arenou2023}, and its variability pipeline classifies eclipsing binaries from sparse epoch photometry \citep{mowlavi2023}. Sources with both an NSS orbit and an eclipsing-binary classification, with period ratios that make the configuration dynamically plausible, are natural compact-triple candidates; \citet{czavalinga2023} assembled a large list of them. Sparse Gaia sampling, however, makes the eclipsing-binary periods vulnerable to aliasing, and an incorrect inner period propagates into incorrect eccentricities, mass constraints and dynamical timescales.
+
+This paper takes four candidates that, in a dated search of ExoFOP-TESS, the NASA Exoplanet Archive, the TESS eclipsing-binary catalogue of \citet{prsa2022}, the Gaia-triple list of \citet{czavalinga2023}, arXiv and Crossref, had no dedicated photometric or spectroscopic study. It asks three questions. What do the full public TESS data say about each inner binary? Can the Gaia DR3 epoch photometry be reconciled with it exactly? And which follow-up observations would settle the remaining ambiguity at the lowest cost?
+
+\paragraph{Contributions.}
+\begin{enumerate}
+  \item An exact alias reconciliation for \tic{331133895} and \tic{8716152}: closed-form cycle counting explains the Gaia DR3 periods and the Gaia-derived eccentricity of \tic{331133895} as sampling artefacts (Section~\ref{sec:331}, Section~\ref{sec:8716}).
+  \item Lockstep primary and secondary ETVs for \tic{331133895}, and direct duration-ratio bounds on $\esinw$ that use the exact Keplerian relation $b_2=b_1(1+\esinw)/(1-\esinw)$ including its non-monotonic, two-branch preimage (Section~\ref{sec:ecc}).
+  \item For \tic{206461624}, an archival three-band Gaia eclipse egress set against a TESS non-detection with full phase coverage, two quantified physical hypotheses, and a SHA-256-sealed pre-registered prediction distributed verbatim with this paper (Section~\ref{sec:206}).
+  \item An exact minimum-epoch follow-up scheduler for finite hypothesis sets, a matched comparison with four standard experimental-design baselines, and a non-identifiability result for the inner sky-plane node of \tic{206461624} together with the single observation that removes it in our model (Section~\ref{sec:sched}).
+  \item A reproducible package: input URLs and SHA-256 values, pure-standard-library analysis code, verified outputs, dual-architecture receipts and a standard-library verifier (Section~\ref{sec:repro}).
+\end{enumerate}
+
+\paragraph{Scope.} We do not fit full photodynamical models, we have no new spectroscopy or high-resolution imaging, and the scheduler acts on finite, physically motivated discretizations of each system rather than continuous posteriors. The result for each target is a sharper statement of what the archival data imply and a concrete, falsifiable observing plan, not a solved orbit. Priority is unassessed.
+
+\section{Data}\label{sec:data}
+
+\paragraph{Targets.} Table~\ref{tab:targets} lists the four candidates. All have a Gaia DR3 NSS orbital solution and a Gaia DR3 eclipsing-binary classification. The fourth, \tic{208699271}, lies in a crowded field and has a single TESS sector; we carry it through the crowding audit and the scheduler but draw no photometric conclusion from it.
+
+\begin{table}[t]
+\centering
+\caption{Targets. $P_{\rm Gaia}$ is the Gaia DR3 eclipsing-binary period, $P_{\rm TESS}$ the inner period found here, $P_{\rm out}$ and $e_{\rm out}$ the Gaia DR3 NSS orbit. Distances follow from the Gaia DR3 parallax.}\label{tab:targets}
+\small
+\begin{tabular}{@{}lrrrrrrl@{}}
+\toprule
+TIC & Gaia DR3 source & $G$ & $P_{\rm Gaia}$ (d) & $P_{\rm TESS}$ (d) & $P_{\rm out}$ (d) & $e_{\rm out}$ & TESS sectors\\
+\midrule
+206461624 & 6818802263675415680 & 11.58 & 23.635 & no eclipse & 214.46 & 0.425 & 1, 28, 68, 92, 95\\
+331133895 & 6725857595183953536 & 12.47 & 9.89698 & 4.9673505 & 165.49 & 0.323 & 13, 66, 93, 104\\
+8716152 & 713937437065022464 & 12.84 & 27.78631 & 10.0907034 & 587.68 & 0.306 & 21, 48\\
+208699271 & 5867571293757941632 & 14.32 & 18.732 & not detected & 641.84 & 0.528 & 11\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{TESS light curves.} We retrieved twenty light-curve files from MAST on 2026 December 21: SPOC two-minute cadence \citep{jenkins2016}, TESS-SPOC full-frame-image products \citep{caldwell2020}, Quick-Look Pipeline products \citep{huang2020}, eleanor-lite products built on \citet{feinstein2019}, and a TESS--Gaia Light Curve product \citep{han2023}. Using several pipelines per sector gives an internal consistency check and, for crowded targets, a choice between aperture and PSF photometry.
+
+\paragraph{Gaia DR3 archival data.} For each source we retrieved the Gaia DR3 epoch photometry (G, BP and RP per field-of-view transit, with per-band rejection flags) through the Gaia archive DataLink service, the \texttt{vari\_summary} and \texttt{vari\_eclipsing\_binary} rows \citep{mowlavi2023}, the NSS two-body orbit \citep{halbwachs2023}, and all Gaia DR3 sources within 63\,arcsec (three TESS pixels) for the crowding audit.
+
+\paragraph{Pinning.} Raw inputs are not redistributed. The release lists every public retrieval URL together with the SHA-256 of the exact bytes analysed, and both analysis scripts refuse to run if an input tarball does not match its pinned hash (Section~\ref{sec:repro}).
+
+\section{Methods}\label{sec:methods}
+
+All analysis code is pure Python~3 using only the standard library, run as \texttt{python3 -B -u -E -s -S}. Floating-point results that enter the cross-architecture digest are quantized to $10^{-6}$ before hashing.
+
+\subsection{Eclipse detection and timing}
+Light curves are normalized per sector, isolated upper spikes are clipped (for eleanor-lite, fluxes above five times the median), and candidate dips are accepted as eclipses only if both ingress and egress are covered; dips truncated by a data gap or sector edge are rejected rather than modelled. Each accepted eclipse yields a mid-time, depth, full duration $T_{14}$ and full width at half depth (FWHM). Ephemerides are fitted separately to primaries and secondaries and jointly; the O$-$C residuals are the ETVs. Candidate periods are tested against half-period, double-period and missing-eclipse aliases using cycle occupancy and an odd--even depth test (Welch $t$). Periodograms of the Gaia epochs use Lomb--Scargle \citep{lomb1976,scargle1982} and phase-dispersion minimization \citep{stellingwerf1978}.
+
+\subsection{Alias arithmetic}\label{sec:alias}
+If a sparse survey observes eclipses at times $t_i$ of a binary with true period $P$, the separation $\Delta t_{ij}=t_j-t_i$ measured in half-cycles, $h_{ij}=2\Delta t_{ij}/P$, is close to an integer when the two epochs fall in the primary or secondary eclipse. A pipeline that assumes the epochs are the same eclipse type and fits an integer number $k$ of cycles across the outermost pair returns $P_{\rm alias}=\Delta t/k$, so that
+\begin{equation}
+\frac{P_{\rm alias}}{P}=\frac{h}{2k}.
+\label{eq:alias}
+\end{equation}
+We evaluate Eq.~\eqref{eq:alias} with the observed Gaia epochs and compare it with the catalogued Gaia period, check that intermediate epochs fold consistently, and bound how much of any residual could come from ETV phase drift over the Gaia baseline.
+
+\subsection{Eccentricity from eclipse spacing and durations}\label{sec:eccmethod}
+The phase separation $\Delta\phi$ of secondary from primary gives $\ecosw\approx(\pi/2)(\Delta\phi-1/2)$, and says nothing about $\esinw$. An orbit with $\Delta\phi=1/2$ is therefore not shown to be circular until $\esinw$ is bounded. For that we use the duration ratio. By Kepler's second law the sky-projected separations at the two conjunctions satisfy $r_2/r_1=u$ with
+\begin{equation}
+u=\frac{1+\esinw}{1-\esinw},\qquad b_2=b_1u,
+\end{equation}
+where $b_{1,2}$ are the impact parameters in units of the sum of the stellar radii. With $D\propto r\sqrt{1-b^2}$ the ratio of secondary to primary duration is
+\begin{equation}
+R(u;b_1)=\frac{D_2}{D_1}=u\,\frac{\sqrt{1-b_1^2u^2}}{\sqrt{1-b_1^2}},\qquad b_1u<1.
+\label{eq:ratio}
+\end{equation}
+For $b_1=0$, $R=u$ and the inversion is unique. For $b_1>0$, $R$ rises, peaks and falls to zero at grazing, so a measured ratio generally has two preimages: a local branch near $\esinw=0$ and a grazing branch. Squaring Eq.~\eqref{eq:ratio} gives the quadratic $b_1^2w^2-w+R^2(1-b_1^2)=0$ in $w=u^2$, which we solve in closed form. The slope at $u=1$ is $\partial R/\partial u=(1-2b_1^2)/(1-b_1^2)$, which vanishes at $b_1=1/\sqrt2$: near this impact parameter the two branches merge and the ratio constrains $\esinw$ only weakly. The code checks the analytic slope against a finite difference at each $b_1$ and the root residual of every inversion (largest residuals $7.6\times10^{-11}$ and $1.2\times10^{-15}$). We report intervals for $b_1\in\{0,0.3,0.5,0.7\}$, both branches, and the joint bound $e=\sqrt{(\ecosw)^2+(\esinw)^2}$. Confidence intervals for $R$ use analytical propagation and a bootstrap of $2000$ resamples driven by a 64-bit integer linear congruential generator, so that the resampling sequence is identical on every architecture.
+
+\subsection{Crowding audit}
+For every target we count Gaia DR3 neighbours within 21, 42 and 63\,arcsec and sum their flux relative to the target, $\sum_i 10^{-0.4(G_i-G_0)}$; we read the SPOC \texttt{CROWDSAP} and \texttt{FLFRCSAP} keywords where present and the TIC contamination ratio. In-eclipse flux-weighted centroid shifts are measured where centroid columns exist. Dilution rescales depths by $(1+c)$ for contamination ratio $c$ but does not move eclipse times, so timing results are unaffected.
+
+\subsection{Outer orbit and nodal precession}\label{sec:node}
+The Gaia DR3 NSS elements are converted to physical quantities with interval arithmetic: every quantity is enclosed by an outward-rounded interval on a dyadic grid of 112 fractional bits, and the outer mass ratio $q_{\rm out}$ is bracketed by solving the mass-function cubic on that grid. For a mutually inclined triple the quadrupole nodal precession period is
+\begin{equation}
+P_{\rm node}=\frac43\,\frac{P_{\rm out}^2}{P_{\rm in}}\,\frac{1+q_{\rm out}}{q_{\rm out}}\,\frac{(1-e_{\rm out}^2)^{3/2}}{|\cos i_{\rm mut}|},
+\label{eq:pnode}
+\end{equation}
+which we evaluate over the $1\sigma$ ranges of $q_{\rm out}$ and $e_{\rm out}$ and over $i_{\rm mut}\in[20^\circ,70^\circ]$ \citep{borkovits2015,naoz2016}. The inclination change required to leave the eclipsing band is estimated from the stellar radii and the inner semi-major axis.
+
+\subsection{Controls}
+The photometry analysis carries two positive and four negative controls: synthetic light curves with unequal (PC1) and equal (PC2) alternating eclipse depths must be classified correctly; real noise shifted to remove eclipses must give no detection (NC1, signal-to-noise below 8 and signal detection efficiency below 7.5); an injected 0.08-pixel centroid offset must fail vetting (NC2); and flipped hashes of either input tarball must be rejected (NC3, NC4). All six pass on both architectures (PC1 $|t|=122.3$; PC2 $|t|=0.97$, $p=0.33$; NC1 maximum SNR $5.99$ and SDE $3.32$; NC2 shift $0.083$\,px rejected).
+
+\section{Results: TIC 331133895}\label{sec:331}
+
+\paragraph{Inner period.} Four TESS sectors spanning $2546.5$\,d contain $17$ primary and $17$ secondary eclipses with bilateral coverage. The joint ephemeris gives $P_{\rm in}=4.9673505$\,d. Primary and secondary depths differ significantly (Welch $t=4.72$), which excludes the half-period alias, and every other alias candidate has lower cycle occupancy.
+
+\paragraph{The Gaia period is an alias.} Gaia DR3 lists $P_{\rm Gaia}=9.89698$\,d with a \texttt{TWOGAUSSIANS} model, from 36 unflagged G-band transits over $973.0$\,d. Three unflagged transits are in eclipse in all three bands, at Gaia times $t_1=1936.8859$, $t_2=2311.9346$ and $t_3=2590.0898$ (BJD$-2455197.5$), with $\Delta G=0.145$, $0.091$ and $0.138$\,mag; one further G-band dip at $2069.7263$ is flagged by Gaia and flat in BP and RP. Table~\ref{tab:alias} shows the arithmetic. The outer pair is separated by $653.2038$\,d $=262.999$ half-cycles at the TESS period, so $t_1$ is a primary and $t_3$ a secondary. Treating them as the same eclipse type over $k=66$ cycles gives $P_{\rm alias}=9.897028$\,d, within $5\times10^{-5}$\,d of the catalogue value, and Eq.~\eqref{eq:alias} predicts $P_{\rm Gaia}/P_{\rm TESS}=263/132=2\cdot263/264=1.992424$ against the observed $1.992406$, a fractional difference of $0.00091\%$. In absolute terms the predicted period offset $2P_{\rm TESS}-P_{\rm Gaia}$ is $54.19$\,min and the observed one $54.32$\,min. The intermediate epoch $t_2$ lies $151.006$ half-cycles after $t_1$, another secondary, and folds at phase $0.895$ under $P_{\rm Gaia}$; this is what places a spurious "secondary" away from phase $1/2$ in the Gaia model, from which Gaia's eclipse phases imply $|\ecosw|\approx0.355$. The TESS spacing instead gives $\Delta\phi=0.500061$.
+
+Two further checks support the alias interpretation. The Gaia window function around 10\,d has a FWHM of $0.093$\,d, close to $P^2/T=0.101$\,d, so $9.897$\,d and $2P_{\rm TESS}=9.9347$\,d are separated by less than half a window width and cannot be distinguished by the Gaia sampling alone. The corresponding beat period, $2607$\,d, is $2.7$ times longer than the Gaia baseline. In addition, the TESS ETVs could shift the Gaia epochs, but the largest phase drift consistent with the observed ETV amplitude over the Gaia baseline is $0.448$\,min, $0.82\%$ of the $54.3$\,min offset.
+
+\begin{table}[t]
+\centering
+\caption{Alias reconciliation for \tic{331133895}. Gaia times are BJD$-2455197.5$.}\label{tab:alias}
+\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Quantity & Value\\
+\midrule
+Outermost in-eclipse Gaia epochs $t_1$, $t_3$ & $1936.885932$, $2590.089780$\\
+Separation $\Delta t_{13}$ & $653.203848$\,d\\
+Half-cycles at $P_{\rm TESS}=4.9673505$\,d & $262.9989$ (primary $\to$ secondary)\\
+Integer Gaia cycles $k$ & $66$\\
+$P_{\rm alias}=\Delta t_{13}/k$ & $9.897028$\,d\\
+Catalogue $P_{\rm Gaia}$ & $9.89698$\,d\\
+Predicted / observed $P_{\rm Gaia}/P_{\rm TESS}$ & $1.992424$ / $1.992406$ ($0.00091\%$)\\
+Predicted / observed $2P_{\rm TESS}-P_{\rm Gaia}$ & $54.189$ / $54.319$\,min\\
+Phase of $t_2$ under $P_{\rm Gaia}$ & $0.895$\\
+Gaia window FWHM near 10\,d; $P^2/T$ & $0.0931$\,d; $0.1012$\,d\\
+ETV drift bound over Gaia baseline & $0.448$\,min ($0.82\%$ of offset)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Lockstep ETVs.} The joint ephemeris leaves O$-$C residuals with a peak-to-peak of $29.6$\,min and an rms of $8.4$\,min. The primary and secondary residuals move together (Figure~\ref{fig:etv}): Pearson $r=0.949$ over 17 adjacent primary--secondary pairs and $r=0.983$ over the four sector means, with a mean absolute primary-minus-secondary difference of $4.1$\,min. Apsidal motion would drive primaries and secondaries in opposite directions, and our fit of the phase separation across sectors finds no drift ($d\Delta\phi/dt=(1.7\pm26)\times10^{-6}$\,yr$^{-1}$). Common-mode shifts are the signature of a light-travel-time effect or of dynamical perturbation by a third body. For the Gaia outer orbit ($P_{\rm out}=165.49$\,d) the light-travel-time semi-amplitude is $3.2$--$4.3$\,min and the dynamical ETV scale at the true inner period is $6.8$--$10.4$\,min; the observed amplitude is of the same order as their combination. Four sectors cannot resolve a $165$-d signal, so we do not fit an ETV model; the observation is that the timing residuals are common-mode and of the expected size.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.78\linewidth,height=5.2cm,xlabel={TESS sector},ylabel={Mean O$-$C (min)},xtick={13,66,93,104},ymin=-18,ymax=16,legend pos=north west,legend style={font=\footnotesize,draw=none,fill=none},grid=major,grid style={gray!25},tick label style={font=\footnotesize},label style={font=\small}]
+\addplot[black,mark=*,thick] coordinates {(13,2.717) (66,-10.931) (93,12.897) (104,1.046)};
+\addlegendentry{primary eclipses}
+\addplot[gray,mark=square*,thick,dashed] coordinates {(13,2.620) (66,-14.944) (93,8.784) (104,-1.849)};
+\addlegendentry{secondary eclipses}
+\end{axis}
+\end{tikzpicture}
+\caption{Sector-mean eclipse timing residuals of \tic{331133895} against the joint linear ephemeris. Primary and secondary residuals move together ($r=0.983$ over sector means, $r=0.949$ over 17 adjacent pairs), as expected for light-travel-time or dynamical perturbation rather than apsidal motion.}\label{fig:etv}
+\end{figure}
+
+\paragraph{Crowding.} The field is crowded: 33 Gaia sources lie within 21\,arcsec and 385 within 63\,arcsec, with summed relative fluxes $0.28$ and $3.20$, and the TIC contamination ratio is $0.756$. The in-eclipse centroid shift reaches $0.073$\,px (centroid SNR $60$), so the centroid test fails. Two independent facts locate the eclipses on the target nonetheless. The nearest TIC neighbour (16\,arcsec, $T=13.74$) could contribute at most a $0.097$ fractional depth in the aperture, below the observed $0.178$; and Gaia, which resolves all neighbours, sees the eclipses in the epoch photometry of the target source itself. Correcting for dilution gives intrinsic depths near $0.31$ and $0.28$; the timing results do not depend on this correction.
+
+\section{Results: eccentricity from durations}\label{sec:ecc}
+
+Table~\ref{tab:ecc} collects the duration-ratio results, and Figure~\ref{fig:ratio} shows Eq.~\eqref{eq:ratio} for the four impact parameters. For \tic{331133895} the spacing gives $\ecosw=(9.6\pm2.2)\times10^{-5}$. With central eclipses ($b_1=0$) the $T_{14}$ ratio $0.968$ bounds $|\esinw|\le0.038$ and the FWHM ratio $0.979$ bounds $|\esinw|\le0.022$ (95\%). The local-branch bound grows slowly with $b_1$ (FWHM: $0.027$ at $b_1=0.3$, $0.035$ at $0.5$), but for $b_1=0.3$ and $0.5$ a separate grazing branch is also consistent with the data, allowing $\esinw$ up to $0.52$ and $0.28$ respectively. At $b_1=0.7$, near the turning point, the two branches merge and the 95\% interval becomes $[-0.087,0.072]$. A small eccentricity is therefore the natural reading but not a certainty: excluding the grazing branch needs an independent impact-parameter constraint, which a light-curve model or a single radial-velocity orbit would supply.
+
+For \tic{8716152}, with four primaries and five secondaries, the spacing gives $\ecosw=-0.0209$, so $e\ge0.021$. The two duration metrics disagree mildly: $T_{14}$ gives $R=1.013$ and $e\le0.037$, while FWHM gives $R=0.924$ and $e\le0.083$ (95\%, $b_1=0$). Neither primary-versus-secondary difference is significant (Welch $p=0.72$ and $0.18$), and the secondary FWHM scatter is more than five times the primary scatter, so we regard the FWHM result as less reliable and quote the conservative range $0.021\le e\lesssim0.08$.
+
+\begin{table}[t]
+\centering
+\caption{Eccentricity constraints from eclipse spacing and duration ratios. Upper bounds are 95\% and assume $b_1=0$ unless noted.}\label{tab:ecc}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+ & \tic{331133895} & \tic{8716152}\\
+\midrule
+Eclipses (primary / secondary) & 17 / 17 & 4 / 5\\
+$\Delta\phi$ & $0.500061$ & $0.486699$\\
+$\ecosw$ & $(9.6\pm2.2)\times10^{-5}$ & $-0.0209$\\
+$D_2/D_1$ from $T_{14}$ [95\% CI] & $0.968$ [$0.918$, $1.000$] & $1.013$ [$0.967$, $1.080$]\\
+$D_2/D_1$ from FWHM [95\% CI] & $0.979$ [$0.952$, $1.003$] & $0.924$ [$0.838$, $0.998$]\\
+$|\esinw|$, $T_{14}$ / FWHM & $\le0.038$ / $\le0.022$ & $\le0.030$ / $\le0.080$\\
+Joint $e$, $T_{14}$ / FWHM & $\le0.038$ / $\le0.022$ & $\le0.037$ / $\le0.083$\\
+FWHM local branch, $b_1=0.3$ / $0.5$ & $\le0.027$ / $\le0.035$ & ---\\
+FWHM grazing branch, $b_1=0.3$ / $0.5$ & up to $0.523$ / $0.278$ & ---\\
+FWHM, $b_1=0.7$ (branches merged) & $[-0.087,0.072]$ & ---\\
+Gaia DR3 implied $\ecosw$ & $0.355$ (alias) & ---\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.8\linewidth,height=6cm,xlabel={$e\sin\omega$},ylabel={$D_2/D_1$},xmin=-0.1,xmax=0.6,ymin=0.5,ymax=1.9,legend pos=north west,legend style={font=\footnotesize,draw=none,fill=none},grid=major,grid style={gray!25},tick label style={font=\footnotesize},label style={font=\small},samples=240]
+\fill[gray!25] (axis cs:-0.1,0.951813) rectangle (axis cs:0.6,1.002623);
+\addplot[black,thick,domain=-0.1:0.6] {(1+x)/(1-x)};
+\addlegendentry{$b_1=0$}
+\addplot[black,dashed,thick,domain=-0.1:0.5385] {((1+x)/(1-x))*sqrt(max(0,1-0.09*((1+x)/(1-x))^2))/sqrt(1-0.09)};
+\addlegendentry{$b_1=0.3$}
+\addplot[gray,thick,domain=-0.1:0.3333] {((1+x)/(1-x))*sqrt(max(0,1-0.25*((1+x)/(1-x))^2))/sqrt(1-0.25)};
+\addlegendentry{$b_1=0.5$}
+\addplot[gray,dotted,very thick,domain=-0.1:0.1764] {((1+x)/(1-x))*sqrt(max(0,1-0.49*((1+x)/(1-x))^2))/sqrt(1-0.49)};
+\addlegendentry{$b_1=0.7$}
+\end{axis}
+\end{tikzpicture}
+\caption{Duration ratio $D_2/D_1$ as a function of $e\sin\omega$ (Eq.~\ref{eq:ratio}) for four primary impact parameters. The shaded band is the 95\% bootstrap interval of the FWHM ratio for \tic{331133895}. For $b_1>0$ each curve crosses the band twice, once near $e\sin\omega=0$ and once on the grazing branch; at $b_1=0.7$ the curve is nearly flat near zero and the two crossings merge.}\label{fig:ratio}
+\end{figure}
+
+\section{Results: TIC 8716152}\label{sec:8716}
+
+TESS-SPOC and QLP light curves from Sectors 21 and 48 give $P_{\rm in}=10.0907034$\,d and an eccentric eclipse spacing $\Delta\phi=0.486699$. The ETVs are small (peak-to-peak $5.3$\,min, rms $1.6$\,min) over the two sectors, as expected for a long outer orbit ($P_{\rm out}=587.7$\,d, $P_{\rm out}/P_{\rm in}=58.2$). Gaia DR3 lists $P_{\rm Gaia}=27.78631$\,d. Among 62 unflagged Gaia transits exactly two are in eclipse: $t_1=1902.5296$ ($\Delta G=0.236$\,mag) and $t_2=2664.2384$ ($\Delta G=0.060$\,mag). Their separation of $761.70886$\,d is $75.4862$ TESS cycles, whose fractional part matches the TESS spacing $\Delta\phi=0.486699$ to $0.0005$\,cycles ($7.3$\,min): Gaia saw one primary and one secondary eclipse. At the Gaia period the same separation is $27.413$ cycles. The field is uncrowded (no Gaia neighbour within 42\,arcsec, contamination ratio $0.008$), and the centroid test passes (maximum shift $0.005$\,px).
+
+\section{Results: TIC 206461624}\label{sec:206}
+
+\paragraph{One Gaia eclipse, no TESS eclipses.} Gaia DR3 classifies \tic{206461624} as an eclipsing binary with $P=23.635$\,d and a $0.30$\,mag eclipse, and fits an \texttt{AstroSpectroSB1} orbit with $P_{\rm out}=214.46\pm0.85$\,d and $e_{\rm out}=0.425$, from which our interval inversion gives $i_{\rm out}\in[82.3^\circ,99.4^\circ]$. The 27 Gaia transits contain a single eclipse event: two consecutive transits 4.23\,h apart on 2017 April 14 show $\Delta G=+0.293\to+0.166$, $\Delta{\rm BP}=+0.302\to+0.164$ and $\Delta{\rm RP}=+0.284\to+0.162$\,mag, each at signal-to-noise above 50, with $|\Delta({\rm BP}-{\rm RP})|\le0.019$\,mag. A simultaneous, achromatic brightening in three independent bands is the signature of an eclipse egress, not a single-point artefact. With one event the Gaia eclipsing-binary period is not constrained by the eclipses themselves.
+
+Five TESS sectors between 2018 and 2025 (Sectors 1, 28, 68, 92, 95; up to three pipelines per sector) cover all phases of both $23.635$\,d and $11.817$\,d (the latter in case the two eclipses are equal) and contain no eclipse that survives coverage and centroid vetting. The $3\sigma$ upper limit on the depth of a single 6-h dip is $0.037$--$0.057\%$ per sector, about 500 times smaller than the $24\%$ flux drop of the Gaia eclipse. Something changed between 2017 April and 2018 July, or the Gaia eclipse was not produced by a $23.6$-d inner binary at all. We consider two hypotheses (Figure~\ref{fig:timeline}).
+
+\paragraph{Hypothesis A: an eclipse in the outer orbit.} If the outer orbit is close to edge-on ($i_{\rm out}=90.77^\circ$ at the catalogue value), the outer companion can eclipse the inner pair at conjunction. At the time of the Gaia event the argument of latitude was $u=\omega+\nu=263.0^\circ$, with a $1\sigma$ range $[253.5^\circ,272.5^\circ]$ that includes the $270^\circ$ conjunction ($0.73\sigma$ away). The egress slope of $0.030$\,mag\,h$^{-1}$ implies a total duration of about 18--26\,h, compared with 25.5--29.5\,h predicted for a central to moderately grazing eclipse near apastron. Propagating the outer ephemeris, none of the outer conjunctions between 2017 and 2028 falls inside any of the five TESS sectors; the closest misses are 10 to 31 days. Hypothesis A therefore explains both the Gaia event and the TESS silence without any change in the system.
+
+\paragraph{Hypothesis B: nodal precession switched the inner eclipses off.} If instead a $23.6$-d inner binary was eclipsing in 2017, the outer body could have precessed its orbit out of the eclipsing band within the $1.28$\,yr before TESS Sector~1. With the $1\sigma$ ranges $q_{\rm out}\in[0.349,0.645]$ and $e_{\rm out}\in[0.369,0.481]$ and $i_{\rm mut}\in[20^\circ,70^\circ]$, Eq.~\eqref{eq:pnode} gives $P_{\rm node}=13.0$--$64.5$\,yr ($22.5$\,yr at $45^\circ$). Leaving a grazing band of half-width $3.3^\circ$ in $1.28$\,yr requires $|di_{\rm in}/dt|\ge2.6^\circ$\,yr$^{-1}$, within the quadrupole maximum of $5.2$--$14.7^\circ$\,yr$^{-1}$. If eclipses return after about half a nodal cycle, the raw window is $2023.8$--$2049.5$; flat TESS photometry through Sector~95 (2025.6) removes the early part, leaving an effective window of $2025.7$--$2049.5$. For the $11.817$-d alternative the precession is slower ($P_{\rm node}=26$--$129$\,yr) and the window is $2030.3$--$2081.8$. A close analogue has just been reported: \citet{duan2026} found that the 12.35-d eclipsing pair in Gaia DR3 3430035374498386432 stopped eclipsing between 2021 and 2023 and attribute this to nodal precession with a 49 or 53\,yr period, predicting a return near 2039 or 2049. Their joint dynamical fit also leaves two orientations of the inner node with undetermined relative probability, the same degeneracy that our scheduler formalizes in Section~\ref{sec:sky}.
+
+\paragraph{Discriminating the hypotheses.} A single high-resolution spectrum decides between them. Hypothesis B requires a short-period inner binary, which would show double-lined splitting with $K_1+K_2\gtrsim30$\,km\,s$^{-1}$, or velocity changes far above the outer semi-amplitude ($\sim14$\,km\,s$^{-1}$) between two epochs 2--6 days apart. Hypothesis A predicts an eclipse of $0.25$--$0.45$\,mag lasting $18$--$28$\,h in each apastron conjunction window; the pre-registered falsifier is continuous photometry through a $1\sigma$ window with no eclipse deeper than $0.10$\,mag. Because a $1\sigma$ window misses the true conjunction about a third of the time, one empty window weakens Hypothesis A and two or more empty windows make it untenable.
+
+\paragraph{Pre-registration.} Before any follow-up we sealed these predictions in the file\\
+\nolinkurl{PRE_REGISTERED_PREDICTION_TIC206461624.json}\\
+(time stamp 2026-12-21 11:30 UTC), with SHA-256\\
+\hexsha{5180e16ba064a414151a2b9b6f6aa6cf37214b7391c4941946103700b5199ffe}.\\
+The file lists, for Hypothesis A, the apastron and periastron conjunction windows from 2026 to 2029 with propagated $1\sigma$ widths of 13--19\,d, and for Hypothesis B the nodal periods and the effective return window $[2025.7, 2049.5]$; it also keeps the raw window, including the 2023.8 start that TESS has already excluded, so that the reasoning is visible. Windows that closed before the time stamp (2026 February, June and September) are retrodictions and are not counted as tests; the forward windows begin with the periastron conjunction centred on 2027 January~5 (whose $1\sigma$ window opened two days before the time stamp) and the apastron conjunction centred on 2027 April~8. The analysis code regenerates the file byte for byte, and the verifier checks its hash.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=0.38cm,y=0.5cm,font=\footnotesize]
+\draw[->] (0,0) -- (37.5,0) node[right]{year};
+\foreach \y in {2014,2018,2022,2026,2030,2034,2038,2042,2046,2050}{\draw (\y-2014,0.15) -- (\y-2014,-0.15) node[below]{\y};}
+\fill[gray!30] (0.56,0.6) rectangle (3.4,1.2);
+\node at (1.75,1.5) {Gaia};
+\draw[black,very thick] (3.28,0.3) -- (3.28,2.3) node[above]{2017 Apr 14 egress};
+\foreach \s in {4.56,6.58,9.57,11.35,11.57}{\fill[black] (\s,0.25) rectangle ++(0.09,0.6);}
+\node[anchor=west] at (4.3,-1.25) {TESS S1, 28, 68, 92, 95 (dark ticks above axis): no eclipse};
+\draw[black,thick] (12.97,3.2) -- (12.97,-0.3);
+\node[anchor=south] at (12.97,3.2) {pre-registration 2026 Dec 21};
+\foreach \c in {13.01,13.27,13.59,13.85,14.18,14.44,14.77,15.03}{\draw[black,thick] (\c,0.35) -- (\c,1.0);}
+\node[anchor=west] at (15.3,0.75) {A: forward conjunction windows 2027--2029};
+\fill[gray!45] (11.7,-2.3) rectangle (35.5,-1.9);
+\node[anchor=west] at (11.7,-2.75) {B ($P_{\rm in}=23.6$\,d): return window 2025.7--2049.5};
+\fill[gray!20] (16.3,-3.7) rectangle (36.0,-3.3);
+\draw[->,gray] (36.0,-3.5) -- (37.2,-3.5);
+\node[anchor=west] at (16.3,-4.15) {B ($P_{\rm in}=11.8$\,d): 2030.3--2081.8};
+\end{tikzpicture}
+\caption{Timeline for \tic{206461624}: the Gaia DR3 observing interval and the 2017 eclipse egress, the five TESS sectors without eclipses, the pre-registration date, the forward outer-conjunction windows of Hypothesis A, and the effective eclipse-return windows of Hypothesis B for both candidate inner periods.}\label{fig:timeline}
+\end{figure}
+
+\section{Crowding summary and TIC 208699271}\label{sec:crowd}
+
+Table~\ref{tab:crowd} summarizes the crowding audit. \tic{206461624} and \tic{8716152} are clean. \tic{331133895} is crowded but its eclipses are located on the target by the Gaia epoch photometry (Section~\ref{sec:331}). \tic{208699271} is the faintest and most crowded target, with 25 Gaia sources within 21\,arcsec contributing $0.64$ of the target flux and 236 within 63\,arcsec contributing $7.3$; its single TESS sector covers $71\%$ of the $18.73$-d Gaia phase and contains no confirmed eclipse. We draw no photometric conclusion for it and include it in the scheduler only as an archival-only test case.
+
+\begin{table}[t]
+\centering
+\caption{Crowding audit: Gaia DR3 neighbour counts and summed flux relative to the target within one, two and three TESS pixels, TIC contamination ratio $c$, and in-eclipse centroid test.}\label{tab:crowd}
+\small
+\begin{tabular}{@{}lrrrrrl@{}}
+\toprule
+TIC & $N_{21''}$ & $N_{42''}$ & $N_{63''}$ & $\Sigma F_{21''}$ / $\Sigma F_{63''}$ & $c$ & Centroid test\\
+\midrule
+206461624 & 2 & 3 & 7 & 0.0015 / 0.0073 & 0.004 & no eclipses to test\\
+331133895 & 33 & 167 & 385 & 0.277 / 3.200 & 0.756 & fails (0.073\,px)\\
+8716152 & 0 & 0 & 1 & 0 / 0.085 & 0.008 & passes (0.005\,px)\\
+208699271 & 25 & 95 & 236 & 0.636 / 7.340 & --- & passes (0.057\,px)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Minimum-epoch follow-up scheduling}\label{sec:sched}
+
+\subsection{Formulation}
+For each target we define a finite set $X$ of physically distinct hypotheses consistent with the archival data. For \tic{206461624} these are eclipse cessation with prograde or retrograde mutual inclination at $P_{\rm in}=23.6$\,d, cessation at $11.8$\,d, a Gaia eclipsing-binary artefact around a single-lined binary, a substellar or low-amplitude inner companion, and a background contaminant. For \tic{331133895} they are a luminous main-sequence tertiary (coplanar, inclined with Kozai--Lidov cycles, or retrograde), a luminous subgiant tertiary with strong dilution, and a dark white-dwarf (coplanar or retrograde) or neutron-star tertiary. The sets have six, seven, four and four members for \tic{206461624}, \tic{331133895}, \tic{8716152} and \tic{208699271}. Each hypothesis fixes masses, orbits and light fractions anchored to the Gaia DR3 solution, the TIC parameters and the TESS findings.
+
+A candidate observation $e$ is an instrument, a time and a cost: high-resolution radial velocity (cost 3), a Gaia DR4 epoch-astrometry amplitude (cost 2), a TESS timing or eclipse-depth baseline (cost 1), or an interferometric epoch (cost 5). A forward model gives the expected observable $\mu_e(x)$ for every hypothesis and a noise level $\sigma_e$. Observations are reduced to binary probes: a probe is certified if a single threshold places every hypothesis at least $k\sigma_e$ from it, with $k=3$ and no dead band, so that its outcome is a deterministic function of the hypothesis. Timestamps are unique per instrument and at least 2.95\,d apart; seasonal observability uses solar elongation and airmass limits for one southern and one northern site.
+
+The task is to identify the true hypothesis with zero error. A non-adaptive plan is a fixed set of probes whose joint outcomes distinguish all hypotheses; an adaptive plan is a decision tree that chooses each probe after seeing the previous outcomes. We compute, by exhaustive search over certified probes, the minimum worst-case number of epochs $b^*$ and the minimum worst-case cost for both kinds of plan, and the expected cost of the cost-optimal adaptive tree under a uniform prior. If two hypotheses produce the same outcome on every certified probe, no plan of any length separates them. The relevant object is the confusion graph $G$ on $X$, with an edge between hypotheses that no certified probe separates. Because indistinguishability is an equivalence relation, $G$ is a union of cliques and its chromatic number $\chi(G)$ equals the size of the largest indistinguishable class; the system is resolvable exactly when $\chi(G)=1$, and otherwise at least $\lceil\log_2\chi(G)\rceil$ bits about the hypothesis remain unknown after any schedule. This is the worst-case zero-error picture of \citet{witsenhausen1976} specialized to a finite experiment, and the same minimum-state-retention reasoning formalized in our companion release \citep{crick2026sharedbus}.
+
+\subsection{Baselines}
+We compare with four standard design strategies, all using the same candidate observations, costs and certification threshold: greedy Bayesian mutual information, both adaptive (choose the probe with the largest expected information gain given the current posterior) and non-adaptive; Bayesian D-optimal design in the sense of \citet{chaloner1995}, both with the hypothesis-averaged Fisher information and with the Fisher information of the mean model, adding epochs greedily until all hypotheses are separated; a uniform phase cadence; and a random phase cadence over 200 seeds. The minimum trace of the probe Fisher information is positive for every target ($1.83$, $60.05$, $29.14$ and $9.76$), so the D-optimal baselines are well defined.
+
+\subsection{Results}
+Table~\ref{tab:sched} lists worst-case epochs and cost for each method, and Figure~\ref{fig:sched} shows the worst-case costs. Two caveats frame the comparison. The exact solver is optimal for this objective by construction, so the baselines cannot do better on it; the table measures how far standard heuristics are from the optimum on zero-error identification over these finite sets, not a test against real outcomes. And all numbers are model-based plans; no follow-up observation has been made.
+
+Within those limits the pattern is consistent. Adaptivity helps on three targets: the optimal tree needs one epoch fewer than the optimal fixed plan in the worst case for \tic{206461624} (3 versus 4, cost 9 versus 11), \tic{331133895} (3 versus 4, cost 4 versus 5) and \tic{8716152} (2 versus 3, cost 4 versus 5), and ties for \tic{208699271} (2 and cost 4). Greedy mutual information comes close for \tic{206461624} (expected cost $7.67$ against the optimal $7.50$, equal worst case) but is costlier for the other three targets (expected $5.29$ against $3.71$, and $5.0$ against $3.0$ twice). For \tic{208699271} the greedy adaptive tree is costlier than the optimal fixed plan, which shows that a myopic adaptive rule can lose to a well-chosen fixed set. The D-optimal designs, which maximize parameter information rather than discrimination, need between 1.5 and nearly 5 times the optimal worst-case cost, and the uniform and random cadences need 2 to 4 times it.
+
+\begin{table}[t]
+\centering
+\caption{Follow-up plans: worst-case number of epochs / worst-case cost to identify the hypothesis with zero error. ``E'' gives expected cost under a uniform prior for adaptive methods. Random: median over 200 seeds.}\label{tab:sched}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Method & \tic{206461624} & \tic{331133895} & \tic{8716152} & \tic{208699271}\\
+\midrule
+Hypotheses & 6 & 7 & 4 & 4\\
+Exact adaptive (E) & 3 / 9 (7.50) & 3 / 4 (3.71) & 2 / 4 (3.00) & 2 / 4 (3.00)\\
+Exact non-adaptive & 4 / 11 & 4 / 5 & 3 / 5 & 2 / 4\\
+Greedy MI adaptive (E) & 3 / 9 (7.67) & 3 / 6 (5.29) & 3 / 6 (5.00) & 2 / 6 (5.00)\\
+Greedy MI non-adaptive & 4 / 11 & 4 / 7 & 3 / 6 & 2 / 4\\
+D-optimal, averaged FIM & 9 / 26 & 8 / 19 & 3 / 6 & 3 / 6\\
+D-optimal, mean-model FIM & 8 / 23 & 8 / 19 & 4 / 9 & 3 / 6\\
+Uniform cadence & 6 / 17 & 7 / 16 & 4 / 9 & 4 / 10\\
+Random cadence (median) & 9 / 25 & 7 / 14 & 4 / 9 & 4 / 9\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[ybar,width=0.95\linewidth,height=5.6cm,bar width=4pt,ylabel={Worst-case cost},symbolic x coords={T206,T331,T8716,T2086},xtick=data,xticklabels={TIC 206461624,TIC 331133895,TIC 8716152,TIC 208699271},ymin=0,ymax=29,enlarge x limits=0.15,legend style={font=\footnotesize,at={(0.5,1.03)},anchor=south,legend columns=4,draw=none,/tikz/every odd column/.append style={column sep=0.3em},/tikz/every even column/.append style={column sep=1.4em}},legend image code/.code={\draw[#1] (0cm,-0.08cm) rectangle (0.3cm,0.14cm);},tick label style={font=\footnotesize},label style={font=\small}]
+\addplot[draw=black,fill=black] coordinates {(T206,9) (T331,4) (T8716,4) (T2086,4)};
+\addplot[draw=black,fill=gray!70] coordinates {(T206,11) (T331,5) (T8716,5) (T2086,4)};
+\addplot[draw=black,fill=gray!40] coordinates {(T206,9) (T331,6) (T8716,6) (T2086,6)};
+\addplot[draw=black,fill=white] coordinates {(T206,11) (T331,7) (T8716,6) (T2086,4)};
+\addplot[draw=black,pattern=north east lines] coordinates {(T206,26) (T331,19) (T8716,6) (T2086,6)};
+\addplot[draw=black,fill=gray!15] coordinates {(T206,17) (T331,16) (T8716,9) (T2086,10)};
+\addplot[draw=black,pattern=dots] coordinates {(T206,25) (T331,14) (T8716,9) (T2086,9)};
+\legend{exact adaptive,exact fixed,greedy MI adaptive,greedy MI fixed,D-optimal,uniform,random (median)}
+\end{axis}
+\end{tikzpicture}
+\caption{Worst-case follow-up cost to identify the hypothesis with zero error, by method and target (values from Table~\ref{tab:sched}). The exact solver is optimal for this objective by construction; the figure shows the gap left by standard heuristics.}\label{fig:sched}
+\end{figure}
+
+\subsection{The inner sky-plane node of TIC 206461624}\label{sec:sky}
+The mutual inclination is fixed by $\cos i_{\rm mut}=\cos i_{\rm in}\cos i_{\rm out}+\sin i_{\rm in}\sin i_{\rm out}\cos(\Omega_{\rm in}-\Omega_{\rm out})$. Gaia DR4 astrometry and radial velocities can determine the outer orbit in three dimensions, but radial velocities do not depend on the inner node $\Omega_{\rm in}$ at all, and the inner photocentre wobble ($0.046$\,mas for \tic{206461624}) is far below Gaia's reach. To test whether this matters for scheduling we constructed a matched pair of hypotheses that differ only in orientation: identical inner and outer periods, masses, eccentricities and light fractions ($P_{\rm in}=23.635$\,d, $M_{12}=1.75\,M_\odot$, $q_{\rm in}=0.88$, $e_{\rm in}=0.04$, $P_{\rm out}=214.465$\,d, $q_{\rm out}=0.48$, $e_{\rm out}=0.425$, third light $0.08$, non-eclipsing $i_{\rm in}=74^\circ$), with $i_{\rm mut}=50^\circ$ (prograde) or $130^\circ$ (retrograde), the inner nodes being $180^\circ$ apart.
+
+\paragraph{Non-identifiability without interferometry.} Across all ten candidate epochs, even with radial-velocity precision of $0.1$\,km\,s$^{-1}$ and Gaia DR4 precision of $0.05$\,mas, the largest separation between the two hypotheses is $0.24\sigma$ in velocity and exactly zero in astrometry. No probe is certified, $\chi(G)=2$, and no schedule using these instruments distinguishes the pair. In the edge-on limit $i_{\rm in}=90^\circ$ the velocity difference vanishes identically. This matches the unresolved two-orientation degeneracy reported for a similar system by \citet{duan2026}.
+
+\paragraph{One interferometric epoch resolves it.} The inner binary of \tic{206461624} subtends $a_{\rm in}=0.587$\,mas at the Gaia distance of $331$\,pc. If an interferometer such as VLTI/GRAVITY \citep{gravity2017} or CHARA \citep{tenbrummelaar2005} measured the inner separation projected onto the outer line of nodes with an uncertainty of $0.05$\,mas, the two hypotheses would predict $+0.382$ and $-0.382$\,mas, a $15.3\sigma$ difference. Adding this single observation (cost 5) makes $\chi(G)=1$, and the optimal adaptive and fixed plans both consist of that one epoch. The $0.05$\,mas precision is an assumption about a sub-milliarcsecond binary near or below the resolution of current baselines, and we have not established that it is achievable for this target; the result says which kind of measurement is needed, not that it is easy.
+
+\section{Reproducibility and verification}\label{sec:repro}
+
+\paragraph{Dual-architecture runs.} Each analysis script was run once in full mode on an x86\_64 host and once on an aarch64 host against the byte-pinned inputs. Both runs of each script completed with all controls passing and produced the same cross-architecture digest (photometry: \texttt{6bfbb1a8}\ldots; scheduler: \texttt{c49cc578}\ldots; full values in the release). Integer-quantized hashing makes the digest independent of the last bits of floating-point formatting.
+
+\paragraph{Released code.} The scripts in \texttt{src/} are the executed scripts with internal labels removed from comments, docstrings, report titles, three result-key names, default file names and two identifiers. Their abstract syntax trees are identical to those of the executed scripts once string constants are blanked and the two identifiers are mapped, so no computation changed. Because key names enter the digest, the released scripts produce different digests (\texttt{1178903b}\ldots{} and \texttt{31159110}\ldots); we derived these from the archived outputs rather than by re-running. Both scripts also have a fast \texttt{mode=toy} self-test on synthetic data.
+
+\paragraph{Verifier.} \texttt{repro/verify\_all.py} uses only the standard library and does not re-run the analysis. It checks every file against \texttt{SHA256SUMS}; checks the hash of the pre-registered prediction, that regenerating it from the verified output reproduces the sealed bytes, and that its Hypothesis~B window is $[2025.7, 2049.5]$; checks both architecture receipts; recomputes both digests from the distributed outputs with the digest functions of the released scripts; checks that all 58 numbers quoted in this paper are present at their stated locations in the outputs; and requires five negative controls (including an edit restoring the stale 2023.8 window start) to be caught.
+
+\section{Related work}\label{sec:related}
+
+Systematic searches for compact triples began with Kepler ETVs \citep{rappaport2013,borkovits2015,borkovits2016} and continued with TESS, which has yielded compact and triply eclipsing triples \citep{borkovits2020a,borkovits2020b} and ETV studies of candidates in the continuous viewing zone \citep{mitnyan2024}. \citet{czavalinga2023} selected compact-triple candidates from Gaia DR3 NSS solutions combined with eclipsing-binary classifications; our targets were not among the systems with published follow-up that our search found, and we do not know whether they appear in other unpublished lists. The Gaia DR3 inputs are described by \citet{mowlavi2023} for the eclipsing-binary catalogue, \citet{halbwachs2023} for astrometric binary processing and \citet{arenou2023} for the NSS catalogue as a whole. Secular dynamics and nodal precession in triples are reviewed by \citet{naoz2016}, building on \citet{kozai1962} and \citet{lidov1962}. The closest observational precedent for Hypothesis~B is \citet{duan2026}. On the design side, Bayesian experimental design is reviewed by \citet{chaloner1995}; our zero-error, worst-case formulation is closer in spirit to \citet{witsenhausen1976}. We are not aware of earlier work that frames triple-star follow-up as exact zero-error identification over finite hypothesis sets, but our search was targeted rather than exhaustive.
+
+\section{Limitations}\label{sec:limits}
+\begin{itemize}
+  \item The hypothesis sets are finite discretizations anchored to catalogue values; a continuous posterior could contain configurations that none of them represents, and the scheduler's guarantees hold only within each set.
+  \item Probe certification uses a strict $3\sigma$ threshold without a dead band. Hypotheses whose predictions overlap within that margin are treated as indistinguishable, which is conservative for discrimination and optimistic for nothing else.
+  \item Costs are nominal and seasonal observability is analytic (solar elongation and airmass at two representative sites), not a telescope-queue simulation.
+  \item The $\esinw$ bounds depend on the impact parameter, and a grazing branch remains open for $b_1\gtrsim0.3$ in \tic{331133895} until the impact parameter is constrained independently.
+  \item The ETV interpretation for \tic{331133895} rests on common-mode timing over four sectors; we do not fit an outer-orbit ETV model.
+  \item For \tic{206461624} both hypotheses rely on the Gaia DR3 orbital elements; a revised Gaia DR4 solution could move the conjunction windows. The nodal-return window uses a half-cycle heuristic.
+  \item The interferometric precision assumed in Section~\ref{sec:sky} has not been demonstrated for this target.
+  \item Our catalogue and literature search was dated and targeted, not exhaustive, and some services (SIMBAD, OpenAlex) were unavailable during the check. Priority is unassessed.
+\end{itemize}
+
+\section{Conclusion}\label{sec:conclusion}
+
+Public TESS and Gaia DR3 data, analysed together, change the picture of three of four Gaia compact-triple candidates. For \tic{331133895} and \tic{8716152} the Gaia eclipsing-binary periods are sampling aliases that exact cycle counting explains, and the TESS data give the true inner periods, eclipse geometries and, for \tic{331133895}, lockstep timing variations consistent with a third body. For \tic{206461624} a real Gaia eclipse and a TESS non-detection leave two physical explanations, each with a concrete test, sealed in advance. A single high-resolution spectrum would settle \tic{206461624}; for the other systems the optimal adaptive plans need two or three epochs. We release the code, the verified outputs and the sealed prediction so that these statements can be checked and, when the follow-up arrives, scored. Priority is unassessed.
+
+\section*{Acknowledgements}
+This work has made use of data from the European Space Agency (ESA) mission Gaia (\url{https://www.cosmos.esa.int/gaia}), processed by the Gaia Data Processing and Analysis Consortium (DPAC, \url{https://www.cosmos.esa.int/web/gaia/dpac/consortium}). Funding for the DPAC has been provided by national institutions, in particular the institutions participating in the Gaia Multilateral Agreement. This paper includes data collected by the TESS mission, obtained from the Mikulski Archive for Space Telescopes (MAST) at the Space Telescope Science Institute. Funding for the TESS mission is provided by the NASA Science Mission Directorate. STScI is operated by the Association of Universities for Research in Astronomy, Inc., under NASA contract NAS5-26555. We thank the teams behind the SPOC, TESS-SPOC, QLP, eleanor and TGLC light-curve products.
+
+\paragraph{Contribution category.} Original discovery (alias reconciliation, lockstep ETVs and the archival egress of \tic{206461624} in previously unstudied systems) and independent verification (dual-architecture replay), with the scheduling formulation as a rediscovery and extension of classical zero-error design ideas. Research workflow: independent research by the author using automated analysis and verification tooling; all quantitative statements come from the released code and outputs.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

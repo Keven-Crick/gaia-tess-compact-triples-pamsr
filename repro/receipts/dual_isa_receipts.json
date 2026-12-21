@@ -1,0 +1,74 @@
+{
+ "release": "gaia-tess-compact-triples-pamsr",
+ "version": "1.0.0",
+ "date": "2026-12-21",
+ "doi": "10.5281/zenodo.25496927",
+ "concept_doi": "10.5281/zenodo.25496926",
+ "scope_note": "Archived results of two independent full-mode runs of each analysis script, one on an x86_64 host and one on an aarch64 host, under python3 -B -u -E -s -S against byte-pinned input tarballs. Both architectures produced the same cross-ISA digest for each script. The public scripts in src/ differ from the executed scripts only in comments, docstrings, report and figure titles, three result-key names, the schema and package strings, default input file names, and two renamed identifiers; their abstract syntax trees are identical once string constants are blanked and the two identifiers are mapped. public_cross_isa_digest is the digest the public scripts compute from the distributed result files; it was derived from the archived outputs, not from a fresh run. Priority is unassessed.",
+ "input_tarball_sha256": {
+  "tess-lightcurves-20261221.tar": "82d0db13b2fb2464b3b02cbb4ba7cd0e153b4eff633bece32b513924ca9e19f6",
+  "archival-epochs.tar": "2cebfa67c390b88e5f2791a0d70977f67d8accb73df2d99087f2167349ac0f37",
+  "gaia-catalogs-20261221.tar": "7630ca0dfbd2cbe121d77898e321eee43eef426bd8f5391e3eb744b0a31e42c6"
+ },
+ "preregistered_prediction": {
+  "file": "data/PRE_REGISTERED_PREDICTION_TIC206461624.json",
+  "sha256": "5180e16ba064a414151a2b9b6f6aa6cf37214b7391c4941946103700b5199ffe",
+  "preregistered_utc": "2026-12-21T11:30:00Z"
+ },
+ "packages": [
+  {
+   "package": "photometry",
+   "public_script": "src/triples_photometry.py",
+   "public_script_sha256": "ce3f7116a70516793768fc34965ccb64015ba57cb813f7728790639ab764675a",
+   "executed_script_sha256": "49f2e7fc19550a17e230e575b1b24ed3145b27b48d4c69f3d186a668e8987143",
+   "distributed_result": "data/results/photometry_result_x86_64.json",
+   "public_cross_isa_digest": "1178903b066b65ec9ef93b8ba2e39a77926a8827f05377237134acd85a53e4d5",
+   "runs": {
+    "x86_64": {
+     "exit_code": 0,
+     "status": "COMPLETE",
+     "verdict": "PASS",
+     "python_version": "3.12.3",
+     "wall_s": 31.885,
+     "executed_cross_isa_digest": "6bfbb1a8ae6c482c12953f7579f65267e9e061213aca01a2933eaab0698c0b91",
+     "executed_result_sha256": "c579b1210b47cb742160c271f0cf8b1017e622ef960261eefb716a7b9cafa7b1"
+    },
+    "aarch64": {
+     "exit_code": 0,
+     "status": "COMPLETE",
+     "verdict": "PASS",
+     "python_version": "3.12.3",
+     "wall_s": 15.791,
+     "executed_cross_isa_digest": "6bfbb1a8ae6c482c12953f7579f65267e9e061213aca01a2933eaab0698c0b91",
+     "executed_result_sha256": "21bb4a7250a50c290a5f4b046f5a21ec779f0c30b02313bd3b0d15842869257d"
+    }
+   }
+  },
+  {
+   "package": "scheduler",
+   "public_script": "src/followup_scheduler.py",
+   "public_script_sha256": "ef78a205211ef592ac57d96742da13b89a1e57ae0fad9c7f94ac5c58d57befa6",
+   "executed_script_sha256": "e7b5ee79b5b2233c4cb2611b7aeb1230139365c35d6ccf6c9a323754e36fa45c",
+   "distributed_result": "data/results/scheduler_result_x86_64.json",
+   "public_cross_isa_digest": "31159110e3b0db971ac099bba456e0bcb3f4895aef3438f103b80739cbc58069",
+   "runs": {
+    "x86_64": {
+     "exit_code": 0,
+     "status": "COMPLETE",
+     "verdict": "PASS",
+     "wall_s": 19.757,
+     "executed_cross_isa_digest": "c49cc5789d8b0a0f3ccfdd79771afb40f17cbb708f3856660267defe0cff2578",
+     "executed_result_sha256": "d1a58e96c9c3f1e223ccb50c04337b597bbbc8d76fac6e4840e9faf41a362f84"
+    },
+    "aarch64": {
+     "exit_code": 0,
+     "status": "COMPLETE",
+     "verdict": "PASS",
+     "wall_s": 11.528,
+     "executed_cross_isa_digest": "c49cc5789d8b0a0f3ccfdd79771afb40f17cbb708f3856660267defe0cff2578",
+     "executed_result_sha256": "03755e2189b0f41db514522f7606370351474292be8b6d37b46ea4fa42fc73ea"
+    }
+   }
+  }
+ ]
+}

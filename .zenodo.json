@@ -1,0 +1,27 @@
+{
+  "title": "Real-Sky ESA Gaia DR3 and NASA TESS Disambiguation of Unstudied Compact Hierarchical Triples with Minimum-Epoch Adaptive Follow-Up Scheduling",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "1.0.0",
+  "description": "Version 1.0.0. Full paper (14 pages), pure-standard-library Python analysis code, verified outputs and a SHA-256-sealed pre-registered prediction for four Gaia DR3 compact hierarchical triple candidates that a dated catalogue and literature search found without dedicated follow-up, analysed with every public TESS light curve at MAST and the Gaia DR3 epoch photometry of the same sources. TIC 331133895: TESS inner period 4.9673505 d; the Gaia DR3 period 9.89698 d is a sampling alias (three in-eclipse Gaia epochs span 262.999 TESS half-cycles, folded as 66 cycles, predicting the period ratio 2*263/264 to 0.00091% of the observed value); primary and secondary eclipse timings shift in lockstep (Pearson r = 0.949 adjacent pairs, 0.983 sector means); e cos w = (9.6 +/- 2.2)e-5 and |e sin w| <= 0.038 (95%, central eclipses, from the exact Keplerian duration ratio including its two-branch preimage) replace the Gaia-implied |e cos w| ~ 0.35. TIC 8716152: TESS period 10.0907034 d; two Gaia eclipses 761.709 d apart sit 75.4862 TESS cycles apart, matching the eccentric spacing to 0.0005 cycles. TIC 206461624: one achromatic three-band Gaia eclipse egress on 2017-04-14 against five TESS sectors with full phase coverage and no eclipse; an outer-orbit eclipse hypothesis and a nodal-precession cessation hypothesis (effective eclipse-return window 2025.7-2049.5) are quantified and pre-registered (SHA-256 5180e16ba064a414151a2b9b6f6aa6cf37214b7391c4941946103700b5199ffe). Follow-up planning is cast as exact zero-error identification over finite hypothesis sets and compared with greedy mutual information, Bayesian D-optimal (Chaloner and Verdinelli 1995), uniform and random cadences; in this model RV plus Gaia DR4 cannot fix the inner sky-plane node of TIC 206461624 while one interferometric epoch at an assumed 0.05 mas precision would. Both scripts ran on x86_64 and aarch64 with identical digests; a standard-library verifier checks hashes, receipts, recomputed digests, the sealed prediction and every number quoted in the paper. Scheduler plans are model-based and no follow-up has been observed; the literature search was dated and targeted, not exhaustive. Prior work credited includes Prsa et al. (2022), Czavalinga et al. (2023), Borkovits et al. (2015, 2016, 2020), Mitnyan et al. (2024), Mowlavi et al. (2023), Halbwachs et al. (2023), Naoz (2016), Witsenhausen (1976) and Duan, Xiao and Feng (2026, arXiv:2611.41608v1). Priority is unassessed.",
+  "creators": [
+    {
+      "name": "Crick, Keven",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0005-1705-5205"
+    }
+  ],
+  "keywords": [
+    "hierarchical triple stars",
+    "eclipsing binaries",
+    "Gaia DR3",
+    "TESS",
+    "eclipse timing variations",
+    "period aliasing",
+    "nodal precession",
+    "pre-registration",
+    "experimental design",
+    "reproducibility"
+  ],
+  "license": "apache-2.0"
+}

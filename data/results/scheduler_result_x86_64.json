@@ -1,0 +1,7504 @@
+{
+ "arch": "x86_64",
+ "archival_pre_tess_331_gaia_period_verified": true,
+ "borkovits_2015_parity_verified": true,
+ "complete": true,
+ "controls_all_passed": true,
+ "cross_isa_digest": "c49cc5789d8b0a0f3ccfdd79771afb40f17cbb708f3856660267defe0cff2578",
+ "mode": "full",
+ "no_synthetic_orbit_sense_channel_verified": true,
+ "payload": {
+  "archival_pre_tess_331_gaia_period_verified": true,
+  "archival_pre_tess_baseline_comparison": {
+   "TIC 206461624_pre_tess_gaia_only": {
+    "M_star_curve": {
+     "b0": {
+      "K_adapt_bits": 3,
+      "K_fixed_bits": 3,
+      "M_adapt": 6,
+      "M_fixed": 6,
+      "rho_adapt": [
+       6,
+       1
+      ],
+      "rho_fixed": [
+       6,
+       1
+      ],
+      "strict_adapt_vs_fixed_M": false
+     },
+     "b1": {
+      "K_adapt_bits": 2,
+      "K_fixed_bits": 2,
+      "M_adapt": 3,
+      "M_fixed": 3,
+      "rho_adapt": [
+       3,
+       1
+      ],
+      "rho_fixed": [
+       3,
+       1
+      ],
+      "strict_adapt_vs_fixed_M": false
+     },
+     "b2": {
+      "K_adapt_bits": 1,
+      "K_fixed_bits": 1,
+      "M_adapt": 2,
+      "M_fixed": 2,
+      "rho_adapt": [
+       3,
+       2
+      ],
+      "rho_fixed": [
+       3,
+       2
+      ],
+      "strict_adapt_vs_fixed_M": false
+     }
+    },
+    "adaptive_min_cost": {
+     "expected_cost": 2.666667,
+     "expected_epochs": 2.666667,
+     "objective": "cost",
+     "resolvable": true,
+     "tree": {
+      "branch_0": {
+       "branch_0": {
+        "branch_0": {
+         "label": 5,
+         "models": [
+          "H3_blend"
+         ],
+         "type": "leaf"
+        },
+        "branch_1": {
+         "label": 2,
+         "models": [
+          "H1_retro"
+         ],
+         "type": "leaf"
+        },
+        "cost": 1,
+        "epoch_id": "ETV_outer_quad1",
+        "instrument": "TESS_ETV",
+        "phase_in": 0.0,
+        "phase_out": 0.18,
+        "probe_id": "ETV_outer_quad1",
+        "probe_index": 2,
+        "t_bjd": 2461235.698494,
+        "threshold": 115.031561066,
+        "type": "split",
+        "unit": "min"
+       },
+       "branch_1": {
+        "branch_0": {
+         "label": 0,
+         "models": [
+          "H1_pro_loQ"
+         ],
+         "type": "leaf"
+        },
+        "branch_1": {
+         "label": 1,
+         "models": [
+          "H1_pro_hiQ"
+         ],
+         "type": "leaf"
+        },
+        "cost": 1,
+        "epoch_id": "TESS_sec_phase",
+        "instrument": "TESS_archival",
+        "phase_in": 0.5,
+        "phase_out": 0.223041,
+        "probe_id": "TESS_sec_phase",
+        "probe_index": 1,
+        "t_bjd": 2460816.0,
+        "threshold": 896.570256891,
+        "type": "split",
+        "unit": "min"
+       },
+       "cost": 1,
+       "epoch_id": "TESS_next_depth_drift",
+       "instrument": "TESS_ETV",
+       "phase_in": 0.0,
+       "phase_out": 0.4,
+       "probe_id": "TESS_next_depth_drift",
+       "probe_index": 5,
+       "t_bjd": 2461282.880705,
+       "threshold": 25.666061553,
+       "type": "split",
+       "unit": "mmag/yr"
+      },
+      "branch_1": {
+       "branch_0": {
+        "label": 3,
+        "models": [
+         "H2_alias_loQ"
+        ],
+        "type": "leaf"
+       },
+       "branch_1": {
+        "label": 4,
+        "models": [
+         "H2_alias_hiQ"
+        ],
+        "type": "leaf"
+       },
+       "cost": 1,
+       "epoch_id": "TESS_sec_phase",
+       "instrument": "TESS_archival",
+       "phase_in": 0.5,
+       "phase_out": 0.223041,
+       "probe_id": "TESS_sec_phase",
+       "probe_index": 1,
+       "t_bjd": 2460816.0,
+       "threshold": 896.570256891,
+       "type": "split",
+       "unit": "min"
+      },
+      "cost": 1,
+      "epoch_id": "TESS_sec_depth",
+      "instrument": "TESS_archival",
+      "phase_in": 0.5,
+      "phase_out": 0.201563,
+      "probe_id": "TESS_sec_depth",
+      "probe_index": 0,
+      "t_bjd": 2460168.0,
+      "threshold": 249.0,
+      "type": "split",
+      "unit": "mmag"
+     },
+     "worst_cost": 3,
+     "worst_epochs": 3
+    },
+    "adaptive_min_epochs": {
+     "expected_cost": 2.666667,
+     "expected_epochs": 2.666667,
+     "objective": "epochs",
+     "resolvable": true,
+     "tree": {
+      "branch_0": {
+       "branch_0": {
+        "branch_0": {
+         "label": 5,
+         "models": [
+          "H3_blend"
+         ],
+         "type": "leaf"
+        },
+        "branch_1": {
+         "label": 2,
+         "models": [
+          "H1_retro"
+         ],
+         "type": "leaf"
+        },
+        "cost": 1,
+        "epoch_id": "ETV_outer_quad1",
+        "instrument": "TESS_ETV",
+        "phase_in": 0.0,
+        "phase_out": 0.18,
+        "probe_id": "ETV_outer_quad1",
+        "probe_index": 2,
+        "t_bjd": 2461235.698494,
+        "threshold": 115.031561066,
+        "type": "split",
+        "unit": "min"
+       },
+       "branch_1": {
+        "branch_0": {
+         "label": 0,
+         "models": [
+          "H1_pro_loQ"
+         ],
+         "type": "leaf"
+        },
+        "branch_1": {
+         "label": 1,
+         "models": [
+          "H1_pro_hiQ"
+         ],
+         "type": "leaf"
+        },
+        "cost": 1,
+        "epoch_id": "TESS_sec_phase",
+        "instrument": "TESS_archival",
+        "phase_in": 0.5,
+        "phase_out": 0.223041,
+        "probe_id": "TESS_sec_phase",
+        "probe_index": 1,
+        "t_bjd": 2460816.0,
+        "threshold": 896.570256891,
+        "type": "split",
+        "unit": "min"
+       },
+       "cost": 1,
+       "epoch_id": "TESS_next_depth_drift",
+       "instrument": "TESS_ETV",
+       "phase_in": 0.0,
+       "phase_out": 0.4,
+       "probe_id": "TESS_next_depth_drift",
+       "probe_index": 5,
+       "t_bjd": 2461282.880705,
+       "threshold": 25.666061553,
+       "type": "split",
+       "unit": "mmag/yr"
+      },
+      "branch_1": {
+       "branch_0": {
+        "label": 3,
+        "models": [
+         "H2_alias_loQ"
+        ],
+        "type": "leaf"
+       },
+       "branch_1": {
+        "label": 4,
+        "models": [
+         "H2_alias_hiQ"
+        ],
+        "type": "leaf"
+       },
+       "cost": 1,
+       "epoch_id": "TESS_sec_phase",
+       "instrument": "TESS_archival",
+       "phase_in": 0.5,
+       "phase_out": 0.223041,
+       "probe_id": "TESS_sec_phase",
+       "probe_index": 1,
+       "t_bjd": 2460816.0,
+       "threshold": 896.570256891,
+       "type": "split",
+       "unit": "min"
+      },
+      "cost": 1,
+      "epoch_id": "TESS_sec_depth",
+      "instrument": "TESS_archival",
+      "phase_in": 0.5,
+      "phase_out": 0.201563,
+      "probe_id": "TESS_sec_depth",
+      "probe_index": 0,
+      "t_bjd": 2460168.0,
+      "threshold": 249.0,
+      "type": "split",
+      "unit": "mmag"
+     },
+     "worst_cost": 3,
+     "worst_epochs": 3
+    },
+    "adaptive_vs_nonadaptive": {
+     "family_query_b_adapt": 2,
+     "family_query_b_fixed": 3,
+     "family_query_strict_epoch_sep": true,
+     "followup_only_b_adapt": 3,
+     "followup_only_b_fixed": 3,
+     "followup_only_cost_adapt": 5,
+     "followup_only_cost_fixed": 5,
+     "full_identity_b_adapt": 3,
+     "full_identity_b_fixed": 3,
+     "full_identity_cost_adapt": 3,
+     "full_identity_cost_fixed": 4,
+     "full_identity_strict_cost_sep": true,
+     "full_identity_strict_epoch_sep": false
+    },
+    "chi_G_pair": 1,
+    "forward_observables_table": [
+     {
+      "channel": "TESS_sec_depth",
+      "cost": 1,
+      "epoch_id": "TESS_sec_depth",
+      "epoch_idx": 0,
+      "instrument": "TESS_archival",
+      "mu_by_model": [
+       210.0,
+       195.0,
+       205.0,
+       295.0,
+       288.0,
+       42.0
+      ],
+      "phase_in": 0.5,
+      "phase_out": 0.201563,
+      "season": "Archival S01/S28/S68/S92/S95",
+      "sigma": 12.0,
+      "t_bjd": 2460168.0,
+      "unit": "mmag"
+     },
+     {
+      "channel": "TESS_sec_phase",
+      "cost": 1,
+      "epoch_id": "TESS_sec_phase",
+      "epoch_idx": 1,
+      "instrument": "TESS_archival",
+      "mu_by_model": [
+       418.569222535,
+       3664.813167836,
+       418.569222535,
+       106.687854364,
+       1374.571291246,
+       418.569222535
+      ],
+      "phase_in": 0.5,
+      "phase_out": 0.223041,
+      "season": "Archival S92/S95",
+      "sigma": 15.0,
+      "t_bjd": 2460816.0,
+      "unit": "min"
+     },
+     {
+      "channel": "ETV_comb",
+      "cost": 1,
+      "epoch_id": "ETV_outer_quad1",
+      "epoch_idx": 2,
+      "instrument": "TESS_ETV",
+      "mu_by_model": [
+       182.923401817,
+       244.282884721,
+       210.01539884,
+       47.139720315,
+       30.468518523,
+       0.0
+      ],
+      "phase_in": 0.0,
+      "phase_out": 0.18,
+      "season": "Jun-Nov (2026)",
+      "sigma": 2.0,
+      "t_bjd": 2461235.698494,
+      "unit": "min"
+     },
+     {
+      "channel": "ETV_comb",
+      "cost": 1,
+      "epoch_id": "ETV_outer_quad2",
+      "epoch_idx": 3,
+      "instrument": "TESS_ETV",
+      "mu_by_model": [
+       -168.264305645,
+       -225.70746773,
+       -194.480659951,
+       -41.234937472,
+       -28.962265909,
+       0.0
+      ],
+      "phase_in": 0.0,
+      "phase_out": 0.72,
+      "season": "Jun-Nov (2026)",
+      "sigma": 2.0,
+      "t_bjd": 2461351.509377,
+      "unit": "min"
+     },
+     {
+      "channel": "AST_da",
+      "cost": 2,
+      "epoch_id": "GAIA_DR4_da",
+      "epoch_idx": 4,
+      "instrument": "Gaia_DR4",
+      "mu_by_model": [
+       -0.382323013,
+       -0.376638401,
+       -0.423357709,
+       -0.397411553,
+       -0.3477836,
+       -0.152102434
+      ],
+      "phase_in": 0.0,
+      "phase_out": 0.25,
+      "season": "Gaia DR4 Epoch Astrometry",
+      "sigma": 0.05,
+      "t_bjd": 2461250.711016,
+      "unit": "mas"
+     },
+     {
+      "channel": "AST_dd",
+      "cost": 2,
+      "epoch_id": "GAIA_DR4_dd",
+      "epoch_idx": 5,
+      "instrument": "Gaia_DR4",
+      "mu_by_model": [
+       0.132899297,
+       0.130923269,
+       0.147163367,
+       0.138144224,
+       0.120893052,
+       0.052872325
+      ],
+      "phase_in": 0.0,
+      "phase_out": 0.55,
+      "season": "Gaia DR4 Epoch Astrometry",
+      "sigma": 0.05,
+      "t_bjd": 2461315.050395,
+      "unit": "mas"
+     },
+     {
+      "channel": "TESS_depth_drift",
+      "cost": 1,
+      "epoch_id": "TESS_next_depth_drift",
+      "epoch_idx": 6,
+      "instrument": "TESS_ETV",
+      "mu_by_model": [
+       31.342972622,
+       49.777791367,
+       -54.830196683,
+       19.989150484,
+       53.257821955,
+       0.0
+      ],
+      "phase_in": 0.0,
+      "phase_out": 0.4,
+      "season": "Next TESS Sectors",
+      "sigma": 2.0,
+      "t_bjd": 2461282.880705,
+      "unit": "mmag/yr"
+     },
+     {
+      "channel": "RV_total",
+      "cost": 3,
+      "epoch_id": "RV_in_phi025",
+      "epoch_idx": 7,
+      "instrument": "HighRes_RV",
+      "mu_by_model": [
+       -22.960082816,
+       -33.156050031,
+       -24.508865062,
+       -65.752879216,
+       -54.271667272,
+       -14.098790165
+      ],
+      "phase_in": 0.25,
+      "phase_out": 0.232099,
+      "season": "Jun-Nov (2026)",
+      "sigma": 1.0,
+      "t_bjd": 2461246.871958,
+      "unit": "km/s"
+     },
+     {
+      "channel": "RV_total",
+      "cost": 3,
+      "epoch_id": "RV_in_phi0125_alias",
+      "epoch_idx": 8,
+      "instrument": "HighRes_RV",
+      "mu_by_model": [
+       9.306018072,
+       -3.884454541,
+       5.816529781,
+       -22.353731431,
+       -42.357794676,
+       -11.13675857
+      ],
+      "phase_in": 0.125,
+      "phase_out": 0.218324,
+      "season": "Jun-Nov (2026)",
+      "sigma": 1.0,
+      "t_bjd": 2461243.917615,
+      "unit": "km/s"
+     },
+     {
+      "channel": "RV_total",
+      "cost": 3,
+      "epoch_id": "RV_in_phi075",
+      "epoch_idx": 9,
+      "instrument": "HighRes_RV",
+      "mu_by_model": [
+       1.644998139,
+       -5.055418902,
+       -0.611620013,
+       -63.103898372,
+       -50.845796001,
+       -8.680023416
+      ],
+      "phase_in": 0.75,
+      "phase_out": 0.287201,
+      "season": "Jun-Nov (2026)",
+      "sigma": 1.0,
+      "t_bjd": 2461258.68933,
+      "unit": "km/s"
+     },
+     {
+      "channel": "RV_sb3_split",
+      "cost": 3,
+      "epoch_id": "RV_out_peri_SB3",
+      "epoch_idx": 10,
+      "instrument": "HighRes_RV",
+      "mu_by_model": [
+       3.113291903,
+       9.249976359,
+       5.267055613,
+       0.659203676,
+       2.074860042,
+       2.075859955
+      ],
+      "phase_in": 0.506867,
+      "phase_out": 0.04,
+      "season": "Jun-Nov (2026)",
+      "sigma": 1.0,
+      "t_bjd": 2461205.67345,
+      "unit": "km/s"
+     },
+     {
+      "channel": "RV_total",
+      "cost": 3,
+      "epoch_id": "RV_in_phi0375_alias",
+      "epoch_idx": 11,
+      "instrument": "HighRes_RV",
+      "mu_by_model": [
+       -47.135329158,
+       -45.013317968,
+       -47.188308704,
+       -1.707246328,
+       0.471907245,
+       -16.14725944
+      ],
+      "phase_in": 0.375,
+      "phase_out": 0.245875,
+      "season": "Jun-Nov (2026)",
+      "sigma": 1.0,
+      "t_bjd": 2461249.826301,
+      "unit": "km/s"
+     }
+    ],
+    "model_ids": [
+     "H1_pro_loQ",
+     "H1_pro_hiQ",
+     "H1_retro",
+     "H2_alias_loQ",
+     "H2_alias_hiQ",
+     "H3_blend"
+    ],
+    "model_physics_diagnostics": [
+     {
+      "K_in_kms": 42.613976,
+      "K_out_kms": 14.787454,
+      "M12_msun": 1.85,
+      "M3_msun": 0.703,
+      "P_in_d": 23.634744,
+      "P_out_over_P_in": 9.074124,
+      "a_phot_mas": 0.681826,
+      "e_in": 0.02,
+      "etv_ptp_min": 367.206166,
+      "etv_rms_min": 120.668006,
+      "family": "H1_prograde",
+      "i_mut_deg": 12.0,
+      "id": "H1_pro_loQ",
+      "l3_frac": 0.04,
+      "q_out": 0.38
+     },
+     {
+      "K_in_kms": 38.438549,
+      "K_out_kms": 19.748792,
+      "M12_msun": 1.45,
+      "M3_msun": 0.8845,
+      "P_in_d": 23.634744,
+      "P_out_over_P_in": 9.074124,
+      "a_phot_mas": 0.671688,
+      "e_in": 0.18,
+      "etv_ptp_min": 491.453014,
+      "etv_rms_min": 161.238315,
+      "family": "H1_prograde",
+      "i_mut_deg": 14.0,
+      "id": "H1_pro_hiQ",
+      "l3_frac": 0.14,
+      "q_out": 0.61
+     },
+     {
+      "K_in_kms": 40.263529,
+      "K_out_kms": 17.716412,
+      "M12_msun": 1.65,
+      "M3_msun": 0.825,
+      "P_in_d": 23.634744,
+      "P_out_over_P_in": 9.074124,
+      "a_phot_mas": 0.755006,
+      "e_in": 0.02,
+      "etv_ptp_min": 422.812756,
+      "etv_rms_min": 138.592993,
+      "family": "H1_retrograde",
+      "i_mut_deg": 162.0,
+      "id": "H1_retro",
+      "l3_frac": 0.07,
+      "q_out": 0.5
+     },
+     {
+      "K_in_kms": 55.661404,
+      "K_out_kms": 15.276977,
+      "M12_msun": 1.8,
+      "M3_msun": 0.72,
+      "P_in_d": 11.817372,
+      "P_out_over_P_in": 18.148248,
+      "a_phot_mas": 0.708734,
+      "e_in": 0.01,
+      "etv_ptp_min": 93.158573,
+      "etv_rms_min": 30.63141,
+      "family": "H2_alias_half_Pin",
+      "i_mut_deg": 15.0,
+      "id": "H2_alias_loQ",
+      "l3_frac": 0.04,
+      "q_out": 0.4
+     },
+     {
+      "K_in_kms": 50.573235,
+      "K_out_kms": 19.757393,
+      "M12_msun": 1.4,
+      "M3_msun": 0.868,
+      "P_in_d": 11.817372,
+      "P_out_over_P_in": 18.148248,
+      "a_phot_mas": 0.620229,
+      "e_in": 0.14,
+      "etv_ptp_min": 64.25268,
+      "etv_rms_min": 21.374357,
+      "family": "H2_alias_half_Pin",
+      "i_mut_deg": 48.0,
+      "id": "H2_alias_hiQ",
+      "l3_frac": 0.16,
+      "q_out": 0.62
+     },
+     {
+      "K_in_kms": 39.852648,
+      "K_out_kms": 16.985514,
+      "M12_msun": 1.6,
+      "M3_msun": 0.768,
+      "P_in_d": 23.634744,
+      "P_out_over_P_in": 9.074124,
+      "a_phot_mas": 0.271256,
+      "e_in": 0.02,
+      "etv_ptp_min": 0.0,
+      "etv_rms_min": 0.0,
+      "family": "H3_blend",
+      "i_mut_deg": 30.0,
+      "id": "H3_blend",
+      "l3_frac": 0.05,
+      "q_out": 0.48
+     }
+    ],
+    "n_candidate_epochs": 12,
+    "n_certified_3sigma_probes": 11,
+    "n_models": 6,
+    "nonadaptive_exact": {
+     "min_cost": 4,
+     "min_cost_epochs": 4,
+     "min_cost_probes": [
+      "ETV_outer_quad1",
+      "TESS_sec_phase",
+      "TESS_sec_depth",
+      "TESS_next_depth_drift"
+     ],
+     "min_epochs": 3,
+     "min_epochs_cost": 5,
+     "min_epochs_probes": [
+      "TESS_next_depth_drift",
+      "ETV_outer_quad1",
+      "RV_in_phi025"
+     ],
+     "min_epochs_schedule": [
+      {
+       "cost": 1,
+       "epoch_id": "TESS_next_depth_drift",
+       "instrument": "TESS_ETV",
+       "phase_in": 0.0,
+       "phase_out": 0.4,
+       "probe_id": "TESS_next_depth_drift",
+       "t_bjd": 2461282.880705
+      },
+      {
+       "cost": 1,
+       "epoch_id": "ETV_outer_quad1",
+       "instrument": "TESS_ETV",
+       "phase_in": 0.0,
+       "phase_out": 0.18,
+       "probe_id": "ETV_outer_quad1",
+       "t_bjd": 2461235.698494
+      },
+      {
+       "cost": 3,
+       "epoch_id": "RV_in_phi025",
+       "instrument": "HighRes_RV",
+       "phase_in": 0.25,
+       "phase_out": 0.232099,
+       "probe_id": "RV_in_phi025",
+       "t_bjd": 2461246.871958
+      }
+     ],
+     "resolvable": true
+    },
+    "oed_comparison": {
+     "D_Optimal_Fisher": {
+      "cost_to_full_resolution": 17,
+      "epochs_to_full_resolution": 8,
+      "mean_fim_variant": {
+       "cost_to_full_resolution": 12,
+       "epochs_to_full_resolution": 6,
+       "final_logdet_fim": 59.245718,
+       "resolved_all": true,
+       "selected_epoch_order": [
+        "RV_in_phi025",
+        "ETV_outer_quad1",
+        "RV_out_peri_SB3",
+        "TESS_sec_phase",
+        "RV_in_phi0375_alias",
+        "TESS_next_depth_drift",
+        "RV_in_phi0125_alias",
+        "ETV_outer_quad2",
+        "RV_in_phi075",
+        "GAIA_DR4_da",
+        "TESS_sec_depth",
+        "GAIA_DR4_dd"
+       ]
+      },
+      "method": "Bayesian_E_D_Optimal_FIM_Chaloner_Verdinelli_1995",
+      "min_probe_fim_trace": 3.089894,
+      "resolved_all": true,
+      "top4_epochs": [
+       "RV_in_phi0125_alias",
+       "TESS_sec_phase",
+       "TESS_next_depth_drift",
+       "RV_in_phi075"
+      ]
+     },
+     "Greedy_Bayesian_MI_Adaptive": {
+      "expected_cost": 3.333333,
+      "expected_epochs": 2.666667,
+      "root_probe": "ETV_outer_quad1",
+      "worst_cost": 5,
+      "worst_epochs": 3
+     },
+     "Greedy_Bayesian_MI_NonAdaptive": {
+      "cost": 6,
+      "epochs": 4,
+      "probes": [
+       "ETV_outer_quad1",
+       "TESS_sec_phase",
+       "RV_in_phi025",
+       "TESS_next_depth_drift"
+      ]
+     },
+     "PA_MSR_Exact_Adaptive_MinCost": {
+      "expected_cost": 2.666667,
+      "expected_epochs": 2.666667,
+      "worst_cost": 3,
+      "worst_epochs": 3
+     },
+     "PA_MSR_Exact_Adaptive_MinEpochs": {
+      "expected_cost": 2.666667,
+      "expected_epochs": 2.666667,
+      "worst_cost": 3,
+      "worst_epochs": 3
+     },
+     "PA_MSR_Exact_NonAdaptive": {
+      "epochs_at_min_cost": 4,
+      "expected_epochs": 3,
+      "min_weighted_cost": 4,
+      "worst_cost_at_min_epochs": 5,
+      "worst_epochs": 3
+     },
+     "Random_Phase_Cadence": {
+      "cost_max": 24,
+      "cost_mean": 14.025,
+      "cost_median": 13,
+      "cost_min": 6,
+      "cost_p95": 24,
+      "epochs_max": 12,
+      "epochs_mean": 7.425,
+      "epochs_median": 7,
+      "epochs_min": 3,
+      "epochs_p95": 12,
+      "n_resolved": 40,
+      "n_seeds": 40
+     },
+     "Uniform_Phase_Cadence": {
+      "cost_to_full_resolution": 21,
+      "epochs_to_full_resolution": 10
+     }
+    },
+    "post_tess_conditioned": {
+     "TESS_outcome_H1_confirmed": {
+      "b_star_adapt": 2,
+      "b_star_fixed": 2,
+      "chi_G_pair": 1,
+      "cost_star_adapt": 2,
+      "cost_star_fixed": 2,
+      "optimal_followup_fixed_probes": [
+       "ETV_outer_quad1",
+       "TESS_next_depth_drift"
+      ],
+      "optimal_followup_tree_min_cost": {
+       "branch_0": {
+        "branch_0": {
+         "label": 2,
+         "models": [
+          "H1_retro"
+         ],
+         "type": "leaf"
+        },
+        "branch_1": {
+         "label": 0,
+         "models": [
+          "H1_pro_loQ"
+         ],
+         "type": "leaf"
+        },
+        "cost": 1,
+        "epoch_id": "TESS_next_depth_drift",
+        "instrument": "TESS_ETV",
+        "phase_in": 0.0,
+        "phase_out": 0.4,
+        "probe_id": "TESS_next_depth_drift",
+        "probe_index": 2,
+        "t_bjd": 2461282.880705,
+        "threshold": -11.74361203,
+        "type": "split",
+        "unit": "mmag/yr"
+       },
+       "branch_1": {
+        "label": 1,
+        "models": [
+         "H1_pro_hiQ"
+        ],
+        "type": "leaf"
+       },
+       "cost": 1,
+       "epoch_id": "ETV_outer_quad1",
+       "instrument": "TESS_ETV",
+       "phase_in": 0.0,
+       "phase_out": 0.18,
+       "probe_id": "ETV_outer_quad1",
+       "probe_index": 0,
+       "t_bjd": 2461235.698494,
+       "threshold": 227.14914178,
+       "type": "split",
+       "unit": "min"
+      },
+      "resolvable": true,
+      "surviving_models": [
+       "H1_pro_loQ",
+       "H1_pro_hiQ",
+       "H1_retro"
+      ]
+     },
+     "TESS_outcome_H2_alias_confirmed": {
+      "b_star_adapt": 1,
+      "b_star_fixed": 1,
+      "chi_G_pair": 1,
+      "cost_star_adapt": 1,
+      "cost_star_fixed": 1,
+      "optimal_followup_fixed_probes": [
+       "ETV_outer_quad1"
+      ],
+      "optimal_followup_tree_min_cost": {
+       "branch_0": {
+        "label": 1,
+        "models": [
+         "H2_alias_hiQ"
+        ],
+        "type": "leaf"
+       },
+       "branch_1": {
+        "label": 0,
+        "models": [
+         "H2_alias_loQ"
+        ],
+        "type": "leaf"
+       },
+       "cost": 1,
+       "epoch_id": "ETV_outer_quad1",
+       "instrument": "TESS_ETV",
+       "phase_in": 0.0,
+       "phase_out": 0.18,
+       "probe_id": "ETV_outer_quad1",
+       "probe_index": 0,
+       "t_bjd": 2461235.698494,
+       "threshold": 38.804119419,
+       "type": "split",
+       "unit": "min"
+      },
+      "resolvable": true,
+      "surviving_models": [
+       "H2_alias_loQ",
+       "H2_alias_hiQ"
+      ]
+     },
+     "TESS_outcome_eccentric_or_blended": {
+      "b_star_adapt": 2,
+      "b_star_fixed": 2,
+      "chi_G_pair": 1,
+      "cost_star_adapt": 2,
+      "cost_star_fixed": 2,
+      "optimal_followup_fixed_probes": [
+       "ETV_outer_quad1",
+       "TESS_next_depth_drift"
+      ],
+      "optimal_followup_tree_min_cost": {
+       "branch_0": {
+        "branch_0": {
+         "label": 2,
+         "models": [
+          "H3_blend"
+         ],
+         "type": "leaf"
+        },
+        "branch_1": {
+         "label": 1,
+         "models": [
+          "H2_alias_hiQ"
+         ],
+         "type": "leaf"
+        },
+        "cost": 1,
+        "epoch_id": "TESS_next_depth_drift",
+        "instrument": "TESS_ETV",
+        "phase_in": 0.0,
+        "phase_out": 0.4,
+        "probe_id": "TESS_next_depth_drift",
+        "probe_index": 3,
+        "t_bjd": 2461282.880705,
+        "threshold": 24.888895683,
+        "type": "split",
+        "unit": "mmag/yr"
+       },
+       "branch_1": {
+        "label": 0,
+        "models": [
+         "H1_pro_hiQ"
+        ],
+        "type": "leaf"
+       },
+       "cost": 1,
+       "epoch_id": "ETV_outer_quad1",
+       "instrument": "TESS_ETV",
+       "phase_in": 0.0,
+       "phase_out": 0.18,
+       "probe_id": "ETV_outer_quad1",
+       "probe_index": 0,
+       "t_bjd": 2461235.698494,
+       "threshold": 137.375701622,
+       "type": "split",
+       "unit": "min"
+      },
+      "resolvable": true,
+      "surviving_models": [
+       "H1_pro_hiQ",
+       "H2_alias_hiQ",
+       "H3_blend"
+      ]
+     }
+    },
+    "resolvable": true,
+    "scenario_state": "ARCHIVAL_PRE_TESS_GAIA_ONLY_BASELINE",
+    "target": "TIC 206461624_pre_tess_gaia_only",
+    "tess_empirical_finding": "PRE_TESS_GAIA_DR3_ASSUMED_EB_0p303MAG",
+    "unique_timestamps_verified": true
+   },
+   "TIC 331133895_pre_tess_gaia_only": {
+    "M_star_curve": {
+     "b0": {
+      "K_adapt_bits": 3,
+      "K_fixed_bits": 3,
+      "M_adapt": 6,
+      "M_fixed": 6,
+      "rho_adapt": [
+       6,
+       1
+      ],
+      "rho_fixed": [
+       6,
+       1
+      ],
+      "strict_adapt_vs_fixed_M": false
+     },
+     "b1": {
+      "K_adapt_bits": 2,
+      "K_fixed_bits": 2,
+      "M_adapt": 3,
+      "M_fixed": 3,
+      "rho_adapt": [
+       3,
+       1
+      ],
+      "rho_fixed": [
+       3,
+       1
+      ],
+      "strict_adapt_vs_fixed_M": false
+     },
+     "b2": {
+      "K_adapt_bits": 1,
+      "K_fixed_bits": 1,
+      "M_adapt": 2,
+      "M_fixed": 2,
+      "rho_adapt": [
+       3,
+       2
+      ],
+      "rho_fixed": [
+       3,
+       2
+      ],
+      "strict_adapt_vs_fixed_M": false
+     }
+    },
+    "adaptive_min_cost": {
+     "expected_cost": 3.0,
+     "expected_epochs": 2.666667,
+     "objective": "cost",
+     "resolvable": true,
+     "tree": {
+      "branch_0": {
+       "branch_0": {
+        "label": 5,
+        "models": [
+         "H3_crowd_unbnd"
+        ],
+        "type": "leaf"
+       },
+       "branch_1": {
+        "label": 4,
+        "models": [
+         "H3_crowd_apsid"
+        ],
+        "type": "leaf"
+       },
+       "cost": 1,
+       "epoch_id": "TESS_sec_phase",
+       "instrument": "TESS_archival",
+       "phase_in": 0.5,
+       "phase_out": 0.159105,
+       "probe_id": "TESS_sec_phase",
+       "probe_index": 1,
+       "t_bjd": 2460842.0,
+       "threshold": 604.376416009,
+       "type": "split",
+       "unit": "min"
+      },
+      "branch_1": {
+       "branch_0": {
+        "branch_0": {
+         "label": 2,
+         "models": [
+          "H2_dark_WD"
+         ],
+         "type": "leaf"
+        },
+        "branch_1": {
+         "label": 0,
+         "models": [
+          "H1_lum_loQ_pro"
+         ],
+         "type": "leaf"
+        },
+        "cost": 2,
+        "epoch_id": "GAIA_DR4_dd",
+        "instrument": "Gaia_DR4",
+        "phase_in": 0.0,
+        "phase_out": 0.6,
+        "probe_id": "GAIA_DR4_dd",
+        "probe_index": 5,
+        "t_bjd": 2461245.93721,
+        "threshold": -0.478490085,
+        "type": "split",
+        "unit": "mas"
+       },
+       "branch_1": {
+        "branch_0": {
+         "label": 3,
+         "models": [
+          "H2_dark_NS"
+         ],
+         "type": "leaf"
+        },
+        "branch_1": {
+         "label": 1,
+         "models": [
+          "H1_lum_hiQ_ret"
+         ],
+         "type": "leaf"
+        },
+        "cost": 1,
+        "epoch_id": "ETV_outer_quad1",
+        "instrument": "TESS_ETV",
+        "phase_in": 0.0,
+        "phase_out": 0.2,
+        "probe_id": "ETV_outer_quad1",
+        "probe_index": 2,
+        "t_bjd": 2461179.742278,
+        "threshold": 55.230963983,
+        "type": "split",
+        "unit": "min"
+       },
+       "cost": 1,
+       "epoch_id": "TESS_sec_phase",
+       "instrument": "TESS_archival",
+       "phase_in": 0.5,
+       "phase_out": 0.159105,
+       "probe_id": "TESS_sec_phase",
+       "probe_index": 1,
+       "t_bjd": 2460842.0,
+       "threshold": 604.376416009,
+       "type": "split",
+       "unit": "min"
+      },
+      "cost": 1,
+      "epoch_id": "TESS_sec_depth",
+      "instrument": "TESS_archival",
+      "phase_in": 0.5,
+      "phase_out": 0.747891,
+      "probe_id": "TESS_sec_depth",
+      "probe_index": 0,
+      "t_bjd": 2460112.0,
+      "threshold": 130.0,
+      "type": "split",
+      "unit": "mmag"
+     },
+     "worst_cost": 4,
+     "worst_epochs": 3
+    },
+    "adaptive_min_epochs": {
+     "expected_cost": 3.0,
+     "expected_epochs": 2.666667,
+     "objective": "epochs",
+     "resolvable": true,
+     "tree": {
+      "branch_0": {
+       "branch_0": {
+        "label": 5,
+        "models": [
+         "H3_crowd_unbnd"
+        ],
+        "type": "leaf"
+       },
+       "branch_1": {
+        "label": 4,
+        "models": [
+         "H3_crowd_apsid"
+        ],
+        "type": "leaf"
+       },
+       "cost": 1,
+       "epoch_id": "TESS_sec_phase",
+       "instrument": "TESS_archival",
+       "phase_in": 0.5,
+       "phase_out": 0.159105,
+       "probe_id": "TESS_sec_phase",
+       "probe_index": 1,
+       "t_bjd": 2460842.0,
+       "threshold": 604.376416009,
+       "type": "split",
+       "unit": "min"
+      },
+      "branch_1": {
+       "branch_0": {
+        "branch_0": {
+         "label": 2,
+         "models": [
+          "H2_dark_WD"
+         ],
+         "type": "leaf"
+        },
+        "branch_1": {
+         "label": 0,
+         "models": [
+          "H1_lum_loQ_pro"
+         ],
+         "type": "leaf"
+        },
+        "cost": 2,
+        "epoch_id": "GAIA_DR4_dd",
+        "instrument": "Gaia_DR4",
+        "phase_in": 0.0,
+        "phase_out": 0.6,
+        "probe_id": "GAIA_DR4_dd",
+        "probe_index": 5,
+        "t_bjd": 2461245.93721,
+        "threshold": -0.478490085,
+        "type": "split",
+        "unit": "mas"
+       },
+       "branch_1": {
+        "branch_0": {
+         "label": 3,
+         "models": [
+          "H2_dark_NS"
+         ],
+         "type": "leaf"
+        },
+        "branch_1": {
+         "label": 1,
+         "models": [
+          "H1_lum_hiQ_ret"
+         ],
+         "type": "leaf"
+        },
+        "cost": 1,
+        "epoch_id": "ETV_outer_quad1",
+        "instrument": "TESS_ETV",
+        "phase_in": 0.0,
+        "phase_out": 0.2,
+        "probe_id": "ETV_outer_quad1",
+        "probe_index": 2,
+        "t_bjd": 2461179.742278,
+        "threshold": 55.230963983,
+        "type": "split",
+        "unit": "min"
+       },
+       "cost": 1,
+       "epoch_id": "TESS_sec_phase",
+       "instrument": "TESS_archival",
+       "phase_in": 0.5,
+       "phase_out": 0.159105,
+       "probe_id": "TESS_sec_phase",
+       "probe_index": 1,
+       "t_bjd": 2460842.0,
+       "threshold": 604.376416009,
+       "type": "split",
+       "unit": "min"
+      },
+      "cost": 1,
+      "epoch_id": "TESS_sec_depth",
+      "instrument": "TESS_archival",
+      "phase_in": 0.5,
+      "phase_out": 0.747891,
+      "probe_id": "TESS_sec_depth",
+      "probe_index": 0,
+      "t_bjd": 2460112.0,
+      "threshold": 130.0,
+      "type": "split",
+      "unit": "mmag"
+     },
+     "worst_cost": 4,
+     "worst_epochs": 3
+    },
+    "adaptive_vs_nonadaptive": {
+     "family_query_b_adapt": 2,
+     "family_query_b_fixed": 2,
+     "family_query_strict_epoch_sep": false,
+     "followup_only_b_adapt": 3,
+     "followup_only_b_fixed": 3,
+     "followup_only_cost_adapt": 5,
+     "followup_only_cost_fixed": 6,
+     "full_identity_b_adapt": 3,
+     "full_identity_b_fixed": 3,
+     "full_identity_cost_adapt": 4,
+     "full_identity_cost_fixed": 4,
+     "full_identity_strict_cost_sep": false,
+     "full_identity_strict_epoch_sep": false
+    },
+    "chi_G_pair": 1,
+    "forward_observables_table": [
+     {
+      "channel": "TESS_sec_depth",
+      "cost": 1,
+      "epoch_id": "TESS_sec_depth",
+      "epoch_idx": 0,
+      "instrument": "TESS_archival",
+      "mu_by_model": [
+       180.0,
+       165.0,
+       240.0,
+       245.0,
+       95.0,
+       48.0
+      ],
+      "phase_in": 0.5,
+      "phase_out": 0.747891,
+      "season": "Archival S13/S66/S93/S104",
+      "sigma": 12.0,
+      "t_bjd": 2460112.0,
+      "unit": "mmag"
+     },
+     {
+      "channel": "TESS_sec_phase",
+      "cost": 1,
+      "epoch_id": "TESS_sec_phase",
+      "epoch_idx": 1,
+      "instrument": "TESS_archival",
+      "mu_by_model": [
+       235.720413421,
+       973.032418597,
+       235.720413421,
+       1189.131297631,
+       1875.658653134,
+       235.720413421
+      ],
+      "phase_in": 0.5,
+      "phase_out": 0.159105,
+      "season": "Archival S93/S104",
+      "sigma": 15.0,
+      "t_bjd": 2460842.0,
+      "unit": "min"
+     },
+     {
+      "channel": "ETV_comb",
+      "cost": 1,
+      "epoch_id": "ETV_outer_quad1",
+      "epoch_idx": 2,
+      "instrument": "TESS_ETV",
+      "mu_by_model": [
+       51.060989869,
+       59.400938096,
+       46.902260124,
+       40.2391694,
+       65.475998765,
+       0.0
+      ],
+      "phase_in": 0.0,
+      "phase_out": 0.2,
+      "season": "Apr-Sep (2026)",
+      "sigma": 2.0,
+      "t_bjd": 2461179.742278,
+      "unit": "min"
+     },
+     {
+      "channel": "ETV_comb",
+      "cost": 1,
+      "epoch_id": "ETV_outer_quad2",
+      "epoch_idx": 3,
+      "instrument": "TESS_ETV",
+      "mu_by_model": [
+       -50.554088581,
+       -59.769817892,
+       -47.009236943,
+       -45.482421218,
+       -38.044019437,
+       0.0
+      ],
+      "phase_in": 0.0,
+      "phase_out": 0.7,
+      "season": "Apr-Sep (2026)",
+      "sigma": 2.0,
+      "t_bjd": 2461262.485943,
+      "unit": "min"
+     },
+     {
+      "channel": "AST_da",
+      "cost": 2,
+      "epoch_id": "GAIA_DR4_da",
+      "epoch_idx": 4,
+      "instrument": "Gaia_DR4",
+      "mu_by_model": [
+       0.080341878,
+       0.07194196,
+       0.372741755,
+       0.539156832,
+       0.227201398,
+       0.141524794
+      ],
+      "phase_in": 0.0,
+      "phase_out": 0.25,
+      "season": "Gaia DR4 Epoch Astrometry",
+      "sigma": 0.05,
+      "t_bjd": 2461188.016645,
+      "unit": "mas"
+     },
+     {
+      "channel": "AST_dd",
+      "cost": 2,
+      "epoch_id": "GAIA_DR4_dd",
+      "epoch_idx": 5,
+      "instrument": "Gaia_DR4",
+      "mu_by_model": [
+       -0.208516742,
+       -0.186715862,
+       -0.967402035,
+       -1.399310406,
+       -0.589671245,
+       -0.367308925
+      ],
+      "phase_in": 0.0,
+      "phase_out": 0.6,
+      "season": "Gaia DR4 Epoch Astrometry",
+      "sigma": 0.05,
+      "t_bjd": 2461245.93721,
+      "unit": "mas"
+     },
+     {
+      "channel": "RV_total",
+      "cost": 3,
+      "epoch_id": "RV_in_phi025",
+      "epoch_idx": 6,
+      "instrument": "HighRes_RV",
+      "mu_by_model": [
+       4.94264593,
+       7.247249145,
+       3.364121934,
+       11.669177163,
+       20.024461459,
+       26.554636476
+      ],
+      "phase_in": 0.25,
+      "phase_out": 0.150923,
+      "season": "Apr-Sep (2026)",
+      "sigma": 1.0,
+      "t_bjd": 2461171.620605,
+      "unit": "km/s"
+     },
+     {
+      "channel": "RV_total",
+      "cost": 3,
+      "epoch_id": "RV_in_phi075",
+      "epoch_idx": 7,
+      "instrument": "HighRes_RV",
+      "mu_by_model": [
+       47.211355982,
+       54.421899414,
+       46.575833171,
+       53.901358724,
+       31.780038454,
+       32.01891631
+      ],
+      "phase_in": 0.75,
+      "phase_out": 0.180825,
+      "season": "Apr-Sep (2026)",
+      "sigma": 1.0,
+      "t_bjd": 2461176.569095,
+      "unit": "km/s"
+     },
+     {
+      "channel": "RV_sb3_split",
+      "cost": 3,
+      "epoch_id": "RV_out_peri_SB3",
+      "epoch_idx": 8,
+      "instrument": "HighRes_RV",
+      "mu_by_model": [
+       7.279143498,
+       14.966044573,
+       0.0,
+       0.0,
+       7.854324245,
+       0.81552622
+      ],
+      "phase_in": 0.562472,
+      "phase_out": 0.05,
+      "season": "Apr-Sep (2026)",
+      "sigma": 1.0,
+      "t_bjd": 2461154.919178,
+      "unit": "km/s"
+     },
+     {
+      "channel": "RV_total",
+      "cost": 3,
+      "epoch_id": "RV_out_apo",
+      "epoch_idx": 9,
+      "instrument": "HighRes_RV",
+      "mu_by_model": [
+       17.264341652,
+       5.624803197,
+       17.83413553,
+       8.808016642,
+       8.563549762,
+       -0.601459644
+      ],
+      "phase_in": 0.086919,
+      "phase_out": 0.5,
+      "season": "Apr-Sep (2026)",
+      "sigma": 1.0,
+      "t_bjd": 2461229.388477,
+      "unit": "km/s"
+     }
+    ],
+    "model_ids": [
+     "H1_lum_loQ_pro",
+     "H1_lum_hiQ_ret",
+     "H2_dark_WD",
+     "H2_dark_NS",
+     "H3_crowd_apsid",
+     "H3_crowd_unbnd"
+    ],
+    "model_physics_diagnostics": [
+     {
+      "K_in_kms": 51.907272,
+      "K_out_kms": 26.962741,
+      "M12_msun": 1.35,
+      "M3_msun": 1.242,
+      "P_in_d": 9.89698,
+      "P_out_over_P_in": 16.720993,
+      "a_phot_mas": 0.319168,
+      "e_in": 0.03,
+      "etv_ptp_min": 102.732758,
+      "etv_rms_min": 32.720993,
+      "family": "H1_luminous_tertiary",
+      "i_mut_deg": 15.0,
+      "id": "H1_lum_loQ_pro",
+      "l3_frac": 0.38,
+      "q_out": 0.92
+     },
+     {
+      "K_in_kms": 47.037707,
+      "K_out_kms": 34.575393,
+      "M12_msun": 1.05,
+      "M3_msun": 1.6275,
+      "P_in_d": 9.89698,
+      "P_out_over_P_in": 16.720993,
+      "a_phot_mas": 0.285798,
+      "e_in": 0.14,
+      "etv_ptp_min": 120.72201,
+      "etv_rms_min": 38.317568,
+      "family": "H1_luminous_tertiary",
+      "i_mut_deg": 158.0,
+      "id": "H1_lum_hiQ_ret",
+      "l3_frac": 0.52,
+      "q_out": 1.55
+     },
+     {
+      "K_in_kms": 49.994573,
+      "K_out_kms": 25.888639,
+      "M12_msun": 1.25,
+      "M3_msun": 1.125,
+      "P_in_d": 9.89698,
+      "P_out_over_P_in": 16.720993,
+      "a_phot_mas": 1.480763,
+      "e_in": 0.03,
+      "etv_ptp_min": 95.093705,
+      "etv_rms_min": 30.194931,
+      "family": "H2_dark_WD_NS",
+      "i_mut_deg": 22.0,
+      "id": "H2_dark_WD",
+      "l3_frac": 0.0,
+      "q_out": 0.9
+     },
+     {
+      "K_in_kms": 45.526825,
+      "K_out_kms": 37.446936,
+      "M12_msun": 0.98,
+      "M3_msun": 1.813,
+      "P_in_d": 9.89698,
+      "P_out_over_P_in": 16.720993,
+      "a_phot_mas": 2.141868,
+      "e_in": 0.16,
+      "etv_ptp_min": 89.160777,
+      "etv_rms_min": 28.995582,
+      "family": "H2_dark_WD_NS",
+      "i_mut_deg": 45.0,
+      "id": "H2_dark_NS",
+      "l3_frac": 0.0,
+      "q_out": 1.85
+     },
+     {
+      "K_in_kms": 48.904833,
+      "K_out_kms": 29.628108,
+      "M12_msun": 1.15,
+      "M3_msun": 1.3225,
+      "P_in_d": 9.89698,
+      "P_out_over_P_in": 16.720993,
+      "a_phot_mas": 0.902586,
+      "e_in": 0.22,
+      "etv_ptp_min": 104.837608,
+      "etv_rms_min": 33.266339,
+      "family": "H3_crowd_blend",
+      "i_mut_deg": 25.0,
+      "id": "H3_crowd_apsid",
+      "l3_frac": 0.25,
+      "q_out": 1.15
+     },
+     {
+      "K_in_kms": 49.318888,
+      "K_out_kms": 29.199316,
+      "M12_msun": 1.2,
+      "M3_msun": 1.32,
+      "P_in_d": 9.89698,
+      "P_out_over_P_in": 16.720993,
+      "a_phot_mas": 0.562225,
+      "e_in": 0.03,
+      "etv_ptp_min": 0.0,
+      "etv_rms_min": 0.0,
+      "family": "H3_crowd_blend",
+      "i_mut_deg": 30.0,
+      "id": "H3_crowd_unbnd",
+      "l3_frac": 0.02,
+      "q_out": 1.1
+     }
+    ],
+    "n_candidate_epochs": 10,
+    "n_certified_3sigma_probes": 10,
+    "n_models": 6,
+    "nonadaptive_exact": {
+     "min_cost": 4,
+     "min_cost_epochs": 3,
+     "min_cost_probes": [
+      "GAIA_DR4_dd",
+      "TESS_sec_phase",
+      "TESS_sec_depth"
+     ],
+     "min_epochs": 3,
+     "min_epochs_cost": 4,
+     "min_epochs_probes": [
+      "TESS_sec_phase",
+      "TESS_sec_depth",
+      "GAIA_DR4_dd"
+     ],
+     "min_epochs_schedule": [
+      {
+       "cost": 1,
+       "epoch_id": "TESS_sec_phase",
+       "instrument": "TESS_archival",
+       "phase_in": 0.5,
+       "phase_out": 0.159105,
+       "probe_id": "TESS_sec_phase",
+       "t_bjd": 2460842.0
+      },
+      {
+       "cost": 1,
+       "epoch_id": "TESS_sec_depth",
+       "instrument": "TESS_archival",
+       "phase_in": 0.5,
+       "phase_out": 0.747891,
+       "probe_id": "TESS_sec_depth",
+       "t_bjd": 2460112.0
+      },
+      {
+       "cost": 2,
+       "epoch_id": "GAIA_DR4_dd",
+       "instrument": "Gaia_DR4",
+       "phase_in": 0.0,
+       "phase_out": 0.6,
+       "probe_id": "GAIA_DR4_dd",
+       "t_bjd": 2461245.93721
+      }
+     ],
+     "resolvable": true
+    },
+    "oed_comparison": {
+     "D_Optimal_Fisher": {
+      "cost_to_full_resolution": 10,
+      "epochs_to_full_resolution": 5,
+      "mean_fim_variant": {
+       "cost_to_full_resolution": 8,
+       "epochs_to_full_resolution": 4,
+       "final_logdet_fim": 48.624264,
+       "resolved_all": true,
+       "selected_epoch_order": [
+        "RV_in_phi025",
+        "ETV_outer_quad1",
+        "RV_out_peri_SB3",
+        "TESS_sec_phase",
+        "RV_out_apo",
+        "RV_in_phi075",
+        "GAIA_DR4_dd",
+        "ETV_outer_quad2",
+        "TESS_sec_depth",
+        "GAIA_DR4_da"
+       ]
+      },
+      "method": "Bayesian_E_D_Optimal_FIM_Chaloner_Verdinelli_1995",
+      "min_probe_fim_trace": 74.3187,
+      "resolved_all": true,
+      "top4_epochs": [
+       "RV_in_phi025",
+       "TESS_sec_phase",
+       "RV_in_phi075",
+       "ETV_outer_quad1"
+      ]
+     },
+     "Greedy_Bayesian_MI_Adaptive": {
+      "expected_cost": 5.333333,
+      "expected_epochs": 2.666667,
+      "root_probe": "TESS_sec_phase",
+      "worst_cost": 6,
+      "worst_epochs": 3
+     },
+     "Greedy_Bayesian_MI_NonAdaptive": {
+      "cost": 6,
+      "epochs": 3,
+      "probes": [
+       "TESS_sec_phase",
+       "RV_in_phi075",
+       "GAIA_DR4_dd"
+      ]
+     },
+     "PA_MSR_Exact_Adaptive_MinCost": {
+      "expected_cost": 3.0,
+      "expected_epochs": 2.666667,
+      "worst_cost": 4,
+      "worst_epochs": 3
+     },
+     "PA_MSR_Exact_Adaptive_MinEpochs": {
+      "expected_cost": 3.0,
+      "expected_epochs": 2.666667,
+      "worst_cost": 4,
+      "worst_epochs": 3
+     },
+     "PA_MSR_Exact_NonAdaptive": {
+      "epochs_at_min_cost": 3,
+      "expected_epochs": 3,
+      "min_weighted_cost": 4,
+      "worst_cost_at_min_epochs": 4,
+      "worst_epochs": 3
+     },
+     "Random_Phase_Cadence": {
+      "cost_max": 17,
+      "cost_mean": 10.175,
+      "cost_median": 11,
+      "cost_min": 5,
+      "cost_p95": 15,
+      "epochs_max": 9,
+      "epochs_mean": 5.2,
+      "epochs_median": 5,
+      "epochs_min": 3,
+      "epochs_p95": 7,
+      "n_resolved": 40,
+      "n_seeds": 40
+     },
+     "Uniform_Phase_Cadence": {
+      "cost_to_full_resolution": 7,
+      "epochs_to_full_resolution": 3
+     }
+    },
+    "post_tess_conditioned": {
+     "TESS_outcome_H1_luminous": {
+      "b_star_adapt": 1,
+      "b_star_fixed": 1,
+      "chi_G_pair": 1,
+      "cost_star_adapt": 1,
+      "cost_star_fixed": 1,
+      "optimal_followup_fixed_probes": [
+       "ETV_outer_quad1"
+      ],
+      "optimal_followup_tree_min_cost": {
+       "branch_0": {
+        "label": 0,
+        "models": [
+         "H1_lum_loQ_pro"
+        ],
+        "type": "leaf"
+       },
+       "branch_1": {
+        "label": 1,
+        "models": [
+         "H1_lum_hiQ_ret"
+        ],
+        "type": "leaf"
+       },
+       "cost": 1,
+       "epoch_id": "ETV_outer_quad1",
+       "instrument": "TESS_ETV",
+       "phase_in": 0.0,
+       "phase_out": 0.2,
+       "probe_id": "ETV_outer_quad1",
+       "probe_index": 0,
+       "t_bjd": 2461179.742278,
+       "threshold": 55.230963983,
+       "type": "split",
+       "unit": "min"
+      },
+      "resolvable": true,
+      "surviving_models": [
+       "H1_lum_loQ_pro",
+       "H1_lum_hiQ_ret"
+      ]
+     },
+     "TESS_outcome_H2_dark_WD_NS": {
+      "b_star_adapt": 1,
+      "b_star_fixed": 1,
+      "chi_G_pair": 1,
+      "cost_star_adapt": 1,
+      "cost_star_fixed": 1,
+      "optimal_followup_fixed_probes": [
+       "ETV_outer_quad1"
+      ],
+      "optimal_followup_tree_min_cost": {
+       "branch_0": {
+        "label": 1,
+        "models": [
+         "H2_dark_NS"
+        ],
+        "type": "leaf"
+       },
+       "branch_1": {
+        "label": 0,
+        "models": [
+         "H2_dark_WD"
+        ],
+        "type": "leaf"
+       },
+       "cost": 1,
+       "epoch_id": "ETV_outer_quad1",
+       "instrument": "TESS_ETV",
+       "phase_in": 0.0,
+       "phase_out": 0.2,
+       "probe_id": "ETV_outer_quad1",
+       "probe_index": 0,
+       "t_bjd": 2461179.742278,
+       "threshold": 43.570714762,
+       "type": "split",
+       "unit": "min"
+      },
+      "resolvable": true,
+      "surviving_models": [
+       "H2_dark_WD",
+       "H2_dark_NS"
+      ]
+     },
+     "TESS_outcome_H3_crowded_or_blended": {
+      "b_star_adapt": 2,
+      "b_star_fixed": 2,
+      "chi_G_pair": 1,
+      "cost_star_adapt": 3,
+      "cost_star_fixed": 3,
+      "optimal_followup_fixed_probes": [
+       "ETV_outer_quad1",
+       "GAIA_DR4_dd"
+      ],
+      "optimal_followup_tree_min_cost": {
+       "branch_0": {
+        "label": 2,
+        "models": [
+         "H3_crowd_unbnd"
+        ],
+        "type": "leaf"
+       },
+       "branch_1": {
+        "branch_0": {
+         "label": 1,
+         "models": [
+          "H3_crowd_apsid"
+         ],
+         "type": "leaf"
+        },
+        "branch_1": {
+         "label": 0,
+         "models": [
+          "H1_lum_loQ_pro"
+         ],
+         "type": "leaf"
+        },
+        "cost": 2,
+        "epoch_id": "GAIA_DR4_dd",
+        "instrument": "Gaia_DR4",
+        "phase_in": 0.0,
+        "phase_out": 0.6,
+        "probe_id": "GAIA_DR4_dd",
+        "probe_index": 2,
+        "t_bjd": 2461245.93721,
+        "threshold": -0.478490085,
+        "type": "split",
+        "unit": "mas"
+       },
+       "cost": 1,
+       "epoch_id": "ETV_outer_quad1",
+       "instrument": "TESS_ETV",
+       "phase_in": 0.0,
+       "phase_out": 0.2,
+       "probe_id": "ETV_outer_quad1",
+       "probe_index": 0,
+       "t_bjd": 2461179.742278,
+       "threshold": 25.530494934,
+       "type": "split",
+       "unit": "min"
+      },
+      "resolvable": true,
+      "surviving_models": [
+       "H1_lum_loQ_pro",
+       "H3_crowd_apsid",
+       "H3_crowd_unbnd"
+      ]
+     }
+    },
+    "resolvable": true,
+    "scenario_state": "ARCHIVAL_PRE_TESS_GAIA_ONLY_BASELINE",
+    "target": "TIC 331133895_pre_tess_gaia_only",
+    "tess_empirical_finding": "PRE_TESS_GAIA_DR3_REFUTED_9p897D_ALIAS",
+    "unique_timestamps_verified": true
+   },
+   "followup_shift_summary": {
+    "TIC 206461624": {
+     "empirical_trigger": "NO_CONFIRMED_ECLIPSE_IN_TESS (S1/S28/S68/S92/S95, 2581 d, 100% phase)",
+     "instruments_active": [
+      "HighRes_RV (SB2 + 6 d cadence + outer reflex)",
+      "Gaia_DR4"
+     ],
+     "instruments_retired": [
+      "TESS_archival (eclipse depth/phase)",
+      "TESS_ETV"
+     ],
+     "post_tess_fixed_probes": [
+      "RV_dt5p91d_quad23p6",
+      "RV_out_peri_tot",
+      "GAIA_DR4_da",
+      "RV_out_peri02_SB3"
+     ],
+     "post_tess_min_cost_adapt": 9,
+     "post_tess_min_epochs_adapt": 3,
+     "post_tess_root_probe": "RV_dt5p91d_quad23p6",
+     "pre_tess_fixed_probes": [
+      "ETV_outer_quad1",
+      "TESS_sec_phase",
+      "TESS_sec_depth",
+      "TESS_next_depth_drift"
+     ],
+     "pre_tess_min_cost_adapt": 3,
+     "pre_tess_min_epochs_adapt": 3,
+     "pre_tess_root_probe": "TESS_sec_depth"
+    },
+    "TIC 331133895": {
+     "empirical_trigger": "True P_in = 4.9673518 d (= P_Gaia/2, circular) + 34 lockstep eclipses + ~25-28 min ETVs",
+     "noise_false_positive_ruled_out_by_tess": true,
+     "post_tess_P_in_d": 4.967352,
+     "post_tess_min_cost_adapt": 4,
+     "post_tess_min_epochs_adapt": 3,
+     "post_tess_root_probe": "TESS_depth_drift_zlk_mag",
+     "pre_tess_P_in_d": 9.89698,
+     "pre_tess_min_cost_adapt": 4,
+     "pre_tess_min_epochs_adapt": 3,
+     "pre_tess_root_probe": "TESS_sec_depth"
+    }
+   }
+  },
+  "borkovits_2015_parity_audit": {
+   "borkovits_2015_even_etv_parity_verified": true,
+   "max_circular_etv_even_error_min": 0.0,
+   "max_edgeon_rv_prec_even_error_kms": 0.0,
+   "max_nodal_rate_odd_error_mmag_yr": 0.0,
+   "nodal_precession_sign_caveat": "The sign of di_in/dt ~ sin(i_m)*cos(i_m)*sin(Delta_Omega) depends on sin(Delta_Omega) (fixed Delta_Omega assumption unless outer/inner node orientation is independently constrained).",
+   "nodal_rate_odd_parity_verified": true,
+   "quad_rv_prec_edgeon_even_parity_verified": true,
+   "witnesses": [
+    {
+     "edgeon_rv_prec_200d_pro_kms": -1.665259,
+     "edgeon_rv_prec_200d_ret_kms": -1.665259,
+     "etv_phi035_pro_min": 5.370663,
+     "etv_phi035_ret_min": 5.370663,
+     "i_mut_pro_deg": 10.0,
+     "i_mut_ret_deg": 170.0,
+     "nodal_rate_pro_mmag_yr": 14.776867,
+     "nodal_rate_ret_mmag_yr": -14.776867
+    },
+    {
+     "edgeon_rv_prec_200d_pro_kms": -4.437556,
+     "edgeon_rv_prec_200d_ret_kms": -4.437556,
+     "etv_phi035_pro_min": 3.552447,
+     "etv_phi035_ret_min": 3.552447,
+     "i_mut_pro_deg": 30.0,
+     "i_mut_ret_deg": 150.0,
+     "nodal_rate_pro_mmag_yr": 37.416341,
+     "nodal_rate_ret_mmag_yr": -37.416341
+    },
+    {
+     "edgeon_rv_prec_200d_pro_kms": -9.676601,
+     "edgeon_rv_prec_200d_ret_kms": -9.676601,
+     "etv_phi035_pro_min": -0.064224,
+     "etv_phi035_ret_min": -0.064224,
+     "i_mut_pro_deg": 56.0,
+     "i_mut_ret_deg": 124.0,
+     "nodal_rate_pro_mmag_yr": 40.058671,
+     "nodal_rate_ret_mmag_yr": -40.058671
+    }
+   ]
+  },
+  "borkovits_2015_parity_verified": true,
+  "controls": {
+   "all_passed": true,
+   "controls": {
+    "NC1_degraded_snr_impossibility": {
+     "TIC_206461624": {
+      "chi_G_pair": 6,
+      "colliding_witness_pair": [
+       "C1_cessation_pro_P23p6",
+       "C2_cessation_ret_P23p6"
+      ],
+      "resolvable": false
+     },
+     "TIC_331133895": {
+      "chi_G_pair": 7,
+      "colliding_witness_pair": [
+       "L1_lum_MS_copl_diluted",
+       "L2_lum_MS_incl_zlk"
+      ],
+      "resolvable": false
+     },
+     "pass": true
+    },
+    "NC2_tampered_integer_packing_rejected": {
+     "accepted": false,
+     "claimed_L": 1,
+     "observed_max_class_weight": 2,
+     "pass": true
+    },
+    "NC3_illegal_depth1_tree_rejected": {
+     "O3_error": "misclassified state 2: tree=0 != true=1",
+     "O3_tree_accepted": false,
+     "colliding_triple_tree_accepted": false,
+     "pass": true,
+     "triple_error": "misclassified state 1: tree=0 != true=1"
+    },
+    "NC4_tampered_catalog_sha256_rejected": {
+     "pass": true,
+     "rejected": true,
+     "tampered_prefix_detected": true
+    },
+    "PC1_pamsr_core_laws": {
+     "G4_b2": {
+      "M_adapt": 1,
+      "M_fixed": 2,
+      "rho_fixed": [
+       4,
+       3
+      ]
+     },
+     "O3": {
+      "M": 2,
+      "chi": 1,
+      "rho": [
+       3,
+       2
+      ]
+     },
+     "O5_x_O5": {
+      "exact": 8,
+      "lovasz_LB": 7,
+      "mixed_LB": 8,
+      "naive": 9
+     },
+     "RowSplit6": {
+      "M_exact": 4,
+      "M_row_respecting": 5
+     },
+     "pass": true
+    },
+    "PC2_dyadic_cubic_q_out_brackets": {
+     "TIC_206461624_q_out_1sigma": [
+      0.3489,
+      0.6449
+     ],
+     "TIC_331133895_q_out_1sigma": [
+      0.8076,
+      2.2013
+     ],
+     "max_cubic_residual": 0.0,
+     "pass": true
+    }
+   }
+  },
+  "inputs_sha256": {
+   "gaia-catalogs-20261221.tar": "7630ca0dfbd2cbe121d77898e321eee43eef426bd8f5391e3eb744b0a31e42c6",
+   "tess-lightcurves-20261221.tar": "82d0db13b2fb2464b3b02cbb4ba7cd0e153b4eff633bece32b513924ca9e19f6"
+  },
+  "joint_two_target_campaign": {
+   "joint_campaign_totals": {
+    "total_min_cost_adaptive": 13,
+    "total_min_cost_fixed": 16,
+    "total_min_epochs_adaptive": 6,
+    "total_min_epochs_fixed": 8
+   },
+   "joint_states": 42,
+   "n1_TIC206461624": 6,
+   "n2_TIC331133895": 7,
+   "regime_A_local_b1": {
+    "M1": 3,
+    "M2": 4,
+    "exact_M_local": 12,
+    "lovasz_LB": 11,
+    "mixed_fractional_integral_LB": 12,
+    "naive_product": 12,
+    "rho1": [
+     3,
+     1
+    ],
+    "rho2": [
+     7,
+     2
+    ],
+    "sandwich_verified": true
+   },
+   "regime_C_shared_b1": {
+    "K_shared_bits": 5,
+    "K_static_bits": 5,
+    "M_shared": 21,
+    "M_static": 21,
+    "closed_form_exact_match": true,
+    "shared_saves_bits": 0,
+    "shared_saves_classes": 0,
+    "target1_split": [
+     3,
+     3
+    ],
+    "target2_split": [
+     4,
+     3
+    ]
+   }
+  },
+  "mode": "full",
+  "no_synthetic_orbit_sense_audit": {
+   "forward_model_rejects_removed_channel": true,
+   "no_synthetic_orbit_sense_channel_verified": true,
+   "scenarios_checked": 6,
+   "total_epochs_checked": 54
+  },
+  "no_synthetic_orbit_sense_channel_verified": true,
+  "package": "followup-scheduler-v1",
+  "primary_targets": {
+   "TIC 206461624": {
+    "M_star_curve": {
+     "b0": {
+      "K_adapt_bits": 3,
+      "K_fixed_bits": 3,
+      "M_adapt": 6,
+      "M_fixed": 6,
+      "rho_adapt": [
+       6,
+       1
+      ],
+      "rho_fixed": [
+       6,
+       1
+      ],
+      "strict_adapt_vs_fixed_M": false
+     },
+     "b1": {
+      "K_adapt_bits": 2,
+      "K_fixed_bits": 2,
+      "M_adapt": 3,
+      "M_fixed": 3,
+      "rho_adapt": [
+       3,
+       1
+      ],
+      "rho_fixed": [
+       3,
+       1
+      ],
+      "strict_adapt_vs_fixed_M": false
+     },
+     "b2": {
+      "K_adapt_bits": 1,
+      "K_fixed_bits": 1,
+      "M_adapt": 2,
+      "M_fixed": 2,
+      "rho_adapt": [
+       3,
+       2
+      ],
+      "rho_fixed": [
+       5,
+       3
+      ],
+      "strict_adapt_vs_fixed_M": false
+     },
+     "b3": {
+      "K_adapt_bits": 0,
+      "K_fixed_bits": 1,
+      "M_adapt": 1,
+      "M_fixed": 2,
+      "rho_adapt": [
+       1,
+       1
+      ],
+      "rho_fixed": [
+       5,
+       4
+      ],
+      "strict_adapt_vs_fixed_M": true
+     }
+    },
+    "adaptive_min_cost": {
+     "expected_cost": 7.5,
+     "expected_epochs": 2.666667,
+     "objective": "cost",
+     "resolvable": true,
+     "tree": {
+      "branch_0": {
+       "branch_0": {
+        "label": 2,
+        "models": [
+         "C3_cessation_halfP_11p8"
+        ],
+        "type": "leaf"
+       },
+       "branch_1": {
+        "branch_0": {
+         "label": 0,
+         "models": [
+          "C1_cessation_pro_P23p6"
+         ],
+         "type": "leaf"
+        },
+        "branch_1": {
+         "label": 1,
+         "models": [
+          "C2_cessation_ret_P23p6"
+         ],
+         "type": "leaf"
+        },
+        "cost": 3,
+        "epoch_id": "RV_out_peri02_SB3",
+        "instrument": "HighRes_RV",
+        "phase_in": 0.325384,
+        "phase_out": 0.02,
+        "probe_id": "RV_out_peri02_SB3",
+        "probe_index": 7,
+        "t_bjd": 2461201.384158,
+        "threshold": 5.098877136,
+        "type": "split",
+        "unit": "km/s"
+       },
+       "cost": 3,
+       "epoch_id": "RV_dt2p95d_quad11p8",
+       "instrument": "HighRes_RV",
+       "phase_in": 0.125,
+       "phase_out": 0.218324,
+       "probe_id": "RV_dt2p95d_quad11p8",
+       "probe_index": 1,
+       "t_bjd": 2461243.917615,
+       "threshold": -5.761879913,
+       "type": "split",
+       "unit": "km/s"
+      },
+      "branch_1": {
+       "branch_0": {
+        "branch_0": {
+         "label": 4,
+         "models": [
+          "C5_substellar_or_low_K_inner"
+         ],
+         "type": "leaf"
+        },
+        "branch_1": {
+         "label": 3,
+         "models": [
+          "C4_gaia_eb_artifact_sb1"
+         ],
+         "type": "leaf"
+        },
+        "cost": 3,
+        "epoch_id": "RV_out_peri_tot",
+        "instrument": "HighRes_RV",
+        "phase_in": 0.506867,
+        "phase_out": 0.04,
+        "probe_id": "RV_out_peri_tot",
+        "probe_index": 6,
+        "t_bjd": 2461205.67345,
+        "threshold": -16.736344544,
+        "type": "split",
+        "unit": "km/s"
+       },
+       "branch_1": {
+        "label": 5,
+        "models": [
+         "C6_bg_contaminant_artifact"
+        ],
+        "type": "leaf"
+       },
+       "cost": 2,
+       "epoch_id": "GAIA_DR4_da",
+       "instrument": "Gaia_DR4",
+       "phase_in": 0.0,
+       "phase_out": 0.25,
+       "probe_id": "GAIA_DR4_da",
+       "probe_index": 0,
+       "t_bjd": 2461250.711016,
+       "threshold": -0.253015388,
+       "type": "split",
+       "unit": "mas"
+      },
+      "cost": 3,
+      "epoch_id": "RV_dt5p91d_quad23p6",
+      "instrument": "HighRes_RV",
+      "phase_in": 0.25,
+      "phase_out": 0.232099,
+      "probe_id": "RV_dt5p91d_quad23p6",
+      "probe_index": 2,
+      "t_bjd": 2461246.871958,
+      "threshold": -21.652595425,
+      "type": "split",
+      "unit": "km/s"
+     },
+     "worst_cost": 9,
+     "worst_epochs": 3
+    },
+    "adaptive_min_epochs": {
+     "expected_cost": 7.5,
+     "expected_epochs": 2.666667,
+     "objective": "epochs",
+     "resolvable": true,
+     "tree": {
+      "branch_0": {
+       "branch_0": {
+        "label": 2,
+        "models": [
+         "C3_cessation_halfP_11p8"
+        ],
+        "type": "leaf"
+       },
+       "branch_1": {
+        "branch_0": {
+         "label": 0,
+         "models": [
+          "C1_cessation_pro_P23p6"
+         ],
+         "type": "leaf"
+        },
+        "branch_1": {
+         "label": 1,
+         "models": [
+          "C2_cessation_ret_P23p6"
+         ],
+         "type": "leaf"
+        },
+        "cost": 3,
+        "epoch_id": "RV_out_peri02_SB3",
+        "instrument": "HighRes_RV",
+        "phase_in": 0.325384,
+        "phase_out": 0.02,
+        "probe_id": "RV_out_peri02_SB3",
+        "probe_index": 7,
+        "t_bjd": 2461201.384158,
+        "threshold": 5.098877136,
+        "type": "split",
+        "unit": "km/s"
+       },
+       "cost": 3,
+       "epoch_id": "RV_dt2p95d_quad11p8",
+       "instrument": "HighRes_RV",
+       "phase_in": 0.125,
+       "phase_out": 0.218324,
+       "probe_id": "RV_dt2p95d_quad11p8",
+       "probe_index": 1,
+       "t_bjd": 2461243.917615,
+       "threshold": -5.761879913,
+       "type": "split",
+       "unit": "km/s"
+      },
+      "branch_1": {
+       "branch_0": {
+        "branch_0": {
+         "label": 4,
+         "models": [
+          "C5_substellar_or_low_K_inner"
+         ],
+         "type": "leaf"
+        },
+        "branch_1": {
+         "label": 3,
+         "models": [
+          "C4_gaia_eb_artifact_sb1"
+         ],
+         "type": "leaf"
+        },
+        "cost": 3,
+        "epoch_id": "RV_out_peri_tot",
+        "instrument": "HighRes_RV",
+        "phase_in": 0.506867,
+        "phase_out": 0.04,
+        "probe_id": "RV_out_peri_tot",
+        "probe_index": 6,
+        "t_bjd": 2461205.67345,
+        "threshold": -16.736344544,
+        "type": "split",
+        "unit": "km/s"
+       },
+       "branch_1": {
+        "label": 5,
+        "models": [
+         "C6_bg_contaminant_artifact"
+        ],
+        "type": "leaf"
+       },
+       "cost": 2,
+       "epoch_id": "GAIA_DR4_da",
+       "instrument": "Gaia_DR4",
+       "phase_in": 0.0,
+       "phase_out": 0.25,
+       "probe_id": "GAIA_DR4_da",
+       "probe_index": 0,
+       "t_bjd": 2461250.711016,
+       "threshold": -0.253015388,
+       "type": "split",
+       "unit": "mas"
+      },
+      "cost": 3,
+      "epoch_id": "RV_dt5p91d_quad23p6",
+      "instrument": "HighRes_RV",
+      "phase_in": 0.25,
+      "phase_out": 0.232099,
+      "probe_id": "RV_dt5p91d_quad23p6",
+      "probe_index": 2,
+      "t_bjd": 2461246.871958,
+      "threshold": -21.652595425,
+      "type": "split",
+      "unit": "km/s"
+     },
+     "worst_cost": 9,
+     "worst_epochs": 3
+    },
+    "adaptive_vs_nonadaptive": {
+     "family_query_b_adapt": 2,
+     "family_query_b_fixed": 2,
+     "family_query_strict_epoch_sep": false,
+     "followup_only_b_adapt": 3,
+     "followup_only_b_fixed": 4,
+     "followup_only_cost_adapt": 9,
+     "followup_only_cost_fixed": 11,
+     "full_identity_b_adapt": 3,
+     "full_identity_b_fixed": 4,
+     "full_identity_cost_adapt": 9,
+     "full_identity_cost_fixed": 11,
+     "full_identity_strict_cost_sep": true,
+     "full_identity_strict_epoch_sep": true
+    },
+    "chi_G_pair": 1,
+    "forward_observables_table": [
+     {
+      "channel": "AST_da",
+      "cost": 2,
+      "epoch_id": "GAIA_DR4_da",
+      "epoch_idx": 0,
+      "instrument": "Gaia_DR4",
+      "mu_by_model": [
+       -0.379561776,
+       -0.359849881,
+       -0.394364645,
+       -0.389278786,
+       -0.429904254,
+       -0.146180896
+      ],
+      "phase_in": 0.0,
+      "phase_out": 0.25,
+      "season": "Gaia DR4 Epoch Astrometry",
+      "sigma": 0.05,
+      "t_bjd": 2461250.711016,
+      "unit": "mas"
+     },
+     {
+      "channel": "AST_dd",
+      "cost": 2,
+      "epoch_id": "GAIA_DR4_dd",
+      "epoch_idx": 1,
+      "instrument": "Gaia_DR4",
+      "mu_by_model": [
+       0.131939463,
+       0.125087412,
+       0.137085088,
+       0.135317193,
+       0.149439011,
+       0.050813939
+      ],
+      "phase_in": 0.0,
+      "phase_out": 0.55,
+      "season": "Gaia DR4 Epoch Astrometry",
+      "sigma": 0.05,
+      "t_bjd": 2461315.050395,
+      "unit": "mas"
+     },
+     {
+      "channel": "RV_total",
+      "cost": 3,
+      "epoch_id": "RV_dt2p95d_quad11p8",
+      "epoch_idx": 2,
+      "instrument": "HighRes_RV",
+      "mu_by_model": [
+       3.787495095,
+       -3.075034266,
+       -28.359255799,
+       -12.092874322,
+       -8.44872556,
+       -11.223666606
+      ],
+      "phase_in": 0.125,
+      "phase_out": 0.218324,
+      "season": "Jun-Nov (2026)",
+      "sigma": 1.0,
+      "t_bjd": 2461243.917615,
+      "unit": "km/s"
+     },
+     {
+      "channel": "RV_total",
+      "cost": 3,
+      "epoch_id": "RV_dt5p91d_quad23p6",
+      "epoch_idx": 3,
+      "instrument": "HighRes_RV",
+      "mu_by_model": [
+       -27.189894349,
+       -32.174113598,
+       -61.527305481,
+       -11.43864384,
+       -16.115296501,
+       -11.927453929
+      ],
+      "phase_in": 0.25,
+      "phase_out": 0.232099,
+      "season": "Jun-Nov (2026)",
+      "sigma": 1.0,
+      "t_bjd": 2461246.871958,
+      "unit": "km/s"
+     },
+     {
+      "channel": "RV_sb2_split",
+      "cost": 3,
+      "epoch_id": "RV_dt8p86d_SB2",
+      "epoch_idx": 4,
+      "instrument": "HighRes_RV",
+      "mu_by_model": [
+       59.86151932,
+       47.912838362,
+       22.245921224,
+       0.0,
+       0.227388528,
+       2.381065923
+      ],
+      "phase_in": 0.375,
+      "phase_out": 0.245875,
+      "season": "Jun-Nov (2026)",
+      "sigma": 1.0,
+      "t_bjd": 2461249.826301,
+      "unit": "km/s"
+     },
+     {
+      "channel": "RV_total",
+      "cost": 3,
+      "epoch_id": "RV_dt17p7d_quad23p6",
+      "epoch_idx": 5,
+      "instrument": "HighRes_RV",
+      "mu_by_model": [
+       3.49325272,
+       -3.707385622,
+       -58.587284142,
+       -8.800413427,
+       -5.930470668,
+       -8.379488759
+      ],
+      "phase_in": 0.75,
+      "phase_out": 0.287201,
+      "season": "Jun-Nov (2026)",
+      "sigma": 1.0,
+      "t_bjd": 2461258.68933,
+      "unit": "km/s"
+     },
+     {
+      "channel": "RV_sb2_split",
+      "cost": 3,
+      "epoch_id": "RV_cyc1_phi025_SB2",
+      "epoch_idx": 6,
+      "instrument": "HighRes_RV",
+      "mu_by_model": [
+       26.402397768,
+       28.128358639,
+       89.959317138,
+       0.0,
+       0.096053182,
+       0.76920711
+      ],
+      "phase_in": 0.25,
+      "phase_out": 0.342303,
+      "season": "Jun-Nov (2026)",
+      "sigma": 1.0,
+      "t_bjd": 2461270.506702,
+      "unit": "km/s"
+     },
+     {
+      "channel": "RV_total",
+      "cost": 3,
+      "epoch_id": "RV_out_peri_tot",
+      "epoch_idx": 7,
+      "instrument": "HighRes_RV",
+      "mu_by_model": [
+       -47.158540302,
+       -43.265380624,
+       38.803405679,
+       -10.762361321,
+       -21.065689741,
+       -12.406999348
+      ],
+      "phase_in": 0.506867,
+      "phase_out": 0.04,
+      "season": "Jun-Nov (2026)",
+      "sigma": 1.0,
+      "t_bjd": 2461205.67345,
+      "unit": "km/s"
+     },
+     {
+      "channel": "RV_sb3_split",
+      "cost": 3,
+      "epoch_id": "RV_out_peri02_SB3",
+      "epoch_idx": 8,
+      "instrument": "HighRes_RV",
+      "mu_by_model": [
+       3.166159968,
+       7.031594304,
+       3.023337914,
+       1.036608087,
+       1.169370659,
+       0.657702256
+      ],
+      "phase_in": 0.325384,
+      "phase_out": 0.02,
+      "season": "Jun-Nov (2026)",
+      "sigma": 1.0,
+      "t_bjd": 2461201.384158,
+      "unit": "km/s"
+     },
+     {
+      "channel": "RV_total",
+      "cost": 3,
+      "epoch_id": "RV_s2_prec_124d",
+      "epoch_idx": 9,
+      "instrument": "HighRes_RV",
+      "mu_by_model": [
+       -4.803114176,
+       -4.434358158,
+       -34.761953029,
+       12.539023817,
+       8.956837242,
+       12.050213728
+      ],
+      "phase_in": 0.25,
+      "phase_out": 0.783117,
+      "season": "Oct-Nov (2026)",
+      "sigma": 1.0,
+      "t_bjd": 2461365.045678,
+      "unit": "km/s"
+     }
+    ],
+    "model_ids": [
+     "C1_cessation_pro_P23p6",
+     "C2_cessation_ret_P23p6",
+     "C3_cessation_halfP_11p8",
+     "C4_gaia_eb_artifact_sb1",
+     "C5_substellar_or_low_K_inner",
+     "C6_bg_contaminant_artifact"
+    ],
+    "model_physics_diagnostics": [
+     {
+      "K_in_kms": 40.260078,
+      "K_out_kms": 15.74134,
+      "M12_msun": 1.75,
+      "M3_msun": 0.735,
+      "P_in_d": 23.634744,
+      "P_out_over_P_in": 9.074124,
+      "a_phot_mas": 0.676901,
+      "e_in": 0.04,
+      "etv_ptp_min": null,
+      "etv_rms_min": null,
+      "family": "C_cessation_triple_P23p6",
+      "i_mut_deg": 48.0,
+      "id": "C1_cessation_pro_P23p6",
+      "l3_frac": 0.06,
+      "q_out": 0.42
+     },
+     {
+      "K_in_kms": 37.75542,
+      "K_out_kms": 19.230577,
+      "M12_msun": 1.5,
+      "M3_msun": 0.87,
+      "P_in_d": 23.634744,
+      "P_out_over_P_in": 9.074124,
+      "a_phot_mas": 0.641748,
+      "e_in": 0.16,
+      "etv_ptp_min": null,
+      "etv_rms_min": null,
+      "family": "C_cessation_triple_P23p6",
+      "i_mut_deg": 132.0,
+      "id": "C2_cessation_ret_P23p6",
+      "l3_frac": 0.14,
+      "q_out": 0.58
+     },
+     {
+      "K_in_kms": 52.236349,
+      "K_out_kms": 16.761422,
+      "M12_msun": 1.7,
+      "M3_msun": 0.782,
+      "P_in_d": 11.817372,
+      "P_out_over_P_in": 18.148248,
+      "a_phot_mas": 0.703301,
+      "e_in": 0.03,
+      "etv_ptp_min": null,
+      "etv_rms_min": null,
+      "family": "C_cessation_triple_halfP",
+      "i_mut_deg": 52.0,
+      "id": "C3_cessation_halfP_11p8",
+      "l3_frac": 0.07,
+      "q_out": 0.46
+     },
+     {
+      "K_in_kms": 0.0,
+      "K_out_kms": 15.214978,
+      "M12_msun": 1.15,
+      "M3_msun": 0.552,
+      "P_in_d": 23.634744,
+      "P_out_over_P_in": 9.074124,
+      "a_phot_mas": 0.694231,
+      "e_in": 0.0,
+      "etv_ptp_min": null,
+      "etv_rms_min": null,
+      "family": "C_artifact_no_inner_EB",
+      "i_mut_deg": 0.0,
+      "id": "C4_gaia_eb_artifact_sb1",
+      "l3_frac": 0.05,
+      "q_out": 0.48
+     },
+     {
+      "K_in_kms": 10.700713,
+      "K_out_kms": 16.150443,
+      "M12_msun": 1.25,
+      "M3_msun": 0.625,
+      "P_in_d": 23.634744,
+      "P_out_over_P_in": 9.074124,
+      "a_phot_mas": 0.766681,
+      "e_in": 0.03,
+      "etv_ptp_min": null,
+      "etv_rms_min": null,
+      "family": "C_lowK_inner_SB1",
+      "i_mut_deg": 55.0,
+      "id": "C5_substellar_or_low_K_inner",
+      "l3_frac": 0.04,
+      "q_out": 0.5
+     },
+     {
+      "K_in_kms": 35.177575,
+      "K_out_kms": 15.214978,
+      "M12_msun": 1.15,
+      "M3_msun": 0.552,
+      "P_in_d": 23.634744,
+      "P_out_over_P_in": 9.074124,
+      "a_phot_mas": 0.260696,
+      "e_in": 0.02,
+      "etv_ptp_min": null,
+      "etv_rms_min": null,
+      "family": "C_artifact_no_inner_EB",
+      "i_mut_deg": 30.0,
+      "id": "C6_bg_contaminant_artifact",
+      "l3_frac": 0.03,
+      "q_out": 0.48
+     }
+    ],
+    "n_candidate_epochs": 10,
+    "n_certified_3sigma_probes": 9,
+    "n_models": 6,
+    "nonadaptive_exact": {
+     "min_cost": 11,
+     "min_cost_epochs": 4,
+     "min_cost_probes": [
+      "RV_dt5p91d_quad23p6",
+      "RV_out_peri_tot",
+      "GAIA_DR4_da",
+      "RV_out_peri02_SB3"
+     ],
+     "min_epochs": 4,
+     "min_epochs_cost": 11,
+     "min_epochs_probes": [
+      "RV_dt5p91d_quad23p6",
+      "RV_out_peri_tot",
+      "GAIA_DR4_da",
+      "RV_out_peri02_SB3"
+     ],
+     "min_epochs_schedule": [
+      {
+       "cost": 3,
+       "epoch_id": "RV_dt5p91d_quad23p6",
+       "instrument": "HighRes_RV",
+       "phase_in": 0.25,
+       "phase_out": 0.232099,
+       "probe_id": "RV_dt5p91d_quad23p6",
+       "t_bjd": 2461246.871958
+      },
+      {
+       "cost": 3,
+       "epoch_id": "RV_out_peri_tot",
+       "instrument": "HighRes_RV",
+       "phase_in": 0.506867,
+       "phase_out": 0.04,
+       "probe_id": "RV_out_peri_tot",
+       "t_bjd": 2461205.67345
+      },
+      {
+       "cost": 2,
+       "epoch_id": "GAIA_DR4_da",
+       "instrument": "Gaia_DR4",
+       "phase_in": 0.0,
+       "phase_out": 0.25,
+       "probe_id": "GAIA_DR4_da",
+       "t_bjd": 2461250.711016
+      },
+      {
+       "cost": 3,
+       "epoch_id": "RV_out_peri02_SB3",
+       "instrument": "HighRes_RV",
+       "phase_in": 0.325384,
+       "phase_out": 0.02,
+       "probe_id": "RV_out_peri02_SB3",
+       "t_bjd": 2461201.384158
+      }
+     ],
+     "resolvable": true
+    },
+    "oed_comparison": {
+     "D_Optimal_Fisher": {
+      "cost_to_full_resolution": 26,
+      "epochs_to_full_resolution": 9,
+      "mean_fim_variant": {
+       "cost_to_full_resolution": 23,
+       "epochs_to_full_resolution": 8,
+       "final_logdet_fim": 47.783303,
+       "resolved_all": true,
+       "selected_epoch_order": [
+        "RV_s2_prec_124d",
+        "RV_out_peri02_SB3",
+        "RV_cyc1_phi025_SB2",
+        "RV_dt2p95d_quad11p8",
+        "RV_out_peri_tot",
+        "RV_dt8p86d_SB2",
+        "RV_dt17p7d_quad23p6",
+        "GAIA_DR4_da",
+        "RV_dt5p91d_quad23p6",
+        "GAIA_DR4_dd"
+       ]
+      },
+      "method": "Bayesian_E_D_Optimal_FIM_Chaloner_Verdinelli_1995",
+      "min_probe_fim_trace": 1.833812,
+      "resolved_all": true,
+      "top4_epochs": [
+       "RV_dt2p95d_quad11p8",
+       "RV_dt8p86d_SB2",
+       "RV_s2_prec_124d",
+       "RV_out_peri02_SB3"
+      ]
+     },
+     "Greedy_Bayesian_MI_Adaptive": {
+      "expected_cost": 7.666667,
+      "expected_epochs": 2.666667,
+      "root_probe": "RV_dt8p86d_SB2",
+      "worst_cost": 9,
+      "worst_epochs": 3
+     },
+     "Greedy_Bayesian_MI_NonAdaptive": {
+      "cost": 11,
+      "epochs": 4,
+      "probes": [
+       "RV_dt8p86d_SB2",
+       "RV_out_peri_tot",
+       "GAIA_DR4_da",
+       "RV_out_peri02_SB3"
+      ]
+     },
+     "PA_MSR_Exact_Adaptive_MinCost": {
+      "expected_cost": 7.5,
+      "expected_epochs": 2.666667,
+      "worst_cost": 9,
+      "worst_epochs": 3
+     },
+     "PA_MSR_Exact_Adaptive_MinEpochs": {
+      "expected_cost": 7.5,
+      "expected_epochs": 2.666667,
+      "worst_cost": 9,
+      "worst_epochs": 3
+     },
+     "PA_MSR_Exact_NonAdaptive": {
+      "epochs_at_min_cost": 4,
+      "expected_epochs": 4,
+      "min_weighted_cost": 11,
+      "worst_cost_at_min_epochs": 11,
+      "worst_epochs": 4
+     },
+     "Random_Phase_Cadence": {
+      "cost_max": 28,
+      "cost_mean": 23.305,
+      "cost_median": 25,
+      "cost_min": 11,
+      "cost_p95": 28,
+      "epochs_max": 10,
+      "epochs_mean": 8.365,
+      "epochs_median": 9,
+      "epochs_min": 4,
+      "epochs_p95": 10,
+      "n_resolved": 200,
+      "n_seeds": 200
+     },
+     "Uniform_Phase_Cadence": {
+      "cost_to_full_resolution": 17,
+      "epochs_to_full_resolution": 6
+     }
+    },
+    "post_tess_conditioned": {
+     "PostTESS_P23p6_pro_vs_ret_vs_lowK": {
+      "b_star_adapt": 2,
+      "b_star_fixed": 2,
+      "chi_G_pair": 1,
+      "cost_star_adapt": 6,
+      "cost_star_fixed": 6,
+      "optimal_followup_fixed_probes": [
+       "RV_dt2p95d_quad11p8",
+       "RV_dt5p91d_quad23p6"
+      ],
+      "optimal_followup_tree_min_cost": {
+       "branch_0": {
+        "branch_0": {
+         "label": 1,
+         "models": [
+          "C2_cessation_ret_P23p6"
+         ],
+         "type": "leaf"
+        },
+        "branch_1": {
+         "label": 2,
+         "models": [
+          "C5_substellar_or_low_K_inner"
+         ],
+         "type": "leaf"
+        },
+        "cost": 3,
+        "epoch_id": "RV_dt5p91d_quad23p6",
+        "instrument": "HighRes_RV",
+        "phase_in": 0.25,
+        "phase_out": 0.232099,
+        "probe_id": "RV_dt5p91d_quad23p6",
+        "probe_index": 1,
+        "t_bjd": 2461246.871958,
+        "threshold": -21.652595425,
+        "type": "split",
+        "unit": "km/s"
+       },
+       "branch_1": {
+        "label": 0,
+        "models": [
+         "C1_cessation_pro_P23p6"
+        ],
+        "type": "leaf"
+       },
+       "cost": 3,
+       "epoch_id": "RV_dt2p95d_quad11p8",
+       "instrument": "HighRes_RV",
+       "phase_in": 0.125,
+       "phase_out": 0.218324,
+       "probe_id": "RV_dt2p95d_quad11p8",
+       "probe_index": 0,
+       "t_bjd": 2461243.917615,
+       "threshold": 0.356230415,
+       "type": "split",
+       "unit": "km/s"
+      },
+      "resolvable": true,
+      "surviving_models": [
+       "C1_cessation_pro_P23p6",
+       "C2_cessation_ret_P23p6",
+       "C5_substellar_or_low_K_inner"
+      ]
+     },
+     "PostTESS_SB2_detected_cessation_triple": {
+      "b_star_adapt": 2,
+      "b_star_fixed": 2,
+      "chi_G_pair": 1,
+      "cost_star_adapt": 6,
+      "cost_star_fixed": 6,
+      "optimal_followup_fixed_probes": [
+       "RV_dt2p95d_quad11p8",
+       "RV_out_peri02_SB3"
+      ],
+      "optimal_followup_tree_min_cost": {
+       "branch_0": {
+        "label": 2,
+        "models": [
+         "C3_cessation_halfP_11p8"
+        ],
+        "type": "leaf"
+       },
+       "branch_1": {
+        "branch_0": {
+         "label": 0,
+         "models": [
+          "C1_cessation_pro_P23p6"
+         ],
+         "type": "leaf"
+        },
+        "branch_1": {
+         "label": 1,
+         "models": [
+          "C2_cessation_ret_P23p6"
+         ],
+         "type": "leaf"
+        },
+        "cost": 3,
+        "epoch_id": "RV_out_peri02_SB3",
+        "instrument": "HighRes_RV",
+        "phase_in": 0.325384,
+        "phase_out": 0.02,
+        "probe_id": "RV_out_peri02_SB3",
+        "probe_index": 6,
+        "t_bjd": 2461201.384158,
+        "threshold": 5.098877136,
+        "type": "split",
+        "unit": "km/s"
+       },
+       "cost": 3,
+       "epoch_id": "RV_dt2p95d_quad11p8",
+       "instrument": "HighRes_RV",
+       "phase_in": 0.125,
+       "phase_out": 0.218324,
+       "probe_id": "RV_dt2p95d_quad11p8",
+       "probe_index": 0,
+       "t_bjd": 2461243.917615,
+       "threshold": -15.717145032,
+       "type": "split",
+       "unit": "km/s"
+      },
+      "resolvable": true,
+      "surviving_models": [
+       "C1_cessation_pro_P23p6",
+       "C2_cessation_ret_P23p6",
+       "C3_cessation_halfP_11p8"
+      ]
+     },
+     "PostTESS_no_SB2_artifact_or_lowK": {
+      "b_star_adapt": 2,
+      "b_star_fixed": 2,
+      "chi_G_pair": 1,
+      "cost_star_adapt": 5,
+      "cost_star_fixed": 5,
+      "optimal_followup_fixed_probes": [
+       "GAIA_DR4_da",
+       "RV_dt5p91d_quad23p6"
+      ],
+      "optimal_followup_tree_min_cost": {
+       "branch_0": {
+        "branch_0": {
+         "label": 1,
+         "models": [
+          "C5_substellar_or_low_K_inner"
+         ],
+         "type": "leaf"
+        },
+        "branch_1": {
+         "label": 0,
+         "models": [
+          "C4_gaia_eb_artifact_sb1"
+         ],
+         "type": "leaf"
+        },
+        "cost": 3,
+        "epoch_id": "RV_dt5p91d_quad23p6",
+        "instrument": "HighRes_RV",
+        "phase_in": 0.25,
+        "phase_out": 0.232099,
+        "probe_id": "RV_dt5p91d_quad23p6",
+        "probe_index": 1,
+        "t_bjd": 2461246.871958,
+        "threshold": -14.021375215,
+        "type": "split",
+        "unit": "km/s"
+       },
+       "branch_1": {
+        "label": 2,
+        "models": [
+         "C6_bg_contaminant_artifact"
+        ],
+        "type": "leaf"
+       },
+       "cost": 2,
+       "epoch_id": "GAIA_DR4_da",
+       "instrument": "Gaia_DR4",
+       "phase_in": 0.0,
+       "phase_out": 0.25,
+       "probe_id": "GAIA_DR4_da",
+       "probe_index": 0,
+       "t_bjd": 2461250.711016,
+       "threshold": -0.267729841,
+       "type": "split",
+       "unit": "mas"
+      },
+      "resolvable": true,
+      "surviving_models": [
+       "C4_gaia_eb_artifact_sb1",
+       "C5_substellar_or_low_K_inner",
+       "C6_bg_contaminant_artifact"
+      ]
+     }
+    },
+    "resolvable": true,
+    "scenario_state": "POST_TESS_REAL_SKY_R4",
+    "target": "TIC 206461624",
+    "tess_empirical_finding": "NO_CONFIRMED_ECLIPSE_IN_TESS",
+    "unique_timestamps_verified": true
+   },
+   "TIC 331133895": {
+    "M_star_curve": {
+     "b0": {
+      "K_adapt_bits": 3,
+      "K_fixed_bits": 3,
+      "M_adapt": 7,
+      "M_fixed": 7,
+      "rho_adapt": [
+       7,
+       1
+      ],
+      "rho_fixed": [
+       7,
+       1
+      ],
+      "strict_adapt_vs_fixed_M": false
+     },
+     "b1": {
+      "K_adapt_bits": 2,
+      "K_fixed_bits": 2,
+      "M_adapt": 4,
+      "M_fixed": 4,
+      "rho_adapt": [
+       7,
+       2
+      ],
+      "rho_fixed": [
+       7,
+       2
+      ],
+      "strict_adapt_vs_fixed_M": false
+     },
+     "b2": {
+      "K_adapt_bits": 1,
+      "K_fixed_bits": 1,
+      "M_adapt": 2,
+      "M_fixed": 2,
+      "rho_adapt": [
+       7,
+       4
+      ],
+      "rho_fixed": [
+       7,
+       4
+      ],
+      "strict_adapt_vs_fixed_M": false
+     },
+     "b3": {
+      "K_adapt_bits": 0,
+      "K_fixed_bits": 1,
+      "M_adapt": 1,
+      "M_fixed": 2,
+      "rho_adapt": [
+       1,
+       1
+      ],
+      "rho_fixed": [
+       5,
+       4
+      ],
+      "strict_adapt_vs_fixed_M": true
+     }
+    },
+    "adaptive_min_cost": {
+     "expected_cost": 3.714286,
+     "expected_epochs": 2.857143,
+     "objective": "cost",
+     "resolvable": true,
+     "tree": {
+      "branch_0": {
+       "branch_0": {
+        "branch_0": {
+         "label": 3,
+         "models": [
+          "L4_lum_MS_ret"
+         ],
+         "type": "leaf"
+        },
+        "branch_1": {
+         "label": 6,
+         "models": [
+          "D3_dark_WD_ret"
+         ],
+         "type": "leaf"
+        },
+        "cost": 2,
+        "epoch_id": "GAIA_DR4_da",
+        "instrument": "Gaia_DR4",
+        "phase_in": 0.0,
+        "phase_out": 0.25,
+        "probe_id": "GAIA_DR4_da",
+        "probe_index": 3,
+        "t_bjd": 2461188.016645,
+        "threshold": 0.283740317,
+        "type": "split",
+        "unit": "mas"
+       },
+       "branch_1": {
+        "branch_0": {
+         "label": 0,
+         "models": [
+          "L1_lum_MS_copl_diluted"
+         ],
+         "type": "leaf"
+        },
+        "branch_1": {
+         "label": 4,
+         "models": [
+          "D1_dark_WD_copl"
+         ],
+         "type": "leaf"
+        },
+        "cost": 2,
+        "epoch_id": "GAIA_DR4_da",
+        "instrument": "Gaia_DR4",
+        "phase_in": 0.0,
+        "phase_out": 0.25,
+        "probe_id": "GAIA_DR4_da",
+        "probe_index": 3,
+        "t_bjd": 2461188.016645,
+        "threshold": 0.283740317,
+        "type": "split",
+        "unit": "mas"
+       },
+       "cost": 1,
+       "epoch_id": "TESS_depth_drift_sign",
+       "instrument": "TESS_ETV",
+       "phase_in": 0.0,
+       "phase_out": 0.35,
+       "probe_id": "TESS_depth_drift_sign",
+       "probe_index": 1,
+       "t_bjd": 2461204.565377,
+       "threshold": -1.354789501,
+       "type": "split",
+       "unit": "mmag/yr"
+      },
+      "branch_1": {
+       "branch_0": {
+        "label": 1,
+        "models": [
+         "L2_lum_MS_incl_zlk"
+        ],
+        "type": "leaf"
+       },
+       "branch_1": {
+        "branch_0": {
+         "label": 2,
+         "models": [
+          "L3_lum_subgiant_high_dil"
+         ],
+         "type": "leaf"
+        },
+        "branch_1": {
+         "label": 5,
+         "models": [
+          "D2_dark_NS_high_q"
+         ],
+         "type": "leaf"
+        },
+        "cost": 2,
+        "epoch_id": "GAIA_DR4_da",
+        "instrument": "Gaia_DR4",
+        "phase_in": 0.0,
+        "phase_out": 0.25,
+        "probe_id": "GAIA_DR4_da",
+        "probe_index": 3,
+        "t_bjd": 2461188.016645,
+        "threshold": 0.283740317,
+        "type": "split",
+        "unit": "mas"
+       },
+       "cost": 1,
+       "epoch_id": "ETV_outer_quad1",
+       "instrument": "TESS_ETV",
+       "phase_in": 0.0,
+       "phase_out": 0.2,
+       "probe_id": "ETV_outer_quad1",
+       "probe_index": 0,
+       "t_bjd": 2461179.742278,
+       "threshold": 8.052716022,
+       "type": "split",
+       "unit": "min"
+      },
+      "cost": 1,
+      "epoch_id": "TESS_depth_drift_zlk_mag",
+      "instrument": "TESS_ETV",
+      "phase_in": 0.0,
+      "phase_out": 0.35,
+      "probe_id": "TESS_depth_drift_zlk_mag",
+      "probe_index": 2,
+      "t_bjd": 2461535.540038,
+      "threshold": 23.87302867,
+      "type": "split",
+      "unit": "mmag/yr"
+     },
+     "worst_cost": 4,
+     "worst_epochs": 3
+    },
+    "adaptive_min_epochs": {
+     "expected_cost": 3.714286,
+     "expected_epochs": 2.857143,
+     "objective": "epochs",
+     "resolvable": true,
+     "tree": {
+      "branch_0": {
+       "branch_0": {
+        "branch_0": {
+         "label": 3,
+         "models": [
+          "L4_lum_MS_ret"
+         ],
+         "type": "leaf"
+        },
+        "branch_1": {
+         "label": 6,
+         "models": [
+          "D3_dark_WD_ret"
+         ],
+         "type": "leaf"
+        },
+        "cost": 2,
+        "epoch_id": "GAIA_DR4_da",
+        "instrument": "Gaia_DR4",
+        "phase_in": 0.0,
+        "phase_out": 0.25,
+        "probe_id": "GAIA_DR4_da",
+        "probe_index": 3,
+        "t_bjd": 2461188.016645,
+        "threshold": 0.283740317,
+        "type": "split",
+        "unit": "mas"
+       },
+       "branch_1": {
+        "branch_0": {
+         "label": 0,
+         "models": [
+          "L1_lum_MS_copl_diluted"
+         ],
+         "type": "leaf"
+        },
+        "branch_1": {
+         "label": 4,
+         "models": [
+          "D1_dark_WD_copl"
+         ],
+         "type": "leaf"
+        },
+        "cost": 2,
+        "epoch_id": "GAIA_DR4_da",
+        "instrument": "Gaia_DR4",
+        "phase_in": 0.0,
+        "phase_out": 0.25,
+        "probe_id": "GAIA_DR4_da",
+        "probe_index": 3,
+        "t_bjd": 2461188.016645,
+        "threshold": 0.283740317,
+        "type": "split",
+        "unit": "mas"
+       },
+       "cost": 1,
+       "epoch_id": "TESS_depth_drift_sign",
+       "instrument": "TESS_ETV",
+       "phase_in": 0.0,
+       "phase_out": 0.35,
+       "probe_id": "TESS_depth_drift_sign",
+       "probe_index": 1,
+       "t_bjd": 2461204.565377,
+       "threshold": -1.354789501,
+       "type": "split",
+       "unit": "mmag/yr"
+      },
+      "branch_1": {
+       "branch_0": {
+        "label": 1,
+        "models": [
+         "L2_lum_MS_incl_zlk"
+        ],
+        "type": "leaf"
+       },
+       "branch_1": {
+        "branch_0": {
+         "label": 2,
+         "models": [
+          "L3_lum_subgiant_high_dil"
+         ],
+         "type": "leaf"
+        },
+        "branch_1": {
+         "label": 5,
+         "models": [
+          "D2_dark_NS_high_q"
+         ],
+         "type": "leaf"
+        },
+        "cost": 2,
+        "epoch_id": "GAIA_DR4_da",
+        "instrument": "Gaia_DR4",
+        "phase_in": 0.0,
+        "phase_out": 0.25,
+        "probe_id": "GAIA_DR4_da",
+        "probe_index": 3,
+        "t_bjd": 2461188.016645,
+        "threshold": 0.283740317,
+        "type": "split",
+        "unit": "mas"
+       },
+       "cost": 1,
+       "epoch_id": "ETV_outer_quad1",
+       "instrument": "TESS_ETV",
+       "phase_in": 0.0,
+       "phase_out": 0.2,
+       "probe_id": "ETV_outer_quad1",
+       "probe_index": 0,
+       "t_bjd": 2461179.742278,
+       "threshold": 8.052716022,
+       "type": "split",
+       "unit": "min"
+      },
+      "cost": 1,
+      "epoch_id": "TESS_depth_drift_zlk_mag",
+      "instrument": "TESS_ETV",
+      "phase_in": 0.0,
+      "phase_out": 0.35,
+      "probe_id": "TESS_depth_drift_zlk_mag",
+      "probe_index": 2,
+      "t_bjd": 2461535.540038,
+      "threshold": 23.87302867,
+      "type": "split",
+      "unit": "mmag/yr"
+     },
+     "worst_cost": 4,
+     "worst_epochs": 3
+    },
+    "adaptive_vs_nonadaptive": {
+     "family_query_b_adapt": 1,
+     "family_query_b_fixed": 1,
+     "family_query_strict_epoch_sep": false,
+     "followup_only_b_adapt": 3,
+     "followup_only_b_fixed": 4,
+     "followup_only_cost_adapt": 4,
+     "followup_only_cost_fixed": 5,
+     "full_identity_b_adapt": 3,
+     "full_identity_b_fixed": 4,
+     "full_identity_cost_adapt": 4,
+     "full_identity_cost_fixed": 5,
+     "full_identity_strict_cost_sep": true,
+     "full_identity_strict_epoch_sep": true
+    },
+    "chi_G_pair": 1,
+    "forward_observables_table": [
+     {
+      "channel": "ETV_comb",
+      "cost": 1,
+      "epoch_id": "ETV_outer_quad1",
+      "epoch_idx": 0,
+      "instrument": "TESS_ETV",
+      "mu_by_model": [
+       12.69155117,
+       4.049254591,
+       12.283525048,
+       12.626958047,
+       12.227908357,
+       12.179137363,
+       12.056177452
+      ],
+      "phase_in": 0.0,
+      "phase_out": 0.2,
+      "season": "Apr-Sep (2026)",
+      "sigma": 2.0,
+      "t_bjd": 2461179.742278,
+      "unit": "min"
+     },
+     {
+      "channel": "ETV_comb",
+      "cost": 1,
+      "epoch_id": "ETV_outer_quad2",
+      "epoch_idx": 1,
+      "instrument": "TESS_ETV",
+      "mu_by_model": [
+       -15.540674551,
+       -8.742844161,
+       -15.535888425,
+       -15.552176748,
+       -14.847095579,
+       -16.417224597,
+       -14.708663796
+      ],
+      "phase_in": 0.0,
+      "phase_out": 0.7,
+      "season": "Apr-Sep (2026)",
+      "sigma": 2.0,
+      "t_bjd": 2461262.485943,
+      "unit": "min"
+     },
+     {
+      "channel": "TESS_depth_drift",
+      "cost": 1,
+      "epoch_id": "TESS_depth_drift_sign",
+      "epoch_idx": 2,
+      "instrument": "TESS_ETV",
+      "mu_by_model": [
+       14.923172584,
+       41.225428646,
+       29.828568345,
+       -17.917488995,
+       14.319850466,
+       45.310085462,
+       -17.029429469
+      ],
+      "phase_in": 0.0,
+      "phase_out": 0.35,
+      "season": "TESS S13-S104 Baseline",
+      "sigma": 6.0,
+      "t_bjd": 2461204.565377,
+      "unit": "mmag/yr"
+     },
+     {
+      "channel": "TESS_depth_drift_abs",
+      "cost": 1,
+      "epoch_id": "TESS_depth_drift_zlk_mag",
+      "epoch_idx": 3,
+      "instrument": "TESS_ETV",
+      "mu_by_model": [
+       14.923172584,
+       41.225428646,
+       29.828568345,
+       17.917488995,
+       14.319850466,
+       45.310085462,
+       17.029429469
+      ],
+      "phase_in": 0.0,
+      "phase_out": 0.35,
+      "season": "TESS S130+ Extended Baseline",
+      "sigma": 3.5,
+      "t_bjd": 2461535.540038,
+      "unit": "mmag/yr"
+     },
+     {
+      "channel": "AST_da",
+      "cost": 2,
+      "epoch_id": "GAIA_DR4_da",
+      "epoch_idx": 4,
+      "instrument": "Gaia_DR4",
+      "mu_by_model": [
+       0.182098065,
+       0.182976537,
+       0.078177308,
+       0.186638863,
+       0.380841771,
+       0.509358079,
+       0.380841771
+      ],
+      "phase_in": 0.0,
+      "phase_out": 0.25,
+      "season": "Gaia DR4 Epoch Astrometry",
+      "sigma": 0.05,
+      "t_bjd": 2461188.016645,
+      "unit": "mas"
+     },
+     {
+      "channel": "AST_dd",
+      "cost": 2,
+      "epoch_id": "GAIA_DR4_dd",
+      "epoch_idx": 5,
+      "instrument": "Gaia_DR4",
+      "mu_by_model": [
+       -0.472611498,
+       -0.474891455,
+       -0.202898886,
+       -0.484396539,
+       -0.988424558,
+       -1.321971676,
+       -0.988424558
+      ],
+      "phase_in": 0.0,
+      "phase_out": 0.6,
+      "season": "Gaia DR4 Epoch Astrometry",
+      "sigma": 0.05,
+      "t_bjd": 2461245.93721,
+      "unit": "mas"
+     },
+     {
+      "channel": "RV_sb3_split",
+      "cost": 3,
+      "epoch_id": "RV_out_peri_SB3",
+      "epoch_idx": 6,
+      "instrument": "HighRes_RV",
+      "mu_by_model": [
+       8.802533127,
+       7.83979702,
+       15.032796233,
+       8.844681386,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "phase_in": 0.234806,
+      "phase_out": 0.05,
+      "season": "Apr-Sep (2026)",
+      "sigma": 1.0,
+      "t_bjd": 2461154.919178,
+      "unit": "km/s"
+     },
+     {
+      "channel": "RV_total",
+      "cost": 3,
+      "epoch_id": "RV_out_peri10_tot",
+      "epoch_idx": 7,
+      "instrument": "HighRes_RV",
+      "mu_by_model": [
+       83.112632139,
+       84.991435879,
+       73.761209611,
+       83.496101623,
+       84.554078655,
+       90.216087792,
+       84.551601118
+      ],
+      "phase_in": 0.900556,
+      "phase_out": 0.1,
+      "season": "Apr-Sep (2026)",
+      "sigma": 1.0,
+      "t_bjd": 2461163.193545,
+      "unit": "km/s"
+     },
+     {
+      "channel": "RV_total",
+      "cost": 3,
+      "epoch_id": "RV_out_apo_tot",
+      "epoch_idx": 8,
+      "instrument": "HighRes_RV",
+      "mu_by_model": [
+       -19.315704825,
+       -20.863002289,
+       -16.199200991,
+       -19.335062127,
+       -19.868451576,
+       -21.582113127,
+       -19.797090741
+      ],
+      "phase_in": 0.226556,
+      "phase_out": 0.5,
+      "season": "Apr-Sep (2026)",
+      "sigma": 1.0,
+      "t_bjd": 2461229.388477,
+      "unit": "km/s"
+     },
+     {
+      "channel": "RV_total",
+      "cost": 3,
+      "epoch_id": "RV_in_phi025_P4p97",
+      "epoch_idx": 9,
+      "instrument": "HighRes_RV",
+      "mu_by_model": [
+       8.697183202,
+       5.105732558,
+       14.392181392,
+       9.063614482,
+       5.522836518,
+       14.096384137,
+       5.528532937
+      ],
+      "phase_in": 0.25,
+      "phase_out": 0.080473,
+      "season": "Apr-Sep (2026)",
+      "sigma": 1.0,
+      "t_bjd": 2461159.962006,
+      "unit": "km/s"
+     },
+     {
+      "channel": "RV_total",
+      "cost": 3,
+      "epoch_id": "RV_in_phi075_P4p97",
+      "epoch_idx": 10,
+      "instrument": "HighRes_RV",
+      "mu_by_model": [
+       49.592940594,
+       54.081982352,
+       47.326665839,
+       49.979031021,
+       48.751364509,
+       58.439785883,
+       48.738818024
+      ],
+      "phase_in": 0.75,
+      "phase_out": 0.125497,
+      "season": "Apr-Sep (2026)",
+      "sigma": 1.0,
+      "t_bjd": 2461167.413034,
+      "unit": "km/s"
+     }
+    ],
+    "model_ids": [
+     "L1_lum_MS_copl_diluted",
+     "L2_lum_MS_incl_zlk",
+     "L3_lum_subgiant_high_dil",
+     "L4_lum_MS_ret",
+     "D1_dark_WD_copl",
+     "D2_dark_NS_high_q",
+     "D3_dark_WD_ret"
+    ],
+    "model_physics_diagnostics": [
+     {
+      "K_in_kms": 64.881436,
+      "K_out_kms": 28.390194,
+      "M12_msun": 1.28,
+      "M3_msun": 1.3056,
+      "P_in_d": 4.967352,
+      "P_out_over_P_in": 33.315,
+      "a_phot_mas": 0.723407,
+      "e_in": 0.005,
+      "etv_ptp_min": 28.341232,
+      "etv_rms_min": 9.106224,
+      "family": "L_luminous_SB3",
+      "i_mut_deg": 10.0,
+      "id": "L1_lum_MS_copl_diluted",
+      "l3_frac": 0.28,
+      "q_out": 1.02
+     },
+     {
+      "K_in_kms": 64.882701,
+      "K_out_kms": 29.120365,
+      "M12_msun": 1.28,
+      "M3_msun": 1.3568,
+      "P_in_d": 4.967352,
+      "P_out_over_P_in": 33.315,
+      "a_phot_mas": 0.726897,
+      "e_in": 0.008,
+      "etv_ptp_min": 19.041284,
+      "etv_rms_min": 5.596414,
+      "family": "L_luminous_SB3",
+      "i_mut_deg": 56.0,
+      "id": "L2_lum_MS_incl_zlk",
+      "l3_frac": 0.29,
+      "q_out": 1.06
+     },
+     {
+      "K_in_kms": 62.423307,
+      "K_out_kms": 30.050285,
+      "M12_msun": 1.18,
+      "M3_msun": 1.3688,
+      "P_in_d": 4.967352,
+      "P_out_over_P_in": 33.315,
+      "a_phot_mas": 0.310569,
+      "e_in": 0.005,
+      "etv_ptp_min": 28.011854,
+      "etv_rms_min": 8.996858,
+      "family": "L_luminous_SB3",
+      "i_mut_deg": 20.0,
+      "id": "L3_lum_subgiant_high_dil",
+      "l3_frac": 0.44,
+      "q_out": 1.16
+     },
+     {
+      "K_in_kms": 64.881436,
+      "K_out_kms": 28.757359,
+      "M12_msun": 1.28,
+      "M3_msun": 1.3312,
+      "P_in_d": 4.967352,
+      "P_out_over_P_in": 33.315,
+      "a_phot_mas": 0.741446,
+      "e_in": 0.005,
+      "etv_ptp_min": 28.296251,
+      "etv_rms_min": 9.091742,
+      "family": "L_luminous_SB3",
+      "i_mut_deg": 168.0,
+      "id": "L4_lum_MS_ret",
+      "l3_frac": 0.28,
+      "q_out": 1.04
+     },
+     {
+      "K_in_kms": 63.851397,
+      "K_out_kms": 26.451223,
+      "M12_msun": 1.22,
+      "M3_msun": 1.1468,
+      "P_in_d": 4.967352,
+      "P_out_over_P_in": 33.315,
+      "a_phot_mas": 1.512942,
+      "e_in": 0.005,
+      "etv_ptp_min": 27.180703,
+      "etv_rms_min": 8.726884,
+      "family": "D_dark_compact_WD_NS",
+      "i_mut_deg": 10.0,
+      "id": "D1_dark_WD_copl",
+      "l3_frac": 0.0,
+      "q_out": 0.94
+     },
+     {
+      "K_in_kms": 59.142842,
+      "K_out_kms": 35.377275,
+      "M12_msun": 1.04,
+      "M3_msun": 1.6848,
+      "P_in_d": 4.967352,
+      "P_out_over_P_in": 33.315,
+      "a_phot_mas": 2.023489,
+      "e_in": 0.006,
+      "etv_ptp_min": 28.984949,
+      "etv_rms_min": 9.365065,
+      "family": "D_dark_compact_WD_NS",
+      "i_mut_deg": 29.0,
+      "id": "D2_dark_NS_high_q",
+      "l3_frac": 0.0,
+      "q_out": 1.62
+     },
+     {
+      "K_in_kms": 63.851397,
+      "K_out_kms": 26.451223,
+      "M12_msun": 1.22,
+      "M3_msun": 1.1468,
+      "P_in_d": 4.967352,
+      "P_out_over_P_in": 33.315,
+      "a_phot_mas": 1.512942,
+      "e_in": 0.005,
+      "etv_ptp_min": 26.877377,
+      "etv_rms_min": 8.628292,
+      "family": "D_dark_compact_WD_NS",
+      "i_mut_deg": 168.0,
+      "id": "D3_dark_WD_ret",
+      "l3_frac": 0.0,
+      "q_out": 0.94
+     }
+    ],
+    "n_candidate_epochs": 11,
+    "n_certified_3sigma_probes": 10,
+    "n_models": 7,
+    "nodal_precession_caveat": "Secular nodal eclipse-depth drift di_in/dt ~ sin(i_m)*cos(i_m)*sin(Delta_Omega) fixes the prograde-vs-retrograde sign under a fixed Delta_Omega = Omega_in - Omega_out assumption; reversing the sign of sin(Delta_Omega) reverses the drift sign unless the inner/outer sky-plane node orientation is independently constrained.",
+    "nonadaptive_exact": {
+     "min_cost": 5,
+     "min_cost_epochs": 4,
+     "min_cost_probes": [
+      "TESS_depth_drift_zlk_mag",
+      "TESS_depth_drift_sign",
+      "ETV_outer_quad1",
+      "GAIA_DR4_da"
+     ],
+     "min_epochs": 4,
+     "min_epochs_cost": 5,
+     "min_epochs_probes": [
+      "TESS_depth_drift_zlk_mag",
+      "GAIA_DR4_da",
+      "TESS_depth_drift_sign",
+      "ETV_outer_quad1"
+     ],
+     "min_epochs_schedule": [
+      {
+       "cost": 1,
+       "epoch_id": "TESS_depth_drift_zlk_mag",
+       "instrument": "TESS_ETV",
+       "phase_in": 0.0,
+       "phase_out": 0.35,
+       "probe_id": "TESS_depth_drift_zlk_mag",
+       "t_bjd": 2461535.540038
+      },
+      {
+       "cost": 2,
+       "epoch_id": "GAIA_DR4_da",
+       "instrument": "Gaia_DR4",
+       "phase_in": 0.0,
+       "phase_out": 0.25,
+       "probe_id": "GAIA_DR4_da",
+       "t_bjd": 2461188.016645
+      },
+      {
+       "cost": 1,
+       "epoch_id": "TESS_depth_drift_sign",
+       "instrument": "TESS_ETV",
+       "phase_in": 0.0,
+       "phase_out": 0.35,
+       "probe_id": "TESS_depth_drift_sign",
+       "t_bjd": 2461204.565377
+      },
+      {
+       "cost": 1,
+       "epoch_id": "ETV_outer_quad1",
+       "instrument": "TESS_ETV",
+       "phase_in": 0.0,
+       "phase_out": 0.2,
+       "probe_id": "ETV_outer_quad1",
+       "t_bjd": 2461179.742278
+      }
+     ],
+     "resolvable": true
+    },
+    "oed_comparison": {
+     "D_Optimal_Fisher": {
+      "cost_to_full_resolution": 19,
+      "epochs_to_full_resolution": 8,
+      "mean_fim_variant": {
+       "cost_to_full_resolution": 19,
+       "epochs_to_full_resolution": 8,
+       "final_logdet_fim": 45.388108,
+       "resolved_all": true,
+       "selected_epoch_order": [
+        "RV_in_phi075_P4p97",
+        "RV_out_peri_SB3",
+        "TESS_depth_drift_zlk_mag",
+        "RV_out_peri10_tot",
+        "RV_in_phi025_P4p97",
+        "RV_out_apo_tot",
+        "GAIA_DR4_dd",
+        "TESS_depth_drift_sign",
+        "GAIA_DR4_da",
+        "ETV_outer_quad2",
+        "ETV_outer_quad1"
+       ]
+      },
+      "method": "Bayesian_E_D_Optimal_FIM_Chaloner_Verdinelli_1995",
+      "min_probe_fim_trace": 60.05021,
+      "resolved_all": true,
+      "top4_epochs": [
+       "RV_out_apo_tot",
+       "TESS_depth_drift_zlk_mag",
+       "GAIA_DR4_dd",
+       "RV_in_phi025_P4p97"
+      ]
+     },
+     "Greedy_Bayesian_MI_Adaptive": {
+      "expected_cost": 5.285714,
+      "expected_epochs": 2.857143,
+      "root_probe": "GAIA_DR4_dd",
+      "worst_cost": 6,
+      "worst_epochs": 3
+     },
+     "Greedy_Bayesian_MI_NonAdaptive": {
+      "cost": 7,
+      "epochs": 4,
+      "probes": [
+       "GAIA_DR4_dd",
+       "TESS_depth_drift_zlk_mag",
+       "TESS_depth_drift_sign",
+       "RV_out_peri10_tot"
+      ]
+     },
+     "PA_MSR_Exact_Adaptive_MinCost": {
+      "expected_cost": 3.714286,
+      "expected_epochs": 2.857143,
+      "worst_cost": 4,
+      "worst_epochs": 3
+     },
+     "PA_MSR_Exact_Adaptive_MinEpochs": {
+      "expected_cost": 3.714286,
+      "expected_epochs": 2.857143,
+      "worst_cost": 4,
+      "worst_epochs": 3
+     },
+     "PA_MSR_Exact_NonAdaptive": {
+      "epochs_at_min_cost": 4,
+      "expected_epochs": 4,
+      "min_weighted_cost": 5,
+      "worst_cost_at_min_epochs": 5,
+      "worst_epochs": 4
+     },
+     "Random_Phase_Cadence": {
+      "cost_max": 23,
+      "cost_mean": 14.285,
+      "cost_median": 14,
+      "cost_min": 5,
+      "cost_p95": 23,
+      "epochs_max": 11,
+      "epochs_mean": 7.0,
+      "epochs_median": 7,
+      "epochs_min": 4,
+      "epochs_p95": 11,
+      "n_resolved": 200,
+      "n_seeds": 200
+     },
+     "Uniform_Phase_Cadence": {
+      "cost_to_full_resolution": 16,
+      "epochs_to_full_resolution": 7
+     }
+    },
+    "post_tess_conditioned": {
+     "PostTESS_SB3_luminous_tertiary_branch": {
+      "b_star_adapt": 2,
+      "b_star_fixed": 3,
+      "chi_G_pair": 1,
+      "cost_star_adapt": 2,
+      "cost_star_fixed": 3,
+      "optimal_followup_fixed_probes": [
+       "TESS_depth_drift_zlk_mag",
+       "ETV_outer_quad1",
+       "TESS_depth_drift_sign"
+      ],
+      "optimal_followup_tree_min_cost": {
+       "branch_0": {
+        "branch_0": {
+         "label": 3,
+         "models": [
+          "L4_lum_MS_ret"
+         ],
+         "type": "leaf"
+        },
+        "branch_1": {
+         "label": 0,
+         "models": [
+          "L1_lum_MS_copl_diluted"
+         ],
+         "type": "leaf"
+        },
+        "cost": 1,
+        "epoch_id": "TESS_depth_drift_sign",
+        "instrument": "TESS_ETV",
+        "phase_in": 0.0,
+        "phase_out": 0.35,
+        "probe_id": "TESS_depth_drift_sign",
+        "probe_index": 2,
+        "t_bjd": 2461204.565377,
+        "threshold": -1.497158205,
+        "type": "split",
+        "unit": "mmag/yr"
+       },
+       "branch_1": {
+        "branch_0": {
+         "label": 1,
+         "models": [
+          "L2_lum_MS_incl_zlk"
+         ],
+         "type": "leaf"
+        },
+        "branch_1": {
+         "label": 2,
+         "models": [
+          "L3_lum_subgiant_high_dil"
+         ],
+         "type": "leaf"
+        },
+        "cost": 1,
+        "epoch_id": "ETV_outer_quad1",
+        "instrument": "TESS_ETV",
+        "phase_in": 0.0,
+        "phase_out": 0.2,
+        "probe_id": "ETV_outer_quad1",
+        "probe_index": 0,
+        "t_bjd": 2461179.742278,
+        "threshold": 8.16638982,
+        "type": "split",
+        "unit": "min"
+       },
+       "cost": 1,
+       "epoch_id": "TESS_depth_drift_zlk_mag",
+       "instrument": "TESS_ETV",
+       "phase_in": 0.0,
+       "phase_out": 0.35,
+       "probe_id": "TESS_depth_drift_zlk_mag",
+       "probe_index": 3,
+       "t_bjd": 2461535.540038,
+       "threshold": 23.87302867,
+       "type": "split",
+       "unit": "mmag/yr"
+      },
+      "resolvable": true,
+      "surviving_models": [
+       "L1_lum_MS_copl_diluted",
+       "L2_lum_MS_incl_zlk",
+       "L3_lum_subgiant_high_dil",
+       "L4_lum_MS_ret"
+      ]
+     },
+     "PostTESS_coplanar_prograde_lum_vs_dark": {
+      "b_star_adapt": 2,
+      "b_star_fixed": 2,
+      "chi_G_pair": 1,
+      "cost_star_adapt": 3,
+      "cost_star_fixed": 3,
+      "optimal_followup_fixed_probes": [
+       "TESS_depth_drift_zlk_mag",
+       "GAIA_DR4_da"
+      ],
+      "optimal_followup_tree_min_cost": {
+       "branch_0": {
+        "branch_0": {
+         "label": 0,
+         "models": [
+          "L1_lum_MS_copl_diluted"
+         ],
+         "type": "leaf"
+        },
+        "branch_1": {
+         "label": 2,
+         "models": [
+          "D1_dark_WD_copl"
+         ],
+         "type": "leaf"
+        },
+        "cost": 2,
+        "epoch_id": "GAIA_DR4_da",
+        "instrument": "Gaia_DR4",
+        "phase_in": 0.0,
+        "phase_out": 0.25,
+        "probe_id": "GAIA_DR4_da",
+        "probe_index": 1,
+        "t_bjd": 2461188.016645,
+        "threshold": 0.281469918,
+        "type": "split",
+        "unit": "mas"
+       },
+       "branch_1": {
+        "branch_0": {
+         "label": 1,
+         "models": [
+          "L3_lum_subgiant_high_dil"
+         ],
+         "type": "leaf"
+        },
+        "branch_1": {
+         "label": 3,
+         "models": [
+          "D2_dark_NS_high_q"
+         ],
+         "type": "leaf"
+        },
+        "cost": 2,
+        "epoch_id": "GAIA_DR4_da",
+        "instrument": "Gaia_DR4",
+        "phase_in": 0.0,
+        "phase_out": 0.25,
+        "probe_id": "GAIA_DR4_da",
+        "probe_index": 1,
+        "t_bjd": 2461188.016645,
+        "threshold": 0.281469918,
+        "type": "split",
+        "unit": "mas"
+       },
+       "cost": 1,
+       "epoch_id": "TESS_depth_drift_zlk_mag",
+       "instrument": "TESS_ETV",
+       "phase_in": 0.0,
+       "phase_out": 0.35,
+       "probe_id": "TESS_depth_drift_zlk_mag",
+       "probe_index": 0,
+       "t_bjd": 2461535.540038,
+       "threshold": 22.375870465,
+       "type": "split",
+       "unit": "mmag/yr"
+      },
+      "resolvable": true,
+      "surviving_models": [
+       "L1_lum_MS_copl_diluted",
+       "L3_lum_subgiant_high_dil",
+       "D1_dark_WD_copl",
+       "D2_dark_NS_high_q"
+      ]
+     },
+     "PostTESS_no_SB3_dark_compact_WD_NS_branch": {
+      "b_star_adapt": 2,
+      "b_star_fixed": 2,
+      "chi_G_pair": 1,
+      "cost_star_adapt": 2,
+      "cost_star_fixed": 2,
+      "optimal_followup_fixed_probes": [
+       "TESS_depth_drift_sign",
+       "TESS_depth_drift_zlk_mag"
+      ],
+      "optimal_followup_tree_min_cost": {
+       "branch_0": {
+        "label": 2,
+        "models": [
+         "D3_dark_WD_ret"
+        ],
+        "type": "leaf"
+       },
+       "branch_1": {
+        "branch_0": {
+         "label": 0,
+         "models": [
+          "D1_dark_WD_copl"
+         ],
+         "type": "leaf"
+        },
+        "branch_1": {
+         "label": 1,
+         "models": [
+          "D2_dark_NS_high_q"
+         ],
+         "type": "leaf"
+        },
+        "cost": 1,
+        "epoch_id": "TESS_depth_drift_zlk_mag",
+        "instrument": "TESS_ETV",
+        "phase_in": 0.0,
+        "phase_out": 0.35,
+        "probe_id": "TESS_depth_drift_zlk_mag",
+        "probe_index": 1,
+        "t_bjd": 2461535.540038,
+        "threshold": 31.169757466,
+        "type": "split",
+        "unit": "mmag/yr"
+       },
+       "cost": 1,
+       "epoch_id": "TESS_depth_drift_sign",
+       "instrument": "TESS_ETV",
+       "phase_in": 0.0,
+       "phase_out": 0.35,
+       "probe_id": "TESS_depth_drift_sign",
+       "probe_index": 0,
+       "t_bjd": 2461204.565377,
+       "threshold": -1.354789501,
+       "type": "split",
+       "unit": "mmag/yr"
+      },
+      "resolvable": true,
+      "surviving_models": [
+       "D1_dark_WD_copl",
+       "D2_dark_NS_high_q",
+       "D3_dark_WD_ret"
+      ]
+     }
+    },
+    "resolvable": true,
+    "scenario_state": "POST_TESS_REAL_SKY_R4",
+    "target": "TIC 331133895",
+    "tess_empirical_finding": "CONFIRMED_EB_P4p9673518D_LOCKSTEP_25_28MIN_ETV",
+    "unique_timestamps_verified": true
+   }
+  },
+  "quad_rv_prec_edgeon_even_parity_verified": true,
+  "schema": "followup_scheduler_v1",
+  "secondary_targets": {
+   "TIC 208699271": {
+    "M_star_curve": {
+     "b0": {
+      "K_adapt_bits": 2,
+      "K_fixed_bits": 2,
+      "M_adapt": 4,
+      "M_fixed": 4,
+      "rho_adapt": [
+       4,
+       1
+      ],
+      "rho_fixed": [
+       4,
+       1
+      ],
+      "strict_adapt_vs_fixed_M": false
+     },
+     "b1": {
+      "K_adapt_bits": 1,
+      "K_fixed_bits": 1,
+      "M_adapt": 2,
+      "M_fixed": 2,
+      "rho_adapt": [
+       2,
+       1
+      ],
+      "rho_fixed": [
+       2,
+       1
+      ],
+      "strict_adapt_vs_fixed_M": false
+     },
+     "b2": {
+      "K_adapt_bits": 0,
+      "K_fixed_bits": 0,
+      "M_adapt": 1,
+      "M_fixed": 1,
+      "rho_adapt": [
+       1,
+       1
+      ],
+      "rho_fixed": [
+       1,
+       1
+      ],
+      "strict_adapt_vs_fixed_M": false
+     }
+    },
+    "adaptive_min_cost": {
+     "expected_cost": 3.0,
+     "expected_epochs": 2.0,
+     "objective": "cost",
+     "resolvable": true,
+     "tree": {
+      "branch_0": {
+       "branch_0": {
+        "label": 3,
+        "models": [
+         "H3_blend"
+        ],
+        "type": "leaf"
+       },
+       "branch_1": {
+        "label": 2,
+        "models": [
+         "H2_alias_half"
+        ],
+        "type": "leaf"
+       },
+       "cost": 1,
+       "epoch_id": "TESS_sec_depth",
+       "instrument": "TESS_archival",
+       "phase_in": 0.5,
+       "phase_out": 0.25,
+       "probe_id": "TESS_sec_depth",
+       "probe_index": 0,
+       "t_bjd": 2459620.0,
+       "threshold": 110.0,
+       "type": "split",
+       "unit": "mmag"
+      },
+      "branch_1": {
+       "branch_0": {
+        "label": 1,
+        "models": [
+         "H1_ret_hiM3"
+        ],
+        "type": "leaf"
+       },
+       "branch_1": {
+        "label": 0,
+        "models": [
+         "H1_pro_lowM3"
+        ],
+        "type": "leaf"
+       },
+       "cost": 3,
+       "epoch_id": "RV_in_phi025",
+       "instrument": "HighRes_RV",
+       "phase_in": 0.25,
+       "phase_out": 0.15,
+       "probe_id": "RV_in_phi025",
+       "probe_index": 3,
+       "t_bjd": 2461139.603826,
+       "threshold": -28.273366953,
+       "type": "split",
+       "unit": "km/s"
+      },
+      "cost": 1,
+      "epoch_id": "ETV_outer_quad1",
+      "instrument": "TESS_ETV",
+      "phase_in": 0.0,
+      "phase_out": 0.22,
+      "probe_id": "ETV_outer_quad1",
+      "probe_index": 1,
+      "t_bjd": 2461793.431467,
+      "threshold": 9.489873581,
+      "type": "split",
+      "unit": "min"
+     },
+     "worst_cost": 4,
+     "worst_epochs": 2
+    },
+    "adaptive_min_epochs": {
+     "expected_cost": 3.0,
+     "expected_epochs": 2.0,
+     "objective": "epochs",
+     "resolvable": true,
+     "tree": {
+      "branch_0": {
+       "branch_0": {
+        "label": 3,
+        "models": [
+         "H3_blend"
+        ],
+        "type": "leaf"
+       },
+       "branch_1": {
+        "label": 2,
+        "models": [
+         "H2_alias_half"
+        ],
+        "type": "leaf"
+       },
+       "cost": 1,
+       "epoch_id": "TESS_sec_depth",
+       "instrument": "TESS_archival",
+       "phase_in": 0.5,
+       "phase_out": 0.25,
+       "probe_id": "TESS_sec_depth",
+       "probe_index": 0,
+       "t_bjd": 2459620.0,
+       "threshold": 110.0,
+       "type": "split",
+       "unit": "mmag"
+      },
+      "branch_1": {
+       "branch_0": {
+        "label": 1,
+        "models": [
+         "H1_ret_hiM3"
+        ],
+        "type": "leaf"
+       },
+       "branch_1": {
+        "label": 0,
+        "models": [
+         "H1_pro_lowM3"
+        ],
+        "type": "leaf"
+       },
+       "cost": 3,
+       "epoch_id": "RV_in_phi025",
+       "instrument": "HighRes_RV",
+       "phase_in": 0.25,
+       "phase_out": 0.15,
+       "probe_id": "RV_in_phi025",
+       "probe_index": 3,
+       "t_bjd": 2461139.603826,
+       "threshold": -28.273366953,
+       "type": "split",
+       "unit": "km/s"
+      },
+      "cost": 1,
+      "epoch_id": "ETV_outer_quad1",
+      "instrument": "TESS_ETV",
+      "phase_in": 0.0,
+      "phase_out": 0.22,
+      "probe_id": "ETV_outer_quad1",
+      "probe_index": 1,
+      "t_bjd": 2461793.431467,
+      "threshold": 9.489873581,
+      "type": "split",
+      "unit": "min"
+     },
+     "worst_cost": 4,
+     "worst_epochs": 2
+    },
+    "adaptive_vs_nonadaptive": {
+     "family_query_b_adapt": 2,
+     "family_query_b_fixed": 2,
+     "family_query_strict_epoch_sep": false,
+     "followup_only_b_adapt": 2,
+     "followup_only_b_fixed": 2,
+     "followup_only_cost_adapt": 4,
+     "followup_only_cost_fixed": 4,
+     "full_identity_b_adapt": 2,
+     "full_identity_b_fixed": 2,
+     "full_identity_cost_adapt": 4,
+     "full_identity_cost_fixed": 4,
+     "full_identity_strict_cost_sep": false,
+     "full_identity_strict_epoch_sep": false
+    },
+    "chi_G_pair": 1,
+    "forward_observables_table": [
+     {
+      "channel": "TESS_sec_depth",
+      "cost": 1,
+      "epoch_id": "TESS_sec_depth",
+      "epoch_idx": 0,
+      "instrument": "TESS_archival",
+      "mu_by_model": [
+       185.0,
+       175.0,
+       270.0,
+       45.0
+      ],
+      "phase_in": 0.5,
+      "phase_out": 0.25,
+      "season": "TESS Archival",
+      "sigma": 15.0,
+      "t_bjd": 2459620.0,
+      "unit": "mmag"
+     },
+     {
+      "channel": "ETV_comb",
+      "cost": 1,
+      "epoch_id": "ETV_outer_quad1",
+      "epoch_idx": 1,
+      "instrument": "TESS_ETV",
+      "mu_by_model": [
+       16.931189827,
+       16.955501605,
+       2.048557336,
+       0.0
+      ],
+      "phase_in": 0.0,
+      "phase_out": 0.22,
+      "season": "Optimal 2026",
+      "sigma": 2.0,
+      "t_bjd": 2461793.431467,
+      "unit": "min"
+     },
+     {
+      "channel": "AST_da",
+      "cost": 2,
+      "epoch_id": "GAIA_DR4_da",
+      "epoch_idx": 2,
+      "instrument": "Gaia_DR4",
+      "mu_by_model": [
+       0.320314711,
+       0.367892483,
+       0.403487693,
+       0.150886663
+      ],
+      "phase_in": 0.0,
+      "phase_out": 0.25,
+      "season": "Gaia DR4",
+      "sigma": 0.05,
+      "t_bjd": 2461812.686573,
+      "unit": "mas"
+     },
+     {
+      "channel": "RV_total",
+      "cost": 3,
+      "epoch_id": "RV_in_phi025",
+      "epoch_idx": 3,
+      "instrument": "HighRes_RV",
+      "mu_by_model": [
+       -21.310127353,
+       -35.236606554,
+       -67.216423258,
+       -7.245336695
+      ],
+      "phase_in": 0.25,
+      "phase_out": 0.15,
+      "season": "Optimal 2026",
+      "sigma": 1.0,
+      "t_bjd": 2461139.603826,
+      "unit": "km/s"
+     },
+     {
+      "channel": "RV_total",
+      "cost": 3,
+      "epoch_id": "RV_in_phi0125_alias",
+      "epoch_idx": 4,
+      "instrument": "HighRes_RV",
+      "mu_by_model": [
+       15.616290957,
+       0.656297407,
+       -16.893699191,
+       -2.082305955
+      ],
+      "phase_in": 0.125,
+      "phase_out": 0.16,
+      "season": "Optimal 2026",
+      "sigma": 1.0,
+      "t_bjd": 2461137.262313,
+      "unit": "km/s"
+     },
+     {
+      "channel": "RV_sb3_split",
+      "cost": 3,
+      "epoch_id": "RV_out_peri_SB3",
+      "epoch_idx": 5,
+      "instrument": "HighRes_RV",
+      "mu_by_model": [
+       0.321361422,
+       1.45294568,
+       0.509920748,
+       0.766232383
+      ],
+      "phase_in": 0.2,
+      "phase_out": 0.05,
+      "season": "Optimal 2026",
+      "sigma": 1.0,
+      "t_bjd": 2461684.319199,
+      "unit": "km/s"
+     }
+    ],
+    "model_ids": [
+     "H1_pro_lowM3",
+     "H1_ret_hiM3",
+     "H2_alias_half",
+     "H3_blend"
+    ],
+    "model_physics_diagnostics": [
+     {
+      "K_in_kms": 47.476668,
+      "K_out_kms": 11.972305,
+      "M12_msun": 2.144,
+      "M3_msun": 0.8576,
+      "P_in_d": 18.732104,
+      "P_out_over_P_in": 34.264003,
+      "a_phot_mas": 0.585153,
+      "e_in": 0.02,
+      "etv_ptp_min": 79.85151,
+      "etv_rms_min": 20.50518,
+      "family": "H1_prograde",
+      "i_mut_deg": 14.0,
+      "id": "H1_pro_lowM3",
+      "l3_frac": 0.06,
+      "q_out": 0.4
+     },
+     {
+      "K_in_kms": 46.795069,
+      "K_out_kms": 22.313143,
+      "M12_msun": 2.01,
+      "M3_msun": 1.9095,
+      "P_in_d": 18.732104,
+      "P_out_over_P_in": 34.264003,
+      "a_phot_mas": 0.672069,
+      "e_in": 0.12,
+      "etv_ptp_min": 118.899371,
+      "etv_rms_min": 27.867568,
+      "family": "H1_retrograde",
+      "i_mut_deg": 155.0,
+      "id": "H1_ret_hiM3",
+      "l3_frac": 0.25,
+      "q_out": 0.95
+     },
+     {
+      "K_in_kms": 63.416197,
+      "K_out_kms": 15.381949,
+      "M12_msun": 2.144,
+      "M3_msun": 1.1792,
+      "P_in_d": 9.366052,
+      "P_out_over_P_in": 68.528006,
+      "a_phot_mas": 0.737094,
+      "e_in": 0.01,
+      "etv_ptp_min": 19.389072,
+      "etv_rms_min": 4.756615,
+      "family": "H2_alias",
+      "i_mut_deg": 18.0,
+      "id": "H2_alias_half",
+      "l3_frac": 0.08,
+      "q_out": 0.55
+     },
+     {
+      "K_in_kms": 46.466217,
+      "K_out_kms": 13.988443,
+      "M12_msun": 2.01,
+      "M3_msun": 1.005,
+      "P_in_d": 18.732104,
+      "P_out_over_P_in": 34.264003,
+      "a_phot_mas": 0.275641,
+      "e_in": 0.02,
+      "etv_ptp_min": 0.0,
+      "etv_rms_min": 0.0,
+      "family": "H3_blend",
+      "i_mut_deg": 30.0,
+      "id": "H3_blend",
+      "l3_frac": 0.03,
+      "q_out": 0.5
+     }
+    ],
+    "n_candidate_epochs": 6,
+    "n_certified_3sigma_probes": 5,
+    "n_models": 4,
+    "nonadaptive_exact": {
+     "min_cost": 4,
+     "min_cost_epochs": 2,
+     "min_cost_probes": [
+      "ETV_outer_quad1",
+      "RV_in_phi025"
+     ],
+     "min_epochs": 2,
+     "min_epochs_cost": 4,
+     "min_epochs_probes": [
+      "ETV_outer_quad1",
+      "RV_in_phi025"
+     ],
+     "min_epochs_schedule": [
+      {
+       "cost": 1,
+       "epoch_id": "ETV_outer_quad1",
+       "instrument": "TESS_ETV",
+       "phase_in": 0.0,
+       "phase_out": 0.22,
+       "probe_id": "ETV_outer_quad1",
+       "t_bjd": 2461793.431467
+      },
+      {
+       "cost": 3,
+       "epoch_id": "RV_in_phi025",
+       "instrument": "HighRes_RV",
+       "phase_in": 0.25,
+       "phase_out": 0.15,
+       "probe_id": "RV_in_phi025",
+       "t_bjd": 2461139.603826
+      }
+     ],
+     "resolvable": true
+    },
+    "oed_comparison": {
+     "D_Optimal_Fisher": {
+      "cost_to_full_resolution": 6,
+      "epochs_to_full_resolution": 3,
+      "mean_fim_variant": {
+       "cost_to_full_resolution": 6,
+       "epochs_to_full_resolution": 3,
+       "final_logdet_fim": 41.390994,
+       "resolved_all": true,
+       "selected_epoch_order": [
+        "RV_in_phi0125_alias",
+        "ETV_outer_quad1",
+        "GAIA_DR4_da",
+        "RV_in_phi025",
+        "RV_out_peri_SB3",
+        "TESS_sec_depth"
+       ]
+      },
+      "method": "Bayesian_E_D_Optimal_FIM_Chaloner_Verdinelli_1995",
+      "min_probe_fim_trace": 9.7585,
+      "resolved_all": true,
+      "top4_epochs": [
+       "RV_in_phi0125_alias",
+       "ETV_outer_quad1",
+       "GAIA_DR4_da",
+       "RV_in_phi025"
+      ]
+     },
+     "Greedy_Bayesian_MI_Adaptive": {
+      "expected_cost": 5.0,
+      "expected_epochs": 2.0,
+      "root_probe": "RV_in_phi025",
+      "worst_cost": 6,
+      "worst_epochs": 2
+     },
+     "Greedy_Bayesian_MI_NonAdaptive": {
+      "cost": 4,
+      "epochs": 2,
+      "probes": [
+       "RV_in_phi025",
+       "ETV_outer_quad1"
+      ]
+     },
+     "PA_MSR_Exact_Adaptive_MinCost": {
+      "expected_cost": 3.0,
+      "expected_epochs": 2.0,
+      "worst_cost": 4,
+      "worst_epochs": 2
+     },
+     "PA_MSR_Exact_Adaptive_MinEpochs": {
+      "expected_cost": 3.0,
+      "expected_epochs": 2.0,
+      "worst_cost": 4,
+      "worst_epochs": 2
+     },
+     "PA_MSR_Exact_NonAdaptive": {
+      "epochs_at_min_cost": 2,
+      "expected_epochs": 2,
+      "min_weighted_cost": 4,
+      "worst_cost_at_min_epochs": 4,
+      "worst_epochs": 2
+     },
+     "Random_Phase_Cadence": {
+      "cost_max": 13,
+      "cost_mean": 9.075,
+      "cost_median": 9,
+      "cost_min": 4,
+      "cost_p95": 13,
+      "epochs_max": 6,
+      "epochs_mean": 4.4,
+      "epochs_median": 4,
+      "epochs_min": 2,
+      "epochs_p95": 6,
+      "n_resolved": 40,
+      "n_seeds": 40
+     },
+     "Uniform_Phase_Cadence": {
+      "cost_to_full_resolution": 10,
+      "epochs_to_full_resolution": 4
+     }
+    },
+    "post_tess_conditioned": {
+     "TESS_outcome_H1_confirmed": {
+      "b_star_adapt": 1,
+      "b_star_fixed": 1,
+      "chi_G_pair": 1,
+      "cost_star_adapt": 3,
+      "cost_star_fixed": 3,
+      "optimal_followup_fixed_probes": [
+       "RV_in_phi025"
+      ],
+      "optimal_followup_tree_min_cost": {
+       "branch_0": {
+        "label": 1,
+        "models": [
+         "H1_ret_hiM3"
+        ],
+        "type": "leaf"
+       },
+       "branch_1": {
+        "label": 0,
+        "models": [
+         "H1_pro_lowM3"
+        ],
+        "type": "leaf"
+       },
+       "cost": 3,
+       "epoch_id": "RV_in_phi025",
+       "instrument": "HighRes_RV",
+       "phase_in": 0.25,
+       "phase_out": 0.15,
+       "probe_id": "RV_in_phi025",
+       "probe_index": 0,
+       "t_bjd": 2461139.603826,
+       "threshold": -28.273366953,
+       "type": "split",
+       "unit": "km/s"
+      },
+      "resolvable": true,
+      "surviving_models": [
+       "H1_pro_lowM3",
+       "H1_ret_hiM3"
+      ]
+     },
+     "TESS_outcome_H2_or_H3": {
+      "b_star_adapt": 1,
+      "b_star_fixed": 1,
+      "chi_G_pair": 1,
+      "cost_star_adapt": 2,
+      "cost_star_fixed": 2,
+      "optimal_followup_fixed_probes": [
+       "GAIA_DR4_da"
+      ],
+      "optimal_followup_tree_min_cost": {
+       "branch_0": {
+        "label": 1,
+        "models": [
+         "H3_blend"
+        ],
+        "type": "leaf"
+       },
+       "branch_1": {
+        "label": 0,
+        "models": [
+         "H2_alias_half"
+        ],
+        "type": "leaf"
+       },
+       "cost": 2,
+       "epoch_id": "GAIA_DR4_da",
+       "instrument": "Gaia_DR4",
+       "phase_in": 0.0,
+       "phase_out": 0.25,
+       "probe_id": "GAIA_DR4_da",
+       "probe_index": 0,
+       "t_bjd": 2461812.686573,
+       "threshold": 0.277187178,
+       "type": "split",
+       "unit": "mas"
+      },
+      "resolvable": true,
+      "surviving_models": [
+       "H2_alias_half",
+       "H3_blend"
+      ]
+     }
+    },
+    "resolvable": true,
+    "scenario_state": "ARCHIVAL_SPIKE_CLIPPED_R4",
+    "target": "TIC 208699271",
+    "tess_empirical_finding": "ARCHIVAL_ELEANOR_SPIKE_CLIPPED",
+    "unique_timestamps_verified": true
+   },
+   "TIC 8716152": {
+    "M_star_curve": {
+     "b0": {
+      "K_adapt_bits": 2,
+      "K_fixed_bits": 2,
+      "M_adapt": 4,
+      "M_fixed": 4,
+      "rho_adapt": [
+       4,
+       1
+      ],
+      "rho_fixed": [
+       4,
+       1
+      ],
+      "strict_adapt_vs_fixed_M": false
+     },
+     "b1": {
+      "K_adapt_bits": 1,
+      "K_fixed_bits": 1,
+      "M_adapt": 2,
+      "M_fixed": 2,
+      "rho_adapt": [
+       2,
+       1
+      ],
+      "rho_fixed": [
+       2,
+       1
+      ],
+      "strict_adapt_vs_fixed_M": false
+     },
+     "b2": {
+      "K_adapt_bits": 0,
+      "K_fixed_bits": 1,
+      "M_adapt": 1,
+      "M_fixed": 2,
+      "rho_adapt": [
+       1,
+       1
+      ],
+      "rho_fixed": [
+       4,
+       3
+      ],
+      "strict_adapt_vs_fixed_M": true
+     }
+    },
+    "adaptive_min_cost": {
+     "expected_cost": 3.0,
+     "expected_epochs": 2.0,
+     "objective": "cost",
+     "resolvable": true,
+     "tree": {
+      "branch_0": {
+       "branch_0": {
+        "label": 2,
+        "models": [
+         "E3_ecc_incl_zlk"
+        ],
+        "type": "leaf"
+       },
+       "branch_1": {
+        "label": 0,
+        "models": [
+         "E1_ecc_pro_lowM3"
+        ],
+        "type": "leaf"
+       },
+       "cost": 3,
+       "epoch_id": "RV_in_phi025_P10p09",
+       "instrument": "HighRes_RV",
+       "phase_in": 0.25,
+       "phase_out": 0.15,
+       "probe_id": "RV_in_phi025_P10p09",
+       "probe_index": 3,
+       "t_bjd": 2461084.218143,
+       "threshold": -49.377861803,
+       "type": "split",
+       "unit": "km/s"
+      },
+      "branch_1": {
+       "branch_0": {
+        "label": 1,
+        "models": [
+         "E2_ecc_ret_hiM3"
+        ],
+        "type": "leaf"
+       },
+       "branch_1": {
+        "label": 3,
+        "models": [
+         "E4_ecc_dark_WD"
+        ],
+        "type": "leaf"
+       },
+       "cost": 1,
+       "epoch_id": "TESS_next_depth_drift",
+       "instrument": "TESS_ETV",
+       "phase_in": 0.0,
+       "phase_out": 0.35,
+       "probe_id": "TESS_next_depth_drift",
+       "probe_index": 1,
+       "t_bjd": 2461293.364764,
+       "threshold": -1.103320885,
+       "type": "split",
+       "unit": "mmag/yr"
+      },
+      "cost": 1,
+      "epoch_id": "ETV_outer_quad1",
+      "instrument": "TESS_ETV",
+      "phase_in": 0.0,
+      "phase_out": 0.22,
+      "probe_id": "ETV_outer_quad1",
+      "probe_index": 0,
+      "t_bjd": 2461216.966024,
+      "threshold": 14.447371109,
+      "type": "split",
+      "unit": "min"
+     },
+     "worst_cost": 4,
+     "worst_epochs": 2
+    },
+    "adaptive_min_epochs": {
+     "expected_cost": 3.0,
+     "expected_epochs": 2.0,
+     "objective": "epochs",
+     "resolvable": true,
+     "tree": {
+      "branch_0": {
+       "branch_0": {
+        "label": 2,
+        "models": [
+         "E3_ecc_incl_zlk"
+        ],
+        "type": "leaf"
+       },
+       "branch_1": {
+        "label": 0,
+        "models": [
+         "E1_ecc_pro_lowM3"
+        ],
+        "type": "leaf"
+       },
+       "cost": 3,
+       "epoch_id": "RV_in_phi025_P10p09",
+       "instrument": "HighRes_RV",
+       "phase_in": 0.25,
+       "phase_out": 0.15,
+       "probe_id": "RV_in_phi025_P10p09",
+       "probe_index": 3,
+       "t_bjd": 2461084.218143,
+       "threshold": -49.377861803,
+       "type": "split",
+       "unit": "km/s"
+      },
+      "branch_1": {
+       "branch_0": {
+        "label": 1,
+        "models": [
+         "E2_ecc_ret_hiM3"
+        ],
+        "type": "leaf"
+       },
+       "branch_1": {
+        "label": 3,
+        "models": [
+         "E4_ecc_dark_WD"
+        ],
+        "type": "leaf"
+       },
+       "cost": 1,
+       "epoch_id": "TESS_next_depth_drift",
+       "instrument": "TESS_ETV",
+       "phase_in": 0.0,
+       "phase_out": 0.35,
+       "probe_id": "TESS_next_depth_drift",
+       "probe_index": 1,
+       "t_bjd": 2461293.364764,
+       "threshold": -1.103320885,
+       "type": "split",
+       "unit": "mmag/yr"
+      },
+      "cost": 1,
+      "epoch_id": "ETV_outer_quad1",
+      "instrument": "TESS_ETV",
+      "phase_in": 0.0,
+      "phase_out": 0.22,
+      "probe_id": "ETV_outer_quad1",
+      "probe_index": 0,
+      "t_bjd": 2461216.966024,
+      "threshold": 14.447371109,
+      "type": "split",
+      "unit": "min"
+     },
+     "worst_cost": 4,
+     "worst_epochs": 2
+    },
+    "adaptive_vs_nonadaptive": {
+     "family_query_b_adapt": 2,
+     "family_query_b_fixed": 3,
+     "family_query_strict_epoch_sep": true,
+     "followup_only_b_adapt": 2,
+     "followup_only_b_fixed": 3,
+     "followup_only_cost_adapt": 4,
+     "followup_only_cost_fixed": 5,
+     "full_identity_b_adapt": 2,
+     "full_identity_b_fixed": 3,
+     "full_identity_cost_adapt": 4,
+     "full_identity_cost_fixed": 5,
+     "full_identity_strict_cost_sep": true,
+     "full_identity_strict_epoch_sep": true
+    },
+    "chi_G_pair": 1,
+    "forward_observables_table": [
+     {
+      "channel": "ETV_comb",
+      "cost": 1,
+      "epoch_id": "ETV_outer_quad1",
+      "epoch_idx": 0,
+      "instrument": "TESS_ETV",
+      "mu_by_model": [
+       11.340977998,
+       18.009075871,
+       8.49010266,
+       17.55376422
+      ],
+      "phase_in": 0.0,
+      "phase_out": 0.22,
+      "season": "Optimal 2026 (North)",
+      "sigma": 2.0,
+      "t_bjd": 2461216.966024,
+      "unit": "min"
+     },
+     {
+      "channel": "TESS_depth_drift",
+      "cost": 1,
+      "epoch_id": "TESS_next_depth_drift",
+      "epoch_idx": 1,
+      "instrument": "TESS_ETV",
+      "mu_by_model": [
+       1.645323659,
+       -3.851965429,
+       5.124043816,
+       3.141914036
+      ],
+      "phase_in": 0.0,
+      "phase_out": 0.35,
+      "season": "Next TESS Sectors",
+      "sigma": 1.5,
+      "t_bjd": 2461293.364764,
+      "unit": "mmag/yr"
+     },
+     {
+      "channel": "AST_da",
+      "cost": 2,
+      "epoch_id": "GAIA_DR4_da",
+      "epoch_idx": 2,
+      "instrument": "Gaia_DR4",
+      "mu_by_model": [
+       -0.159295943,
+       -0.159235966,
+       -0.195079481,
+       -0.362823334
+      ],
+      "phase_in": 0.0,
+      "phase_out": 0.25,
+      "season": "Gaia DR4",
+      "sigma": 0.05,
+      "t_bjd": 2461234.596503,
+      "unit": "mas"
+     },
+     {
+      "channel": "RV_total",
+      "cost": 3,
+      "epoch_id": "RV_in_phi025_P10p09",
+      "epoch_idx": 3,
+      "instrument": "HighRes_RV",
+      "mu_by_model": [
+       -45.923746346,
+       -46.694315423,
+       -52.061408183,
+       -45.475136115
+      ],
+      "phase_in": 0.25,
+      "phase_out": 0.15,
+      "season": "Optimal 2026 (North)",
+      "sigma": 1.0,
+      "t_bjd": 2461084.218143,
+      "unit": "km/s"
+     },
+     {
+      "channel": "RV_sb3_split",
+      "cost": 3,
+      "epoch_id": "RV_out_peri_SB3",
+      "epoch_idx": 4,
+      "instrument": "HighRes_RV",
+      "mu_by_model": [
+       0.428559619,
+       0.140790143,
+       1.363511329,
+       0.0
+      ],
+      "phase_in": 0.2,
+      "phase_out": 0.05,
+      "season": "Optimal 2026 (North)",
+      "sigma": 1.0,
+      "t_bjd": 2461117.059979,
+      "unit": "km/s"
+     }
+    ],
+    "model_ids": [
+     "E1_ecc_pro_lowM3",
+     "E2_ecc_ret_hiM3",
+     "E3_ecc_incl_zlk",
+     "E4_ecc_dark_WD"
+    ],
+    "model_physics_diagnostics": [
+     {
+      "K_in_kms": 54.507994,
+      "K_out_kms": 9.952504,
+      "M12_msun": 1.65,
+      "M3_msun": 0.693,
+      "P_in_d": 10.090698,
+      "P_out_over_P_in": 58.240036,
+      "a_phot_mas": 0.808107,
+      "e_in": 0.04,
+      "etv_ptp_min": 19.132577,
+      "etv_rms_min": 6.587203,
+      "family": "E_prograde_luminous",
+      "i_mut_deg": 12.0,
+      "id": "E1_ecc_pro_lowM3",
+      "l3_frac": 0.08,
+      "q_out": 0.42
+     },
+     {
+      "K_in_kms": 52.742728,
+      "K_out_kms": 17.461367,
+      "M12_msun": 1.55,
+      "M3_msun": 1.426,
+      "P_in_d": 10.090698,
+      "P_out_over_P_in": 58.240036,
+      "a_phot_mas": 0.807802,
+      "e_in": 0.045,
+      "etv_ptp_min": 30.034769,
+      "etv_rms_min": 10.493156,
+      "family": "E_retrograde_luminous",
+      "i_mut_deg": 162.0,
+      "id": "E2_ecc_ret_hiM3",
+      "l3_frac": 0.28,
+      "q_out": 0.92
+     },
+     {
+      "K_in_kms": 54.728825,
+      "K_out_kms": 13.793613,
+      "M12_msun": 1.6,
+      "M3_msun": 1.04,
+      "P_in_d": 10.090698,
+      "P_out_over_P_in": 58.240036,
+      "a_phot_mas": 0.989636,
+      "e_in": 0.08,
+      "etv_ptp_min": 20.643325,
+      "etv_rms_min": 5.78118,
+      "family": "E_inclined_ZLK",
+      "i_mut_deg": 54.0,
+      "id": "E3_ecc_incl_zlk",
+      "l3_frac": 0.14,
+      "q_out": 0.65
+     },
+     {
+      "K_in_kms": 53.383795,
+      "K_out_kms": 16.537214,
+      "M12_msun": 1.55,
+      "M3_msun": 1.3175,
+      "P_in_d": 10.090698,
+      "P_out_over_P_in": 58.240036,
+      "a_phot_mas": 1.840599,
+      "e_in": 0.04,
+      "etv_ptp_min": 29.364311,
+      "etv_rms_min": 10.216901,
+      "family": "E_dark_compact_WD",
+      "i_mut_deg": 15.0,
+      "id": "E4_ecc_dark_WD",
+      "l3_frac": 0.0,
+      "q_out": 0.85
+     }
+    ],
+    "n_candidate_epochs": 5,
+    "n_certified_3sigma_probes": 4,
+    "n_models": 4,
+    "nonadaptive_exact": {
+     "min_cost": 5,
+     "min_cost_epochs": 3,
+     "min_cost_probes": [
+      "ETV_outer_quad1",
+      "TESS_next_depth_drift",
+      "RV_in_phi025_P10p09"
+     ],
+     "min_epochs": 3,
+     "min_epochs_cost": 5,
+     "min_epochs_probes": [
+      "ETV_outer_quad1",
+      "TESS_next_depth_drift",
+      "RV_in_phi025_P10p09"
+     ],
+     "min_epochs_schedule": [
+      {
+       "cost": 1,
+       "epoch_id": "ETV_outer_quad1",
+       "instrument": "TESS_ETV",
+       "phase_in": 0.0,
+       "phase_out": 0.22,
+       "probe_id": "ETV_outer_quad1",
+       "t_bjd": 2461216.966024
+      },
+      {
+       "cost": 1,
+       "epoch_id": "TESS_next_depth_drift",
+       "instrument": "TESS_ETV",
+       "phase_in": 0.0,
+       "phase_out": 0.35,
+       "probe_id": "TESS_next_depth_drift",
+       "t_bjd": 2461293.364764
+      },
+      {
+       "cost": 3,
+       "epoch_id": "RV_in_phi025_P10p09",
+       "instrument": "HighRes_RV",
+       "phase_in": 0.25,
+       "phase_out": 0.15,
+       "probe_id": "RV_in_phi025_P10p09",
+       "t_bjd": 2461084.218143
+      }
+     ],
+     "resolvable": true
+    },
+    "oed_comparison": {
+     "D_Optimal_Fisher": {
+      "cost_to_full_resolution": 6,
+      "epochs_to_full_resolution": 3,
+      "mean_fim_variant": {
+       "cost_to_full_resolution": 9,
+       "epochs_to_full_resolution": 4,
+       "final_logdet_fim": 25.42831,
+       "resolved_all": true,
+       "selected_epoch_order": [
+        "RV_in_phi025_P10p09",
+        "ETV_outer_quad1",
+        "RV_out_peri_SB3",
+        "GAIA_DR4_da",
+        "TESS_next_depth_drift"
+       ]
+      },
+      "method": "Bayesian_E_D_Optimal_FIM_Chaloner_Verdinelli_1995",
+      "min_probe_fim_trace": 29.143276,
+      "resolved_all": true,
+      "top4_epochs": [
+       "RV_in_phi025_P10p09",
+       "TESS_next_depth_drift",
+       "GAIA_DR4_da",
+       "ETV_outer_quad1"
+      ]
+     },
+     "Greedy_Bayesian_MI_Adaptive": {
+      "expected_cost": 5.0,
+      "expected_epochs": 2.25,
+      "root_probe": "RV_in_phi025_P10p09",
+      "worst_cost": 6,
+      "worst_epochs": 3
+     },
+     "Greedy_Bayesian_MI_NonAdaptive": {
+      "cost": 6,
+      "epochs": 3,
+      "probes": [
+       "RV_in_phi025_P10p09",
+       "GAIA_DR4_da",
+       "TESS_next_depth_drift"
+      ]
+     },
+     "PA_MSR_Exact_Adaptive_MinCost": {
+      "expected_cost": 3.0,
+      "expected_epochs": 2.0,
+      "worst_cost": 4,
+      "worst_epochs": 2
+     },
+     "PA_MSR_Exact_Adaptive_MinEpochs": {
+      "expected_cost": 3.0,
+      "expected_epochs": 2.0,
+      "worst_cost": 4,
+      "worst_epochs": 2
+     },
+     "PA_MSR_Exact_NonAdaptive": {
+      "epochs_at_min_cost": 3,
+      "expected_epochs": 3,
+      "min_weighted_cost": 5,
+      "worst_cost_at_min_epochs": 5,
+      "worst_epochs": 3
+     },
+     "Random_Phase_Cadence": {
+      "cost_max": 10,
+      "cost_mean": 7.9,
+      "cost_median": 9,
+      "cost_min": 5,
+      "cost_p95": 10,
+      "epochs_max": 5,
+      "epochs_mean": 3.875,
+      "epochs_median": 4,
+      "epochs_min": 3,
+      "epochs_p95": 5,
+      "n_resolved": 40,
+      "n_seeds": 40
+     },
+     "Uniform_Phase_Cadence": {
+      "cost_to_full_resolution": 9,
+      "epochs_to_full_resolution": 4
+     }
+    },
+    "post_tess_conditioned": {
+     "PostTESS_SB3_luminous_pro_ret_zlk": {
+      "b_star_adapt": 2,
+      "b_star_fixed": 2,
+      "chi_G_pair": 1,
+      "cost_star_adapt": 4,
+      "cost_star_fixed": 4,
+      "optimal_followup_fixed_probes": [
+       "ETV_outer_quad1",
+       "RV_in_phi025_P10p09"
+      ],
+      "optimal_followup_tree_min_cost": {
+       "branch_0": {
+        "branch_0": {
+         "label": 2,
+         "models": [
+          "E3_ecc_incl_zlk"
+         ],
+         "type": "leaf"
+        },
+        "branch_1": {
+         "label": 0,
+         "models": [
+          "E1_ecc_pro_lowM3"
+         ],
+         "type": "leaf"
+        },
+        "cost": 3,
+        "epoch_id": "RV_in_phi025_P10p09",
+        "instrument": "HighRes_RV",
+        "phase_in": 0.25,
+        "phase_out": 0.15,
+        "probe_id": "RV_in_phi025_P10p09",
+        "probe_index": 2,
+        "t_bjd": 2461084.218143,
+        "threshold": -49.377861803,
+        "type": "split",
+        "unit": "km/s"
+       },
+       "branch_1": {
+        "label": 1,
+        "models": [
+         "E2_ecc_ret_hiM3"
+        ],
+        "type": "leaf"
+       },
+       "cost": 1,
+       "epoch_id": "ETV_outer_quad1",
+       "instrument": "TESS_ETV",
+       "phase_in": 0.0,
+       "phase_out": 0.22,
+       "probe_id": "ETV_outer_quad1",
+       "probe_index": 0,
+       "t_bjd": 2461216.966024,
+       "threshold": 14.675026934,
+       "type": "split",
+       "unit": "min"
+      },
+      "resolvable": true,
+      "surviving_models": [
+       "E1_ecc_pro_lowM3",
+       "E2_ecc_ret_hiM3",
+       "E3_ecc_incl_zlk"
+      ]
+     },
+     "PostTESS_prograde_lum_vs_dark_WD": {
+      "b_star_adapt": 1,
+      "b_star_fixed": 1,
+      "chi_G_pair": 1,
+      "cost_star_adapt": 1,
+      "cost_star_fixed": 1,
+      "optimal_followup_fixed_probes": [
+       "ETV_outer_quad1"
+      ],
+      "optimal_followup_tree_min_cost": {
+       "branch_0": {
+        "label": 0,
+        "models": [
+         "E1_ecc_pro_lowM3"
+        ],
+        "type": "leaf"
+       },
+       "branch_1": {
+        "label": 1,
+        "models": [
+         "E4_ecc_dark_WD"
+        ],
+        "type": "leaf"
+       },
+       "cost": 1,
+       "epoch_id": "ETV_outer_quad1",
+       "instrument": "TESS_ETV",
+       "phase_in": 0.0,
+       "phase_out": 0.22,
+       "probe_id": "ETV_outer_quad1",
+       "probe_index": 0,
+       "t_bjd": 2461216.966024,
+       "threshold": 14.447371109,
+       "type": "split",
+       "unit": "min"
+      },
+      "resolvable": true,
+      "surviving_models": [
+       "E1_ecc_pro_lowM3",
+       "E4_ecc_dark_WD"
+      ]
+     }
+    },
+    "resolvable": true,
+    "scenario_state": "POST_TESS_REAL_SKY_R4",
+    "target": "TIC 8716152",
+    "tess_empirical_finding": "CONFIRMED_ECCENTRIC_EB_P10p090698D_DPHI0p4867",
+    "unique_timestamps_verified": true
+   }
+  },
+  "snr_cliff_sweeps": {
+   "ast_grid_mas": [
+    0.05,
+    0.15,
+    0.5,
+    1.5
+   ],
+   "etv_grid_min": [
+    0.5,
+    2.0,
+    5.0,
+    15.0,
+    45.0
+   ],
+   "k_sigma": 3.0,
+   "rv_grid_kms": [
+    0.1,
+    0.5,
+    2.0,
+    5.0,
+    15.0,
+    40.0
+   ],
+   "targets": {
+    "TIC 206461624": {
+     "ast_sweep_at_rv5_etv15": [
+      {
+       "b_adapt": null,
+       "b_fixed": null,
+       "chi_G_pair": 2,
+       "colliding_witness_pair": [
+        "C1_cessation_pro_P23p6",
+        "C2_cessation_ret_P23p6"
+       ],
+       "cost_adapt": null,
+       "n_probes": 8,
+       "resolvable": false,
+       "sigma_AST": 0.05,
+       "sigma_ETV": 15.0,
+       "sigma_RV": 5.0
+      },
+      {
+       "b_adapt": null,
+       "b_fixed": null,
+       "chi_G_pair": 3,
+       "colliding_witness_pair": [
+        "C1_cessation_pro_P23p6",
+        "C2_cessation_ret_P23p6"
+       ],
+       "cost_adapt": null,
+       "n_probes": 7,
+       "resolvable": false,
+       "sigma_AST": 0.15,
+       "sigma_ETV": 15.0,
+       "sigma_RV": 5.0
+      },
+      {
+       "b_adapt": null,
+       "b_fixed": null,
+       "chi_G_pair": 3,
+       "colliding_witness_pair": [
+        "C1_cessation_pro_P23p6",
+        "C2_cessation_ret_P23p6"
+       ],
+       "cost_adapt": null,
+       "n_probes": 7,
+       "resolvable": false,
+       "sigma_AST": 0.5,
+       "sigma_ETV": 15.0,
+       "sigma_RV": 5.0
+      },
+      {
+       "b_adapt": null,
+       "b_fixed": null,
+       "chi_G_pair": 3,
+       "colliding_witness_pair": [
+        "C1_cessation_pro_P23p6",
+        "C2_cessation_ret_P23p6"
+       ],
+       "cost_adapt": null,
+       "n_probes": 7,
+       "resolvable": false,
+       "sigma_AST": 1.5,
+       "sigma_ETV": 15.0,
+       "sigma_RV": 5.0
+      }
+     ],
+     "etv_sweep_at_rv5_ast0p5": [
+      {
+       "b_adapt": null,
+       "b_fixed": null,
+       "chi_G_pair": 3,
+       "colliding_witness_pair": [
+        "C1_cessation_pro_P23p6",
+        "C2_cessation_ret_P23p6"
+       ],
+       "cost_adapt": null,
+       "n_probes": 7,
+       "resolvable": false,
+       "sigma_AST": 0.5,
+       "sigma_ETV": 0.5,
+       "sigma_RV": 5.0
+      },
+      {
+       "b_adapt": null,
+       "b_fixed": null,
+       "chi_G_pair": 3,
+       "colliding_witness_pair": [
+        "C1_cessation_pro_P23p6",
+        "C2_cessation_ret_P23p6"
+       ],
+       "cost_adapt": null,
+       "n_probes": 7,
+       "resolvable": false,
+       "sigma_AST": 0.5,
+       "sigma_ETV": 2.0,
+       "sigma_RV": 5.0
+      },
+      {
+       "b_adapt": null,
+       "b_fixed": null,
+       "chi_G_pair": 3,
+       "colliding_witness_pair": [
+        "C1_cessation_pro_P23p6",
+        "C2_cessation_ret_P23p6"
+       ],
+       "cost_adapt": null,
+       "n_probes": 7,
+       "resolvable": false,
+       "sigma_AST": 0.5,
+       "sigma_ETV": 5.0,
+       "sigma_RV": 5.0
+      },
+      {
+       "b_adapt": null,
+       "b_fixed": null,
+       "chi_G_pair": 3,
+       "colliding_witness_pair": [
+        "C1_cessation_pro_P23p6",
+        "C2_cessation_ret_P23p6"
+       ],
+       "cost_adapt": null,
+       "n_probes": 7,
+       "resolvable": false,
+       "sigma_AST": 0.5,
+       "sigma_ETV": 15.0,
+       "sigma_RV": 5.0
+      },
+      {
+       "b_adapt": null,
+       "b_fixed": null,
+       "chi_G_pair": 3,
+       "colliding_witness_pair": [
+        "C1_cessation_pro_P23p6",
+        "C2_cessation_ret_P23p6"
+       ],
+       "cost_adapt": null,
+       "n_probes": 7,
+       "resolvable": false,
+       "sigma_AST": 0.5,
+       "sigma_ETV": 45.0,
+       "sigma_RV": 5.0
+      }
+     ],
+     "grid_2d_kind": "RV_x_AST",
+     "grid_2d_rv_x_ast": [
+      [
+       {
+        "b_adapt": 3,
+        "b_fixed": 4,
+        "chi_G_pair": 1,
+        "colliding_witness_pair": null,
+        "cost_adapt": 9,
+        "n_probes": 9,
+        "resolvable": true,
+        "sigma_AST": 0.05,
+        "sigma_ETV": 5.0,
+        "sigma_RV": 0.1
+       },
+       {
+        "b_adapt": 3,
+        "b_fixed": 4,
+        "chi_G_pair": 1,
+        "colliding_witness_pair": null,
+        "cost_adapt": 9,
+        "n_probes": 9,
+        "resolvable": true,
+        "sigma_AST": 0.05,
+        "sigma_ETV": 5.0,
+        "sigma_RV": 0.5
+       },
+       {
+        "b_adapt": null,
+        "b_fixed": null,
+        "chi_G_pair": 2,
+        "colliding_witness_pair": [
+         "C1_cessation_pro_P23p6",
+         "C2_cessation_ret_P23p6"
+        ],
+        "cost_adapt": null,
+        "n_probes": 8,
+        "resolvable": false,
+        "sigma_AST": 0.05,
+        "sigma_ETV": 5.0,
+        "sigma_RV": 2.0
+       },
+       {
+        "b_adapt": null,
+        "b_fixed": null,
+        "chi_G_pair": 2,
+        "colliding_witness_pair": [
+         "C1_cessation_pro_P23p6",
+         "C2_cessation_ret_P23p6"
+        ],
+        "cost_adapt": null,
+        "n_probes": 8,
+        "resolvable": false,
+        "sigma_AST": 0.05,
+        "sigma_ETV": 5.0,
+        "sigma_RV": 5.0
+       },
+       {
+        "b_adapt": null,
+        "b_fixed": null,
+        "chi_G_pair": 4,
+        "colliding_witness_pair": [
+         "C1_cessation_pro_P23p6",
+         "C2_cessation_ret_P23p6"
+        ],
+        "cost_adapt": null,
+        "n_probes": 4,
+        "resolvable": false,
+        "sigma_AST": 0.05,
+        "sigma_ETV": 5.0,
+        "sigma_RV": 15.0
+       },
+       {
+        "b_adapt": null,
+        "b_fixed": null,
+        "chi_G_pair": 5,
+        "colliding_witness_pair": [
+         "C1_cessation_pro_P23p6",
+         "C2_cessation_ret_P23p6"
+        ],
+        "cost_adapt": null,
+        "n_probes": 1,
+        "resolvable": false,
+        "sigma_AST": 0.05,
+        "sigma_ETV": 5.0,
+        "sigma_RV": 40.0
+       }
+      ],
+      [
+       {
+        "b_adapt": null,
+        "b_fixed": null,
+        "chi_G_pair": 2,
+        "colliding_witness_pair": [
+         "C4_gaia_eb_artifact_sb1",
+         "C6_bg_contaminant_artifact"
+        ],
+        "cost_adapt": null,
+        "n_probes": 8,
+        "resolvable": false,
+        "sigma_AST": 0.15,
+        "sigma_ETV": 5.0,
+        "sigma_RV": 0.1
+       },
+       {
+        "b_adapt": null,
+        "b_fixed": null,
+        "chi_G_pair": 2,
+        "colliding_witness_pair": [
+         "C4_gaia_eb_artifact_sb1",
+         "C6_bg_contaminant_artifact"
+        ],
+        "cost_adapt": null,
+        "n_probes": 8,
+        "resolvable": false,
+        "sigma_AST": 0.15,
+        "sigma_ETV": 5.0,
+        "sigma_RV": 0.5
+       },
+       {
+        "b_adapt": null,
+        "b_fixed": null,
+        "chi_G_pair": 2,
+        "colliding_witness_pair": [
+         "C1_cessation_pro_P23p6",
+         "C2_cessation_ret_P23p6"
+        ],
+        "cost_adapt": null,
+        "n_probes": 7,
+        "resolvable": false,
+        "sigma_AST": 0.15,
+        "sigma_ETV": 5.0,
+        "sigma_RV": 2.0
+       },
+       {
+        "b_adapt": null,
+        "b_fixed": null,
+        "chi_G_pair": 3,
+        "colliding_witness_pair": [
+         "C1_cessation_pro_P23p6",
+         "C2_cessation_ret_P23p6"
+        ],
+        "cost_adapt": null,
+        "n_probes": 7,
+        "resolvable": false,
+        "sigma_AST": 0.15,
+        "sigma_ETV": 5.0,
+        "sigma_RV": 5.0
+       },
+       {
+        "b_adapt": null,
+        "b_fixed": null,
+        "chi_G_pair": 5,
+        "colliding_witness_pair": [
+         "C1_cessation_pro_P23p6",
+         "C2_cessation_ret_P23p6"
+        ],
+        "cost_adapt": null,
+        "n_probes": 3,
+        "resolvable": false,
+        "sigma_AST": 0.15,
+        "sigma_ETV": 5.0,
+        "sigma_RV": 15.0
+       },
+       {
+        "b_adapt": null,
+        "b_fixed": null,
+        "chi_G_pair": 6,
+        "colliding_witness_pair": [
+         "C1_cessation_pro_P23p6",
+         "C2_cessation_ret_P23p6"
+        ],
+        "cost_adapt": null,
+        "n_probes": 0,
+        "resolvable": false,
+        "sigma_AST": 0.15,
+        "sigma_ETV": 5.0,
+        "sigma_RV": 40.0
+       }
+      ],
+      [
+       {
+        "b_adapt": null,
+        "b_fixed": null,
+        "chi_G_pair": 2,
+        "colliding_witness_pair": [
+         "C4_gaia_eb_artifact_sb1",
+         "C6_bg_contaminant_artifact"
+        ],
+        "cost_adapt": null,
+        "n_probes": 8,
+        "resolvable": false,
+        "sigma_AST": 0.5,
+        "sigma_ETV": 5.0,
+        "sigma_RV": 0.1
+       },
+       {
+        "b_adapt": null,
+        "b_fixed": null,
+        "chi_G_pair": 2,
+        "colliding_witness_pair": [
+         "C4_gaia_eb_artifact_sb1",
+         "C6_bg_contaminant_artifact"
+        ],
+        "cost_adapt": null,
+        "n_probes": 8,
+        "resolvable": false,
+        "sigma_AST": 0.5,
+        "sigma_ETV": 5.0,
+        "sigma_RV": 0.5
+       },
+       {
+        "b_adapt": null,
+        "b_fixed": null,
+        "chi_G_pair": 2,
+        "colliding_witness_pair": [
+         "C1_cessation_pro_P23p6",
+         "C2_cessation_ret_P23p6"
+        ],
+        "cost_adapt": null,
+        "n_probes": 7,
+        "resolvable": false,
+        "sigma_AST": 0.5,
+        "sigma_ETV": 5.0,
+        "sigma_RV": 2.0
+       },
+       {
+        "b_adapt": null,
+        "b_fixed": null,
+        "chi_G_pair": 3,
+        "colliding_witness_pair": [
+         "C1_cessation_pro_P23p6",
+         "C2_cessation_ret_P23p6"
+        ],
+        "cost_adapt": null,
+        "n_probes": 7,
+        "resolvable": false,
+        "sigma_AST": 0.5,
+        "sigma_ETV": 5.0,
+        "sigma_RV": 5.0
+       },
+       {
+        "b_adapt": null,
+        "b_fixed": null,
+        "chi_G_pair": 5,
+        "colliding_witness_pair": [
+         "C1_cessation_pro_P23p6",
+         "C2_cessation_ret_P23p6"
+        ],
+        "cost_adapt": null,
+        "n_probes": 3,
+        "resolvable": false,
+        "sigma_AST": 0.5,
+        "sigma_ETV": 5.0,
+        "sigma_RV": 15.0
+       },
+       {
+        "b_adapt": null,
+        "b_fixed": null,
+        "chi_G_pair": 6,
+        "colliding_witness_pair": [
+         "C1_cessation_pro_P23p6",
+         "C2_cessation_ret_P23p6"
+        ],
+        "cost_adapt": null,
+        "n_probes": 0,
+        "resolvable": false,
+        "sigma_AST": 0.5,
+        "sigma_ETV": 5.0,
+        "sigma_RV": 40.0
+       }
+      ],
+      [
+       {
+        "b_adapt": null,
+        "b_fixed": null,
+        "chi_G_pair": 2,
+        "colliding_witness_pair": [
+         "C4_gaia_eb_artifact_sb1",
+         "C6_bg_contaminant_artifact"
+        ],
+        "cost_adapt": null,
+        "n_probes": 8,
+        "resolvable": false,
+        "sigma_AST": 1.5,
+        "sigma_ETV": 5.0,
+        "sigma_RV": 0.1
+       },
+       {
+        "b_adapt": null,
+        "b_fixed": null,
+        "chi_G_pair": 2,
+        "colliding_witness_pair": [
+         "C4_gaia_eb_artifact_sb1",
+         "C6_bg_contaminant_artifact"
+        ],
+        "cost_adapt": null,
+        "n_probes": 8,
+        "resolvable": false,
+        "sigma_AST": 1.5,
+        "sigma_ETV": 5.0,
+        "sigma_RV": 0.5
+       },
+       {
+        "b_adapt": null,
+        "b_fixed": null,
+        "chi_G_pair": 2,
+        "colliding_witness_pair": [
+         "C1_cessation_pro_P23p6",
+         "C2_cessation_ret_P23p6"
+        ],
+        "cost_adapt": null,
+        "n_probes": 7,
+        "resolvable": false,
+        "sigma_AST": 1.5,
+        "sigma_ETV": 5.0,
+        "sigma_RV": 2.0
+       },
+       {
+        "b_adapt": null,
+        "b_fixed": null,
+        "chi_G_pair": 3,
+        "colliding_witness_pair": [
+         "C1_cessation_pro_P23p6",
+         "C2_cessation_ret_P23p6"
+        ],
+        "cost_adapt": null,
+        "n_probes": 7,
+        "resolvable": false,
+        "sigma_AST": 1.5,
+        "sigma_ETV": 5.0,
+        "sigma_RV": 5.0
+       },
+       {
+        "b_adapt": null,
+        "b_fixed": null,
+        "chi_G_pair": 5,
+        "colliding_witness_pair": [
+         "C1_cessation_pro_P23p6",
+         "C2_cessation_ret_P23p6"
+        ],
+        "cost_adapt": null,
+        "n_probes": 3,
+        "resolvable": false,
+        "sigma_AST": 1.5,
+        "sigma_ETV": 5.0,
+        "sigma_RV": 15.0
+       },
+       {
+        "b_adapt": null,
+        "b_fixed": null,
+        "chi_G_pair": 6,
+        "colliding_witness_pair": [
+         "C1_cessation_pro_P23p6",
+         "C2_cessation_ret_P23p6"
+        ],
+        "cost_adapt": null,
+        "n_probes": 0,
+        "resolvable": false,
+        "sigma_AST": 1.5,
+        "sigma_ETV": 5.0,
+        "sigma_RV": 40.0
+       }
+      ]
+     ],
+     "rv_sweep_at_etv5_ast0p5": [
+      {
+       "b_adapt": null,
+       "b_fixed": null,
+       "chi_G_pair": 2,
+       "colliding_witness_pair": [
+        "C4_gaia_eb_artifact_sb1",
+        "C6_bg_contaminant_artifact"
+       ],
+       "cost_adapt": null,
+       "n_probes": 8,
+       "resolvable": false,
+       "sigma_AST": 0.5,
+       "sigma_ETV": 5.0,
+       "sigma_RV": 0.1
+      },
+      {
+       "b_adapt": null,
+       "b_fixed": null,
+       "chi_G_pair": 2,
+       "colliding_witness_pair": [
+        "C4_gaia_eb_artifact_sb1",
+        "C6_bg_contaminant_artifact"
+       ],
+       "cost_adapt": null,
+       "n_probes": 8,
+       "resolvable": false,
+       "sigma_AST": 0.5,
+       "sigma_ETV": 5.0,
+       "sigma_RV": 0.5
+      },
+      {
+       "b_adapt": null,
+       "b_fixed": null,
+       "chi_G_pair": 2,
+       "colliding_witness_pair": [
+        "C1_cessation_pro_P23p6",
+        "C2_cessation_ret_P23p6"
+       ],
+       "cost_adapt": null,
+       "n_probes": 7,
+       "resolvable": false,
+       "sigma_AST": 0.5,
+       "sigma_ETV": 5.0,
+       "sigma_RV": 2.0
+      },
+      {
+       "b_adapt": null,
+       "b_fixed": null,
+       "chi_G_pair": 3,
+       "colliding_witness_pair": [
+        "C1_cessation_pro_P23p6",
+        "C2_cessation_ret_P23p6"
+       ],
+       "cost_adapt": null,
+       "n_probes": 7,
+       "resolvable": false,
+       "sigma_AST": 0.5,
+       "sigma_ETV": 5.0,
+       "sigma_RV": 5.0
+      },
+      {
+       "b_adapt": null,
+       "b_fixed": null,
+       "chi_G_pair": 5,
+       "colliding_witness_pair": [
+        "C1_cessation_pro_P23p6",
+        "C2_cessation_ret_P23p6"
+       ],
+       "cost_adapt": null,
+       "n_probes": 3,
+       "resolvable": false,
+       "sigma_AST": 0.5,
+       "sigma_ETV": 5.0,
+       "sigma_RV": 15.0
+      },
+      {
+       "b_adapt": null,
+       "b_fixed": null,
+       "chi_G_pair": 6,
+       "colliding_witness_pair": [
+        "C1_cessation_pro_P23p6",
+        "C2_cessation_ret_P23p6"
+       ],
+       "cost_adapt": null,
+       "n_probes": 0,
+       "resolvable": false,
+       "sigma_AST": 0.5,
+       "sigma_ETV": 5.0,
+       "sigma_RV": 40.0
+      }
+     ]
+    },
+    "TIC 331133895": {
+     "ast_sweep_at_rv15_etv15": [
+      {
+       "b_adapt": null,
+       "b_fixed": null,
+       "chi_G_pair": 2,
+       "colliding_witness_pair": [
+        "L2_lum_MS_incl_zlk",
+        "L3_lum_subgiant_high_dil"
+       ],
+       "cost_adapt": null,
+       "n_probes": 4,
+       "resolvable": false,
+       "sigma_AST": 0.05,
+       "sigma_ETV": 15.0,
+       "sigma_RV": 15.0
+      },
+      {
+       "b_adapt": null,
+       "b_fixed": null,
+       "chi_G_pair": 2,
+       "colliding_witness_pair": [
+        "L2_lum_MS_incl_zlk",
+        "L3_lum_subgiant_high_dil"
+       ],
+       "cost_adapt": null,
+       "n_probes": 3,
+       "resolvable": false,
+       "sigma_AST": 0.15,
+       "sigma_ETV": 15.0,
+       "sigma_RV": 15.0
+      },
+      {
+       "b_adapt": null,
+       "b_fixed": null,
+       "chi_G_pair": 3,
+       "colliding_witness_pair": [
+        "L2_lum_MS_incl_zlk",
+        "L3_lum_subgiant_high_dil"
+       ],
+       "cost_adapt": null,
+       "n_probes": 2,
+       "resolvable": false,
+       "sigma_AST": 0.5,
+       "sigma_ETV": 15.0,
+       "sigma_RV": 15.0
+      },
+      {
+       "b_adapt": null,
+       "b_fixed": null,
+       "chi_G_pair": 3,
+       "colliding_witness_pair": [
+        "L2_lum_MS_incl_zlk",
+        "L3_lum_subgiant_high_dil"
+       ],
+       "cost_adapt": null,
+       "n_probes": 2,
+       "resolvable": false,
+       "sigma_AST": 1.5,
+       "sigma_ETV": 15.0,
+       "sigma_RV": 15.0
+      }
+     ],
+     "etv_sweep_at_rv5_ast0p5": [
+      {
+       "b_adapt": null,
+       "b_fixed": null,
+       "chi_G_pair": 2,
+       "colliding_witness_pair": [
+        "L1_lum_MS_copl_diluted",
+        "D1_dark_WD_copl"
+       ],
+       "cost_adapt": null,
+       "n_probes": 4,
+       "resolvable": false,
+       "sigma_AST": 0.5,
+       "sigma_ETV": 0.5,
+       "sigma_RV": 5.0
+      },
+      {
+       "b_adapt": null,
+       "b_fixed": null,
+       "chi_G_pair": 2,
+       "colliding_witness_pair": [
+        "L1_lum_MS_copl_diluted",
+        "D1_dark_WD_copl"
+       ],
+       "cost_adapt": null,
+       "n_probes": 3,
+       "resolvable": false,
+       "sigma_AST": 0.5,
+       "sigma_ETV": 2.0,
+       "sigma_RV": 5.0
+      },
+      {
+       "b_adapt": null,
+       "b_fixed": null,
+       "chi_G_pair": 3,
+       "colliding_witness_pair": [
+        "L2_lum_MS_incl_zlk",
+        "L3_lum_subgiant_high_dil"
+       ],
+       "cost_adapt": null,
+       "n_probes": 2,
+       "resolvable": false,
+       "sigma_AST": 0.5,
+       "sigma_ETV": 5.0,
+       "sigma_RV": 5.0
+      },
+      {
+       "b_adapt": null,
+       "b_fixed": null,
+       "chi_G_pair": 3,
+       "colliding_witness_pair": [
+        "L2_lum_MS_incl_zlk",
+        "L3_lum_subgiant_high_dil"
+       ],
+       "cost_adapt": null,
+       "n_probes": 2,
+       "resolvable": false,
+       "sigma_AST": 0.5,
+       "sigma_ETV": 15.0,
+       "sigma_RV": 5.0
+      },
+      {
+       "b_adapt": null,
+       "b_fixed": null,
+       "chi_G_pair": 3,
+       "colliding_witness_pair": [
+        "L2_lum_MS_incl_zlk",
+        "L3_lum_subgiant_high_dil"
+       ],
+       "cost_adapt": null,
+       "n_probes": 2,
+       "resolvable": false,
+       "sigma_AST": 0.5,
+       "sigma_ETV": 45.0,
+       "sigma_RV": 5.0
+      }
+     ],
+     "grid_2d_kind": "RV_x_ETV",
+     "grid_2d_rv_x_etv_at_ast0p5": [
+      [
+       {
+        "b_adapt": 3,
+        "b_fixed": 4,
+        "chi_G_pair": 1,
+        "colliding_witness_pair": null,
+        "cost_adapt": 5,
+        "n_probes": 9,
+        "resolvable": true,
+        "sigma_AST": 0.5,
+        "sigma_ETV": 0.5,
+        "sigma_RV": 0.1
+       },
+       {
+        "b_adapt": 3,
+        "b_fixed": 4,
+        "chi_G_pair": 1,
+        "colliding_witness_pair": null,
+        "cost_adapt": 5,
+        "n_probes": 9,
+        "resolvable": true,
+        "sigma_AST": 0.5,
+        "sigma_ETV": 0.5,
+        "sigma_RV": 0.5
+       },
+       {
+        "b_adapt": 3,
+        "b_fixed": 4,
+        "chi_G_pair": 1,
+        "colliding_witness_pair": null,
+        "cost_adapt": 5,
+        "n_probes": 6,
+        "resolvable": true,
+        "sigma_AST": 0.5,
+        "sigma_ETV": 0.5,
+        "sigma_RV": 2.0
+       },
+       {
+        "b_adapt": null,
+        "b_fixed": null,
+        "chi_G_pair": 2,
+        "colliding_witness_pair": [
+         "L1_lum_MS_copl_diluted",
+         "D1_dark_WD_copl"
+        ],
+        "cost_adapt": null,
+        "n_probes": 4,
+        "resolvable": false,
+        "sigma_AST": 0.5,
+        "sigma_ETV": 0.5,
+        "sigma_RV": 5.0
+       },
+       {
+        "b_adapt": null,
+        "b_fixed": null,
+        "chi_G_pair": 2,
+        "colliding_witness_pair": [
+         "L1_lum_MS_copl_diluted",
+         "D1_dark_WD_copl"
+        ],
+        "cost_adapt": null,
+        "n_probes": 4,
+        "resolvable": false,
+        "sigma_AST": 0.5,
+        "sigma_ETV": 0.5,
+        "sigma_RV": 15.0
+       },
+       {
+        "b_adapt": null,
+        "b_fixed": null,
+        "chi_G_pair": 2,
+        "colliding_witness_pair": [
+         "L1_lum_MS_copl_diluted",
+         "D1_dark_WD_copl"
+        ],
+        "cost_adapt": null,
+        "n_probes": 4,
+        "resolvable": false,
+        "sigma_AST": 0.5,
+        "sigma_ETV": 0.5,
+        "sigma_RV": 40.0
+       }
+      ],
+      [
+       {
+        "b_adapt": 3,
+        "b_fixed": 4,
+        "chi_G_pair": 1,
+        "colliding_witness_pair": null,
+        "cost_adapt": 5,
+        "n_probes": 8,
+        "resolvable": true,
+        "sigma_AST": 0.5,
+        "sigma_ETV": 2.0,
+        "sigma_RV": 0.1
+       },
+       {
+        "b_adapt": 3,
+        "b_fixed": 4,
+        "chi_G_pair": 1,
+        "colliding_witness_pair": null,
+        "cost_adapt": 5,
+        "n_probes": 8,
+        "resolvable": true,
+        "sigma_AST": 0.5,
+        "sigma_ETV": 2.0,
+        "sigma_RV": 0.5
+       },
+       {
+        "b_adapt": 3,
+        "b_fixed": 4,
+        "chi_G_pair": 1,
+        "colliding_witness_pair": null,
+        "cost_adapt": 5,
+        "n_probes": 5,
+        "resolvable": true,
+        "sigma_AST": 0.5,
+        "sigma_ETV": 2.0,
+        "sigma_RV": 2.0
+       },
+       {
+        "b_adapt": null,
+        "b_fixed": null,
+        "chi_G_pair": 2,
+        "colliding_witness_pair": [
+         "L1_lum_MS_copl_diluted",
+         "D1_dark_WD_copl"
+        ],
+        "cost_adapt": null,
+        "n_probes": 3,
+        "resolvable": false,
+        "sigma_AST": 0.5,
+        "sigma_ETV": 2.0,
+        "sigma_RV": 5.0
+       },
+       {
+        "b_adapt": null,
+        "b_fixed": null,
+        "chi_G_pair": 2,
+        "colliding_witness_pair": [
+         "L1_lum_MS_copl_diluted",
+         "D1_dark_WD_copl"
+        ],
+        "cost_adapt": null,
+        "n_probes": 3,
+        "resolvable": false,
+        "sigma_AST": 0.5,
+        "sigma_ETV": 2.0,
+        "sigma_RV": 15.0
+       },
+       {
+        "b_adapt": null,
+        "b_fixed": null,
+        "chi_G_pair": 2,
+        "colliding_witness_pair": [
+         "L1_lum_MS_copl_diluted",
+         "D1_dark_WD_copl"
+        ],
+        "cost_adapt": null,
+        "n_probes": 3,
+        "resolvable": false,
+        "sigma_AST": 0.5,
+        "sigma_ETV": 2.0,
+        "sigma_RV": 40.0
+       }
+      ],
+      [
+       {
+        "b_adapt": 3,
+        "b_fixed": 4,
+        "chi_G_pair": 1,
+        "colliding_witness_pair": null,
+        "cost_adapt": 7,
+        "n_probes": 7,
+        "resolvable": true,
+        "sigma_AST": 0.5,
+        "sigma_ETV": 5.0,
+        "sigma_RV": 0.1
+       },
+       {
+        "b_adapt": 3,
+        "b_fixed": 4,
+        "chi_G_pair": 1,
+        "colliding_witness_pair": null,
+        "cost_adapt": 7,
+        "n_probes": 7,
+        "resolvable": true,
+        "sigma_AST": 0.5,
+        "sigma_ETV": 5.0,
+        "sigma_RV": 0.5
+       },
+       {
+        "b_adapt": 3,
+        "b_fixed": 4,
+        "chi_G_pair": 1,
+        "colliding_witness_pair": null,
+        "cost_adapt": 7,
+        "n_probes": 4,
+        "resolvable": true,
+        "sigma_AST": 0.5,
+        "sigma_ETV": 5.0,
+        "sigma_RV": 2.0
+       },
+       {
+        "b_adapt": null,
+        "b_fixed": null,
+        "chi_G_pair": 3,
+        "colliding_witness_pair": [
+         "L2_lum_MS_incl_zlk",
+         "L3_lum_subgiant_high_dil"
+        ],
+        "cost_adapt": null,
+        "n_probes": 2,
+        "resolvable": false,
+        "sigma_AST": 0.5,
+        "sigma_ETV": 5.0,
+        "sigma_RV": 5.0
+       },
+       {
+        "b_adapt": null,
+        "b_fixed": null,
+        "chi_G_pair": 3,
+        "colliding_witness_pair": [
+         "L2_lum_MS_incl_zlk",
+         "L3_lum_subgiant_high_dil"
+        ],
+        "cost_adapt": null,
+        "n_probes": 2,
+        "resolvable": false,
+        "sigma_AST": 0.5,
+        "sigma_ETV": 5.0,
+        "sigma_RV": 15.0
+       },
+       {
+        "b_adapt": null,
+        "b_fixed": null,
+        "chi_G_pair": 3,
+        "colliding_witness_pair": [
+         "L2_lum_MS_incl_zlk",
+         "L3_lum_subgiant_high_dil"
+        ],
+        "cost_adapt": null,
+        "n_probes": 2,
+        "resolvable": false,
+        "sigma_AST": 0.5,
+        "sigma_ETV": 5.0,
+        "sigma_RV": 40.0
+       }
+      ],
+      [
+       {
+        "b_adapt": 3,
+        "b_fixed": 4,
+        "chi_G_pair": 1,
+        "colliding_witness_pair": null,
+        "cost_adapt": 7,
+        "n_probes": 7,
+        "resolvable": true,
+        "sigma_AST": 0.5,
+        "sigma_ETV": 15.0,
+        "sigma_RV": 0.1
+       },
+       {
+        "b_adapt": 3,
+        "b_fixed": 4,
+        "chi_G_pair": 1,
+        "colliding_witness_pair": null,
+        "cost_adapt": 7,
+        "n_probes": 7,
+        "resolvable": true,
+        "sigma_AST": 0.5,
+        "sigma_ETV": 15.0,
+        "sigma_RV": 0.5
+       },
+       {
+        "b_adapt": 3,
+        "b_fixed": 4,
+        "chi_G_pair": 1,
+        "colliding_witness_pair": null,
+        "cost_adapt": 7,
+        "n_probes": 4,
+        "resolvable": true,
+        "sigma_AST": 0.5,
+        "sigma_ETV": 15.0,
+        "sigma_RV": 2.0
+       },
+       {
+        "b_adapt": null,
+        "b_fixed": null,
+        "chi_G_pair": 3,
+        "colliding_witness_pair": [
+         "L2_lum_MS_incl_zlk",
+         "L3_lum_subgiant_high_dil"
+        ],
+        "cost_adapt": null,
+        "n_probes": 2,
+        "resolvable": false,
+        "sigma_AST": 0.5,
+        "sigma_ETV": 15.0,
+        "sigma_RV": 5.0
+       },
+       {
+        "b_adapt": null,
+        "b_fixed": null,
+        "chi_G_pair": 3,
+        "colliding_witness_pair": [
+         "L2_lum_MS_incl_zlk",
+         "L3_lum_subgiant_high_dil"
+        ],
+        "cost_adapt": null,
+        "n_probes": 2,
+        "resolvable": false,
+        "sigma_AST": 0.5,
+        "sigma_ETV": 15.0,
+        "sigma_RV": 15.0
+       },
+       {
+        "b_adapt": null,
+        "b_fixed": null,
+        "chi_G_pair": 3,
+        "colliding_witness_pair": [
+         "L2_lum_MS_incl_zlk",
+         "L3_lum_subgiant_high_dil"
+        ],
+        "cost_adapt": null,
+        "n_probes": 2,
+        "resolvable": false,
+        "sigma_AST": 0.5,
+        "sigma_ETV": 15.0,
+        "sigma_RV": 40.0
+       }
+      ],
+      [
+       {
+        "b_adapt": 3,
+        "b_fixed": 4,
+        "chi_G_pair": 1,
+        "colliding_witness_pair": null,
+        "cost_adapt": 7,
+        "n_probes": 7,
+        "resolvable": true,
+        "sigma_AST": 0.5,
+        "sigma_ETV": 45.0,
+        "sigma_RV": 0.1
+       },
+       {
+        "b_adapt": 3,
+        "b_fixed": 4,
+        "chi_G_pair": 1,
+        "colliding_witness_pair": null,
+        "cost_adapt": 7,
+        "n_probes": 7,
+        "resolvable": true,
+        "sigma_AST": 0.5,
+        "sigma_ETV": 45.0,
+        "sigma_RV": 0.5
+       },
+       {
+        "b_adapt": 3,
+        "b_fixed": 4,
+        "chi_G_pair": 1,
+        "colliding_witness_pair": null,
+        "cost_adapt": 7,
+        "n_probes": 4,
+        "resolvable": true,
+        "sigma_AST": 0.5,
+        "sigma_ETV": 45.0,
+        "sigma_RV": 2.0
+       },
+       {
+        "b_adapt": null,
+        "b_fixed": null,
+        "chi_G_pair": 3,
+        "colliding_witness_pair": [
+         "L2_lum_MS_incl_zlk",
+         "L3_lum_subgiant_high_dil"
+        ],
+        "cost_adapt": null,
+        "n_probes": 2,
+        "resolvable": false,
+        "sigma_AST": 0.5,
+        "sigma_ETV": 45.0,
+        "sigma_RV": 5.0
+       },
+       {
+        "b_adapt": null,
+        "b_fixed": null,
+        "chi_G_pair": 3,
+        "colliding_witness_pair": [
+         "L2_lum_MS_incl_zlk",
+         "L3_lum_subgiant_high_dil"
+        ],
+        "cost_adapt": null,
+        "n_probes": 2,
+        "resolvable": false,
+        "sigma_AST": 0.5,
+        "sigma_ETV": 45.0,
+        "sigma_RV": 15.0
+       },
+       {
+        "b_adapt": null,
+        "b_fixed": null,
+        "chi_G_pair": 3,
+        "colliding_witness_pair": [
+         "L2_lum_MS_incl_zlk",
+         "L3_lum_subgiant_high_dil"
+        ],
+        "cost_adapt": null,
+        "n_probes": 2,
+        "resolvable": false,
+        "sigma_AST": 0.5,
+        "sigma_ETV": 45.0,
+        "sigma_RV": 40.0
+       }
+      ]
+     ],
+     "rv_sweep_at_etv5_ast0p5": [
+      {
+       "b_adapt": 3,
+       "b_fixed": 4,
+       "chi_G_pair": 1,
+       "colliding_witness_pair": null,
+       "cost_adapt": 7,
+       "n_probes": 7,
+       "resolvable": true,
+       "sigma_AST": 0.5,
+       "sigma_ETV": 5.0,
+       "sigma_RV": 0.1
+      },
+      {
+       "b_adapt": 3,
+       "b_fixed": 4,
+       "chi_G_pair": 1,
+       "colliding_witness_pair": null,
+       "cost_adapt": 7,
+       "n_probes": 7,
+       "resolvable": true,
+       "sigma_AST": 0.5,
+       "sigma_ETV": 5.0,
+       "sigma_RV": 0.5
+      },
+      {
+       "b_adapt": 3,
+       "b_fixed": 4,
+       "chi_G_pair": 1,
+       "colliding_witness_pair": null,
+       "cost_adapt": 7,
+       "n_probes": 4,
+       "resolvable": true,
+       "sigma_AST": 0.5,
+       "sigma_ETV": 5.0,
+       "sigma_RV": 2.0
+      },
+      {
+       "b_adapt": null,
+       "b_fixed": null,
+       "chi_G_pair": 3,
+       "colliding_witness_pair": [
+        "L2_lum_MS_incl_zlk",
+        "L3_lum_subgiant_high_dil"
+       ],
+       "cost_adapt": null,
+       "n_probes": 2,
+       "resolvable": false,
+       "sigma_AST": 0.5,
+       "sigma_ETV": 5.0,
+       "sigma_RV": 5.0
+      },
+      {
+       "b_adapt": null,
+       "b_fixed": null,
+       "chi_G_pair": 3,
+       "colliding_witness_pair": [
+        "L2_lum_MS_incl_zlk",
+        "L3_lum_subgiant_high_dil"
+       ],
+       "cost_adapt": null,
+       "n_probes": 2,
+       "resolvable": false,
+       "sigma_AST": 0.5,
+       "sigma_ETV": 5.0,
+       "sigma_RV": 15.0
+      },
+      {
+       "b_adapt": null,
+       "b_fixed": null,
+       "chi_G_pair": 3,
+       "colliding_witness_pair": [
+        "L2_lum_MS_incl_zlk",
+        "L3_lum_subgiant_high_dil"
+       ],
+       "cost_adapt": null,
+       "n_probes": 2,
+       "resolvable": false,
+       "sigma_AST": 0.5,
+       "sigma_ETV": 5.0,
+       "sigma_RV": 40.0
+      }
+     ]
+    }
+   }
+  },
+  "targets_meta": {
+   "TIC 206461624": {
+    "M_tic_msun": 1.068,
+    "P_in": 23.634744,
+    "P_in_gaia": 23.634744,
+    "P_out": 214.464598,
+    "P_out_err": 0.84853,
+    "P_out_over_P_in": 9.074124,
+    "Teff": 5888.9,
+    "Tmag": 11.1703,
+    "dec_deg": -23.589569,
+    "e_M_tic_msun": 0.130649,
+    "e_out": 0.425027,
+    "freq_in": 0.042310591,
+    "inversion": {
+     "K_out_nom_kms": 16.119188,
+     "Omega_out_deg_nom": 47.679844,
+     "a0_au_nom": 0.324555244,
+     "a0_mas_iv": [
+      0.917544,
+      1.045618
+     ],
+     "a0_mas_nom": 0.981065104,
+     "a1_sini_au_nom": 0.287635547,
+     "f_m3_spec_nom_msun": 0.069023487,
+     "has_spectro": true,
+     "i_out_deg_nom": 90.767472,
+     "omega_out_deg_nom": 94.587564,
+     "q_cubic_max_residual": 0.0,
+     "q_out_spec_iv": [
+      0.348865,
+      0.644904
+     ],
+     "q_out_spec_iv_4dp": [
+      0.3489,
+      0.6449
+     ],
+     "sin3_i_iv": [
+      0.959863,
+      1.0
+     ]
+    },
+    "nss_solution_type": "AstroSpectroSB1",
+    "observability": {
+     "dec_deg": -23.589569,
+     "max_meridian_alt_deg": 88.962569,
+     "min_airmass": 1.000164,
+     "month_solar_elongation_deg": {
+      "Apr": 61.717057,
+      "Aug": 168.414732,
+      "Dec": 59.849392,
+      "Feb": 11.831472,
+      "Jan": 33.192596,
+      "Jul": 145.968338,
+      "Jun": 119.262752,
+      "Mar": 31.802778,
+      "May": 90.618035,
+      "Nov": 88.687723,
+      "Oct": 119.824495,
+      "Sep": 150.313968
+     },
+     "optimal_months": [
+      "May",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov"
+     ],
+     "ra_deg": 330.878079,
+     "site_lat_deg": -24.627
+    },
+    "parallax_mas": 3.022799,
+    "primary_ecl_depth_mag": 0.303021,
+    "primary_ecl_dur_phase": 0.030667,
+    "ra_deg": 330.878079,
+    "source_id": "6818802263675415680",
+    "t_peri_out": -51.767898,
+    "tess": {
+     "baseline_days": 2582.244421,
+     "best_sigma_pt_ppm": 499.602809,
+     "crowdsap_mean": 0.994999,
+     "median_sigma_pt_ppm": 1291.927539,
+     "n_fits": 9,
+     "n_sectors": 5,
+     "sectors": [
+      1,
+      28,
+      68,
+      92,
+      95
+     ],
+     "tic_contratio": 0.004098,
+     "total_upper_spikes_clipped": 0,
+     "tstart_min_btjd": 1325.318398,
+     "tstop_max_btjd": 3907.562819
+    },
+    "tess_real_sky_r2_finding": {
+     "P_in_true_d": null,
+     "baseline_days": 2581,
+     "followup_shift": "Follow-up shifts away from TESS eclipse-depth/ETV checks toward high-res RV cadence (SB2 splitting + 6 d phase-flip check) + Gaia DR4 epoch astrometry.",
+     "gaia_dr3_eb_depth_mag": 0.303,
+     "gaia_dr3_span_years": "2014-2017",
+     "phase_coverage_pct": 100.0,
+     "s92_centroid_fail_sigma": 29.2,
+     "s92_dist_from_sector_end_d": 0.18,
+     "s92_qlp_dip_pct": 0.62,
+     "sectors_checked": [
+      1,
+      28,
+      68,
+      92,
+      95
+     ],
+     "span_years": "2018-2025",
+     "status": "NO_CONFIRMED_ECLIPSE_IN_TESS"
+    },
+    "tic_id": 206461624
+   },
+   "TIC 208699271": {
+    "M_tic_msun": 1.34,
+    "P_in": 18.732104,
+    "P_in_gaia": 18.732104,
+    "P_out": 641.836868,
+    "P_out_err": 9.383945,
+    "P_out_over_P_in": 34.264003,
+    "Teff": 6517.0,
+    "Tmag": 13.7995,
+    "dec_deg": -59.720108,
+    "e_M_tic_msun": 0.201,
+    "e_out": 0.528296,
+    "freq_in": 0.053384286,
+    "inversion": {
+     "K_out_nom_kms": 8.627248,
+     "Omega_out_deg_nom": -152.707464,
+     "a0_au_nom": 0.432480915,
+     "a0_mas_iv": [
+      0.455827,
+      0.611794
+     ],
+     "a0_mas_nom": 0.533748876,
+     "a1_sini_au_nom": null,
+     "f_m3_spec_nom_msun": null,
+     "has_spectro": false,
+     "i_out_deg_nom": 92.209873,
+     "omega_out_deg_nom": 17.1565,
+     "q_out_spec_iv": null,
+     "sin3_i_iv": [
+      0.851833,
+      1.0
+     ]
+    },
+    "nss_solution_type": "Orbital",
+    "observability": {
+     "dec_deg": -59.720108,
+     "max_meridian_alt_deg": 54.906892,
+     "min_airmass": 1.222167,
+     "month_solar_elongation_deg": {
+      "Apr": 129.931003,
+      "Aug": 90.181128,
+      "Dec": 53.028428,
+      "Feb": 91.860281,
+      "Jan": 69.832541,
+      "Jul": 111.005114,
+      "Jun": 127.450033,
+      "Mar": 112.767111,
+      "May": 135.722223,
+      "Nov": 44.940436,
+      "Oct": 51.429393,
+      "Sep": 68.807826
+     },
+     "optimal_months": [
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "Jun",
+      "Jul",
+      "Aug"
+     ],
+     "ra_deg": 209.130293,
+     "site_lat_deg": -24.627
+    },
+    "parallax_mas": 1.234156,
+    "primary_ecl_depth_mag": 0.208494,
+    "primary_ecl_dur_phase": 0.007826,
+    "ra_deg": 209.130293,
+    "source_id": "5867571293757941632",
+    "t_peri_out": -229.13072,
+    "tess": {
+     "baseline_days": 27.104482,
+     "best_sigma_pt_ppm": 5837.807192,
+     "crowdsap_mean": null,
+     "median_sigma_pt_ppm": 8076.705883,
+     "n_fits": 2,
+     "n_sectors": 1,
+     "sectors": [
+      11
+     ],
+     "tic_contratio": null,
+     "total_upper_spikes_clipped": 3,
+     "tstart_min_btjd": 1596.774887,
+     "tstop_max_btjd": 1623.879369
+    },
+    "tess_real_sky_r2_finding": {
+     "P_in_true_d": null,
+     "spike_clip_rule": "flux > 5 * med excluded before MAD photometric precision calculation",
+     "status": "ARCHIVAL_ELEANOR_SPIKE_CLIPPED"
+    },
+    "tic_id": 208699271
+   },
+   "TIC 331133895": {
+    "M_tic_msun": 0.75,
+    "P_in": 4.967352,
+    "P_in_gaia": 9.89698,
+    "P_out": 165.48733,
+    "P_out_err": 0.414866,
+    "P_out_over_P_in": 33.315001,
+    "Teff": 4685.0,
+    "Tmag": 11.8154,
+    "dec_deg": -40.562269,
+    "e_M_tic_msun": 0.089294,
+    "e_out": 0.322786,
+    "freq_in": 0.101040928,
+    "inversion": {
+     "K_out_nom_kms": 30.712813,
+     "Omega_out_deg_nom": 18.243675,
+     "a0_au_nom": 0.200832247,
+     "a0_mas_iv": [
+      0.734951,
+      0.867852
+     ],
+     "a0_mas_nom": 0.797675021,
+     "a1_sini_au_nom": 0.44218155,
+     "f_m3_spec_nom_msun": 0.421165513,
+     "has_spectro": true,
+     "i_out_deg_nom": 88.752579,
+     "omega_out_deg_nom": -77.924838,
+     "q_cubic_max_residual": 0.0,
+     "q_out_spec_iv": [
+      0.807601,
+      2.201323
+     ],
+     "q_out_spec_iv_4dp": [
+      0.8076,
+      2.2013
+     ],
+     "sin3_i_iv": [
+      0.958915,
+      1.0
+     ]
+    },
+    "nss_solution_type": "AstroSpectroSB1",
+    "observability": {
+     "dec_deg": -40.562269,
+     "max_meridian_alt_deg": 74.064731,
+     "min_airmass": 1.039963,
+     "month_solar_elongation_deg": {
+      "Apr": 112.764818,
+      "Aug": 127.924079,
+      "Dec": 18.335099,
+      "Feb": 54.397045,
+      "Jan": 27.356136,
+      "Jul": 153.54335,
+      "Jun": 161.364576,
+      "Mar": 83.122834,
+      "May": 140.038657,
+      "Nov": 39.522096,
+      "Oct": 68.82823,
+      "Sep": 99.044776
+     },
+     "optimal_months": [
+      "Mar",
+      "Apr",
+      "May",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep"
+     ],
+     "ra_deg": 272.343734,
+     "site_lat_deg": -24.627
+    },
+    "parallax_mas": 3.971847,
+    "primary_ecl_depth_mag": 4.227715,
+    "primary_ecl_dur_phase": 0.110658,
+    "ra_deg": 272.343734,
+    "source_id": "6725857595183953536",
+    "t_peri_out": -48.063778,
+    "tess": {
+     "baseline_days": 2551.277613,
+     "best_sigma_pt_ppm": 1654.227873,
+     "crowdsap_mean": null,
+     "median_sigma_pt_ppm": 2672.74589,
+     "n_fits": 5,
+     "n_sectors": 4,
+     "sectors": [
+      13,
+      66,
+      93,
+      104
+     ],
+     "tic_contratio": 0.756495,
+     "total_upper_spikes_clipped": 16,
+     "tstart_min_btjd": 1653.922772,
+     "tstop_max_btjd": 4205.200385
+    },
+    "tess_real_sky_r2_finding": {
+     "P_in_true_d": 4.9673518,
+     "contratio_tic": 0.7565,
+     "delta_phi_secondary": 0.5,
+     "etv_ptp_min_observed": [
+      25.0,
+      28.0
+     ],
+     "etv_rms_min_observed": 8.55,
+     "followup_shift": "34 lockstep TESS eclipses + 25-28 min ETVs already rule out unassociated noise FP; high-value follow-up targets luminous SB3 vs dark compact tertiary (WD/NS) and prograde vs retrograde/inclined ZLK inclination.",
+     "gaia_refuted_alias_P_in_d": 9.89698,
+     "gaia_refuted_spurious_e_in_min": 0.331,
+     "n_lockstep_eclipses": 34,
+     "neighbor_sep_arcsec": 16.07,
+     "neighbor_tic": "TIC 331133916",
+     "noise_false_positive_ruled_out": true,
+     "primary_depth_pct": 17.59,
+     "secondary_depth_pct": 15.72,
+     "sectors_confirmed": [
+      13,
+      66,
+      93,
+      104
+     ],
+     "status": "CONFIRMED_EB_P4p9673518D_LOCKSTEP_25_28MIN_ETV"
+    },
+    "tic_id": 331133895
+   },
+   "TIC 8716152": {
+    "M_tic_msun": 1.0,
+    "P_in": 10.090698,
+    "P_in_gaia": 27.78631,
+    "P_out": 587.682618,
+    "P_out_err": 9.842449,
+    "P_out_over_P_in": 58.240036,
+    "Teff": 5643.01,
+    "Tmag": 12.3926,
+    "dec_deg": 33.822227,
+    "e_M_tic_msun": 0.124385,
+    "e_out": 0.306016,
+    "freq_in": 0.035988946,
+    "inversion": {
+     "K_out_nom_kms": 3.581681,
+     "Omega_out_deg_nom": -1.473683,
+     "a0_au_nom": 0.194121951,
+     "a0_mas_iv": [
+      0.304754,
+      0.46726
+     ],
+     "a0_mas_nom": 0.398642562,
+     "a1_sini_au_nom": null,
+     "f_m3_spec_nom_msun": null,
+     "has_spectro": false,
+     "i_out_deg_nom": 71.601216,
+     "omega_out_deg_nom": 96.429286,
+     "q_out_spec_iv": null,
+     "sin3_i_iv": [
+      0.280279,
+      0.967476
+     ]
+    },
+    "nss_solution_type": "Orbital",
+    "observability": {
+     "dec_deg": 33.822227,
+     "max_meridian_alt_deg": 84.937773,
+     "min_airmass": 1.003916,
+     "month_solar_elongation_deg": {
+      "Apr": 103.820969,
+      "Aug": 20.543312,
+      "Dec": 132.752024,
+      "Feb": 157.672194,
+      "Jan": 156.003252,
+      "Jul": 24.51396,
+      "Jun": 48.078271,
+      "Mar": 133.073951,
+      "May": 75.634152,
+      "Nov": 104.96804,
+      "Oct": 74.596056,
+      "Sep": 44.834828
+     },
+     "optimal_months": [
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "Nov",
+      "Dec"
+     ],
+     "ra_deg": 138.05036,
+     "site_lat_deg": 28.76
+    },
+    "parallax_mas": 2.053568,
+    "primary_ecl_depth_mag": 0.245137,
+    "primary_ecl_dur_phase": 0.002828,
+    "ra_deg": 138.05036,
+    "source_id": "713937437065022464",
+    "t_peri_out": 173.08014,
+    "tess": {
+     "baseline_days": 765.547806,
+     "best_sigma_pt_ppm": 1111.795245,
+     "crowdsap_mean": 0.984042,
+     "median_sigma_pt_ppm": 1947.187515,
+     "n_fits": 4,
+     "n_sectors": 2,
+     "sectors": [
+      21,
+      48
+     ],
+     "tic_contratio": 0.008395,
+     "total_upper_spikes_clipped": 0,
+     "tstart_min_btjd": 1870.443264,
+     "tstop_max_btjd": 2635.99107
+    },
+    "tess_real_sky_r2_finding": {
+     "P_in_true_d": 10.090698,
+     "P_out_over_P_in_true": 58.24,
+     "delta_phi_secondary": 0.4867,
+     "followup_shift": "Updated from refuted Gaia 27.786 d alias to true TESS eccentric EB P_in = 10.090698 d (Delta_phi = 0.4867, P_out/P_in = 58.24).",
+     "gaia_refuted_alias_P_in_d": 27.78631,
+     "status": "CONFIRMED_ECCENTRIC_EB_P10p090698D_DPHI0p4867"
+    },
+    "tic_id": 8716152
+   }
+  },
+  "tic206461624_skyplane_orientation_resolvability": {
+   "part_A_impossibility_RV_GaiaDR4_TESS": {
+    "chi_G_pair": 2,
+    "colliding_witness_pair": [
+     "C1_pro_matched",
+     "C2_ret_matched"
+    ],
+    "edgeon_i90_max_rv_diff_kms": 0.0,
+    "instruments": [
+     "HighRes_RV (0.1 km/s)",
+     "Gaia_DR4 (0.05 mas)",
+     "TESS (non-eclipsing, 0 eclipse probes)"
+    ],
+    "k_sigma": 3.0,
+    "max_ast_sep_sigma_at_0p05mas": 0.0,
+    "max_rv_sep_sigma_at_0p1kms": 0.243541,
+    "n_certified_3sigma_probes": 0,
+    "n_epochs_tested": 10,
+    "per_epoch_residuals": [
+     {
+      "abs_diff": 0.0,
+      "channel": "AST_da",
+      "epoch_id": "GAIA_DR4_da",
+      "instrument": "Gaia_DR4",
+      "mu_pro": -0.398789023,
+      "mu_ret": -0.398789023,
+      "sep_sigma": 0.0,
+      "sigma": 0.05
+     },
+     {
+      "abs_diff": 0.0,
+      "channel": "AST_dd",
+      "epoch_id": "GAIA_DR4_dd",
+      "instrument": "Gaia_DR4",
+      "mu_pro": 0.138623046,
+      "mu_ret": 0.138623046,
+      "sep_sigma": 0.0,
+      "sigma": 0.05
+     },
+     {
+      "abs_diff": 0.000611,
+      "channel": "RV_total",
+      "epoch_id": "RV_dt2p95d_quad11p8",
+      "instrument": "HighRes_RV",
+      "mu_pro": 2.393136067,
+      "mu_ret": 2.392525465,
+      "sep_sigma": 0.006106,
+      "sigma": 0.1
+     },
+     {
+      "abs_diff": 0.001193,
+      "channel": "RV_total",
+      "epoch_id": "RV_dt5p91d_quad23p6",
+      "instrument": "HighRes_RV",
+      "mu_pro": -28.50493626,
+      "mu_ret": -28.506129083,
+      "sep_sigma": 0.011928,
+      "sigma": 0.1
+     },
+     {
+      "abs_diff": 0.001235,
+      "channel": "RV_sb2_split",
+      "epoch_id": "RV_dt8p86d_SB2",
+      "instrument": "HighRes_RV",
+      "mu_pro": 59.853726553,
+      "mu_ret": 59.854962012,
+      "sep_sigma": 0.012355,
+      "sigma": 0.1
+     },
+     {
+      "abs_diff": 0.003678,
+      "channel": "RV_total",
+      "epoch_id": "RV_dt17p7d_quad23p6",
+      "instrument": "HighRes_RV",
+      "mu_pro": 2.452522536,
+      "mu_ret": 2.456200171,
+      "sep_sigma": 0.036776,
+      "sigma": 0.1
+     },
+     {
+      "abs_diff": 0.009886,
+      "channel": "RV_sb2_split",
+      "epoch_id": "RV_cyc1_phi025_SB2",
+      "instrument": "HighRes_RV",
+      "mu_pro": 26.340035876,
+      "mu_ret": 26.349921537,
+      "sep_sigma": 0.098857,
+      "sigma": 0.1
+     },
+     {
+      "abs_diff": 0.002696,
+      "channel": "RV_total",
+      "epoch_id": "RV_out_peri_tot",
+      "instrument": "HighRes_RV",
+      "mu_pro": -48.385924826,
+      "mu_ret": -48.388621054,
+      "sep_sigma": 0.026962,
+      "sigma": 0.1
+     },
+     {
+      "abs_diff": 0.000455,
+      "channel": "RV_sb3_split",
+      "epoch_id": "RV_out_peri02_SB3",
+      "instrument": "HighRes_RV",
+      "mu_pro": 4.250557733,
+      "mu_ret": 4.25010241,
+      "sep_sigma": 0.004553,
+      "sigma": 0.1
+     },
+     {
+      "abs_diff": 0.024354,
+      "channel": "RV_total",
+      "epoch_id": "RV_s2_prec_124d",
+      "instrument": "HighRes_RV",
+      "mu_pro": -3.19979077,
+      "mu_ret": -3.224144884,
+      "sep_sigma": 0.243541,
+      "sigma": 0.1
+     }
+    ],
+    "resolvable": false
+   },
+   "part_B_instrument_upgrade_VLTI_CHARA": {
+    "added_epoch_id": "VLTI_GRAVITY_inner_PA",
+    "added_instrument": "VLTI_CHARA",
+    "b_star_adapt": 1,
+    "b_star_fixed": 1,
+    "chi_G_pair_after": 1,
+    "chi_G_pair_before": 2,
+    "cost": 5,
+    "cost_star_adapt": 5,
+    "cost_star_fixed": 5,
+    "gap_sigma": 15.29471,
+    "mu_pro_mas": 0.382374279,
+    "mu_ret_mas": -0.38236121,
+    "optimal_fixed_probes": [
+     "VLTI_GRAVITY_inner_PA"
+    ],
+    "optimal_tree": {
+     "branch_0": {
+      "label": 1,
+      "models": [
+       "C2_ret_matched"
+      ],
+      "type": "leaf"
+     },
+     "branch_1": {
+      "label": 0,
+      "models": [
+       "C1_pro_matched"
+      ],
+      "type": "leaf"
+     },
+     "cost": 5,
+     "epoch_id": "VLTI_GRAVITY_inner_PA",
+     "instrument": "VLTI_CHARA",
+     "phase_in": 0.944,
+     "phase_out": 0.308581,
+     "probe_id": "VLTI_GRAVITY_inner_PA",
+     "probe_index": 0,
+     "t_bjd": 2461263.27447,
+     "threshold": 6.534e-06,
+     "type": "split",
+     "unit": "mas"
+    },
+    "resolvable_after": true,
+    "resolvable_before": false,
+    "sigma_vis_mas": 0.05,
+    "t_bjd": 2461263.27447
+   },
+   "physical_setup": {
+    "C1_pro_matched": {
+     "Omega_in_deg": 95.412353,
+     "i_mut_deg": 50.0
+    },
+    "C2_ret_matched": {
+     "Omega_in_deg": 275.412353,
+     "i_mut_deg": 130.0
+    },
+    "M12_msun": 1.75,
+    "P_in_d": 23.634744,
+    "P_out_d": 214.464598,
+    "a_in_ang_mas": 0.587123,
+    "a_in_au": 0.194232,
+    "a_phot_in_mas": 0.04586,
+    "d_pc": 330.819218,
+    "e_in": 0.04,
+    "e_out": 0.425027,
+    "i_in_deg": 74.0,
+    "i_out_deg": 90.767472,
+    "l3_frac": 0.08,
+    "parallax_mas": 3.022799,
+    "q_in": 0.88,
+    "q_out": 0.48,
+    "source_id": "6818802263675415680",
+    "target": "TIC 206461624"
+   },
+   "theorem_id": "tic206461624_skyplane_orientation_resolvability"
+  },
+  "timestamp_uniqueness_audit": {
+   "by_scenario": {
+    "TIC 206461624": {
+     "Gaia_DR4": {
+      "min_spacing_days": 64.339379,
+      "n_probes": 2,
+      "n_unique_t_bjd": 2
+     },
+     "HighRes_RV": {
+      "min_spacing_days": 2.954343,
+      "n_probes": 8,
+      "n_unique_t_bjd": 8
+     }
+    },
+    "TIC 206461624_pre_tess_gaia_only": {
+     "Gaia_DR4": {
+      "min_spacing_days": 64.339379,
+      "n_probes": 2,
+      "n_unique_t_bjd": 2
+     },
+     "HighRes_RV": {
+      "min_spacing_days": 2.954343,
+      "n_probes": 5,
+      "n_unique_t_bjd": 5
+     },
+     "TESS_ETV": {
+      "min_spacing_days": 47.182211,
+      "n_probes": 3,
+      "n_unique_t_bjd": 3
+     },
+     "TESS_archival": {
+      "min_spacing_days": 648.0,
+      "n_probes": 2,
+      "n_unique_t_bjd": 2
+     }
+    },
+    "TIC 208699271": {
+     "Gaia_DR4": {
+      "min_spacing_days": null,
+      "n_probes": 1,
+      "n_unique_t_bjd": 1
+     },
+     "HighRes_RV": {
+      "min_spacing_days": 2.341513,
+      "n_probes": 3,
+      "n_unique_t_bjd": 3
+     },
+     "TESS_ETV": {
+      "min_spacing_days": null,
+      "n_probes": 1,
+      "n_unique_t_bjd": 1
+     },
+     "TESS_archival": {
+      "min_spacing_days": null,
+      "n_probes": 1,
+      "n_unique_t_bjd": 1
+     }
+    },
+    "TIC 331133895": {
+     "Gaia_DR4": {
+      "min_spacing_days": 57.920565,
+      "n_probes": 2,
+      "n_unique_t_bjd": 2
+     },
+     "HighRes_RV": {
+      "min_spacing_days": 3.231539,
+      "n_probes": 5,
+      "n_unique_t_bjd": 5
+     },
+     "TESS_ETV": {
+      "min_spacing_days": 24.823099,
+      "n_probes": 4,
+      "n_unique_t_bjd": 4
+     }
+    },
+    "TIC 331133895_pre_tess_gaia_only": {
+     "Gaia_DR4": {
+      "min_spacing_days": 57.920565,
+      "n_probes": 2,
+      "n_unique_t_bjd": 2
+     },
+     "HighRes_RV": {
+      "min_spacing_days": 4.94849,
+      "n_probes": 4,
+      "n_unique_t_bjd": 4
+     },
+     "TESS_ETV": {
+      "min_spacing_days": 82.743665,
+      "n_probes": 2,
+      "n_unique_t_bjd": 2
+     },
+     "TESS_archival": {
+      "min_spacing_days": 730.0,
+      "n_probes": 2,
+      "n_unique_t_bjd": 2
+     }
+    },
+    "TIC 8716152": {
+     "Gaia_DR4": {
+      "min_spacing_days": null,
+      "n_probes": 1,
+      "n_unique_t_bjd": 1
+     },
+     "HighRes_RV": {
+      "min_spacing_days": 32.841836,
+      "n_probes": 2,
+      "n_unique_t_bjd": 2
+     },
+     "TESS_ETV": {
+      "min_spacing_days": 76.39874,
+      "n_probes": 2,
+      "n_unique_t_bjd": 2
+     }
+    }
+   },
+   "min_spacing_days_required": 0.5,
+   "unique_timestamps_verified": true
+  },
+  "unique_timestamps_verified": true
+ },
+ "quad_rv_prec_edgeon_even_parity_verified": true,
+ "schema": "followup_scheduler_v1",
+ "status": "COMPLETE",
+ "unique_timestamps_verified": true,
+ "verdict": "PASS",
+ "visuals": {
+  "fig1_pamsr_decision_trees.png": "902564b6488ee9dbf2bf3319baaca8fd949242360209deffa071952f9873c87f",
+  "fig2_oed_baselines_and_snr_cliff.png": "d92d1c8a519fb43ab773d1da4a4ee650118c7da0d80713272228df275d66d9d4",
+  "report.html": "28a0250c74bf087772dcf0e96a924878bf6fe7e3fc8f2fec8975b516e9207a5d"
+ },
+ "wall_s": 19.528272
+}

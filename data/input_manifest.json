@@ -1,0 +1,335 @@
+{
+ "description": "Public archival inputs consumed by src/triples_photometry.py and src/followup_scheduler.py. Raw files are not redistributed; each entry gives the public retrieval URL and the SHA-256 of the exact bytes analysed.",
+ "retrieved_utc": {
+  "tess_light_curves": "2026-12-21T08:25:28Z",
+  "gaia_epoch_photometry": "2026-12-21T11:21:24Z",
+  "gaia_catalog_query": "2026-12-21T06:34:03Z"
+ },
+ "tarballs": {
+  "tess-lightcurves-20261221.tar": {
+   "sha256": "82d0db13b2fb2464b3b02cbb4ba7cd0e153b4eff633bece32b513924ca9e19f6",
+   "members": "20 TESS light-curve FITS files below plus PROVENANCE.json and a TIC/ExoFOP lookup snapshot",
+   "used_by": [
+    "src/triples_photometry.py (in_tess)",
+    "src/followup_scheduler.py (in_tess)"
+   ]
+  },
+  "archival-epochs.tar": {
+   "sha256": "2cebfa67c390b88e5f2791a0d70977f67d8accb73df2d99087f2167349ac0f37",
+   "members": "Gaia DR3 epoch photometry, vari_summary/vari_eclipsing_binary rows, 63-arcsec neighbour cones, compact-triple catalogue",
+   "used_by": [
+    "src/triples_photometry.py (in_archival)"
+   ]
+  },
+  "gaia-catalogs-20261221.tar": {
+   "sha256": "7630ca0dfbd2cbe121d77898e321eee43eef426bd8f5391e3eb744b0a31e42c6",
+   "members": "Gaia DR3 compact-triple catalogue query, MAST TIC cone queries, and unrelated catalogue snapshots not read by these scripts",
+   "used_by": [
+    "src/followup_scheduler.py (in_cat)"
+   ]
+  }
+ },
+ "member_sha256_as_analysed": {
+  "tess-lightcurves-20261221.tar": {
+   "PROVENANCE.json": "3eab83911af0b70751eec2f6697400d6547685be138ba4a9abc15a3701700816",
+   "STAGE0_LIVE_CHECK.json": "ff6f701d3bc0f6ac70614ccb93d501c285d7eaeb67872b73b62db96886f40a79",
+   "hlsp_gsfc-eleanor-lite_tess_ffi_s0011-0000000208699271_tess_v1.0_lc.fits": "0a3da1bf27cc20109890ec0e5615a9e70b27d2fc0f836385ac2295894a6539e1",
+   "hlsp_gsfc-eleanor-lite_tess_ffi_s0013-0000000331133895_tess_v1.0_lc.fits": "bc3072e2006c98f0e488c8d0b07a31944eeab7d1921f0dc564d98f90413b2421",
+   "hlsp_qlp_tess_ffi_s0001-0000000206461624_tess_v01_llc.fits": "27055cc2f2786c05c9ac05417607eaab873dbbe5662a2447d760e7eacfe99a72",
+   "hlsp_qlp_tess_ffi_s0013-0000000331133895_tess_v01_llc.fits": "e02d67b5b40cdea54de871f0482c477d451b61b28555938bc9ed63293404dcb6",
+   "hlsp_qlp_tess_ffi_s0021-0000000008716152_tess_v01_llc.fits": "bf8edf2f0fdc2a81e2c47602219574a00afe1d7d2310344c5cdace6f6e38db7f",
+   "hlsp_qlp_tess_ffi_s0028-0000000206461624_tess_v01_llc.fits": "e3df0b75158950b4c7fb7c069bc315f1a44216f97d3d457bb0f40ca19a5d4e1f",
+   "hlsp_qlp_tess_ffi_s0048-0000000008716152_tess_v01_llc.fits": "0ec16e18dcc065405ad1107f019a4a7c390ea5296201a6803f242f79652b1240",
+   "hlsp_qlp_tess_ffi_s0066-0000000331133895_tess_v01_llc.fits": "167e4c740de1768b8bf95c4b5847425c750600e572acf7bbf8b06dafcf8a6f25",
+   "hlsp_qlp_tess_ffi_s0068-0000000206461624_tess_v01_llc.fits": "0dcb84ce8b8fc79729d2b52f8b3e635eb72b1d50ec02dc534b5c03a9f46aff96",
+   "hlsp_qlp_tess_ffi_s0092-0000000206461624_tess_v01_llc.fits": "f15bd28e9248277e044244d3797ddb222ffb86f0a3f0761185e02253167a248c",
+   "hlsp_qlp_tess_ffi_s0093-0000000331133895_tess_v01_llc.fits": "27979b9e054e247710f2312113eece42a1f73122292b836c927beecdb596cfcb",
+   "hlsp_qlp_tess_ffi_s0095-0000000206461624_tess_v01_llc.fits": "28208caa971a3575503f69faad2b41f82f7cd7ebb07e514ddc983f4d4b55b6a5",
+   "hlsp_qlp_tess_ffi_s0104-0000000331133895_tess_v01_llc.fits": "b22cebfedb6cc7f5942b48ba7f0fa8ea5dd54a6615862441e3f8e0d3ba718627",
+   "hlsp_tess-spoc_tess_phot_0000000008716152-s0021_tess_v1_lc.fits": "671c26ce68c0a190ccf78b2d9db738bd1aad499fe242609874c564c4dc85b772",
+   "hlsp_tess-spoc_tess_phot_0000000008716152-s0048_tess_v1_lc.fits": "cdd87b2c13d99f6f94dae5dc77cbdbac60033d6013c128067ba1991db5138dfc",
+   "hlsp_tess-spoc_tess_phot_0000000206461624-s0001_tess_v1_lc.fits": "4f34b33856e202d1775c83b26d36586cad4fe87a1d2c4e1f7c205460f2339bce",
+   "hlsp_tess-spoc_tess_phot_0000000206461624-s0028_tess_v1_lc.fits": "cf5c1254ef17c6c598121dfbb23f34d832ffbb98bbfac8c4d217ca10e6bd9b64",
+   "hlsp_tess-spoc_tess_phot_0000000206461624-s0068_tess_v1_lc.fits": "e012c17198ceb88544b42adc481ddfd1d77e2c96b944cb0e50ffe23067f7fe7d",
+   "hlsp_tglc_tess_ffi_gaiaid-5867571293757941632-s0011-cam2-ccd2_tess_v1_llc.fits": "27ab4f711d72ea541409cc8fcb2f7cbe935e9b6c125a306e57d523d88d3977f9",
+   "tess2020212050318-s0028-0000000206461624-0190-s_lc.fits": "2391a592dc41a7ae65c881f482fde9a85183c8d5bc0162b7154d0372b74c4b0d"
+  },
+  "archival-epochs.tar": {
+   "PROVENANCE.json": "31428fdc9a989b846c2dfa38c2034981866bbe39641bd87cedf626c0566ba547",
+   "gaia_dr3_compact_triples.json": "3dea065e034575202337b8bc9cc9f4b29019f94127026c19463b8ed0e764666e",
+   "gaia_dr3_epoch_phot_TIC206461624_6818802263675415680.csv": "b4ae5be1a1d065f70eb0190c5f530795b4cd6bc67a8985948fad4d543a3b1c79",
+   "gaia_dr3_epoch_phot_TIC208699271_5867571293757941632.csv": "f441a60e0896f3b324c1f839541e9f73f06b4ecbc5b72ee581af0fac97ac81d7",
+   "gaia_dr3_epoch_phot_TIC331133895_6725857595183953536.csv": "13dc18a5c5adc5e1049638c110f93e1255b01e878b9c98955cb18dc9803133ac",
+   "gaia_dr3_epoch_phot_TIC8716152_713937437065022464.csv": "e947318f58329f83eac3bbf1fa0904cb3636a4b4c65a16356ae9e103df96601f",
+   "gaia_dr3_neighbor_cones_63as.json": "4434f330dcd79f32895f04bd33be3e70c21d9c98f2ab205cd162a4d03b8eb34a",
+   "gaia_vari_summary_eb.json": "bcc95a20d5b3a575c25e2845f12fa7e58d49bc27f48f812afa2a1b3169ec8aae"
+  }
+ },
+ "tess_light_curves": [
+  {
+   "target": "TIC206461624",
+   "tag": "S28_SPOC_120s",
+   "filename": "tess2020212050318-s0028-0000000206461624-0190-s_lc.fits",
+   "bytes": 1848960,
+   "sha256": "2391a592dc41a7ae65c881f482fde9a85183c8d5bc0162b7154d0372b74c4b0d",
+   "uri": "mast:TESS/product/tess2020212050318-s0028-0000000206461624-0190-s_lc.fits",
+   "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:TESS/product/tess2020212050318-s0028-0000000206461624-0190-s_lc.fits"
+  },
+  {
+   "target": "TIC206461624",
+   "tag": "S01_TESSSPOC_1800s",
+   "filename": "hlsp_tess-spoc_tess_phot_0000000206461624-s0001_tess_v1_lc.fits",
+   "bytes": 164160,
+   "sha256": "4f34b33856e202d1775c83b26d36586cad4fe87a1d2c4e1f7c205460f2339bce",
+   "uri": "mast:HLSP/tess-spoc/s0001/target/0000/0002/0646/1624/hlsp_tess-spoc_tess_phot_0000000206461624-s0001_tess_v1_lc.fits",
+   "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:HLSP/tess-spoc/s0001/target/0000/0002/0646/1624/hlsp_tess-spoc_tess_phot_0000000206461624-s0001_tess_v1_lc.fits"
+  },
+  {
+   "target": "TIC206461624",
+   "tag": "S28_TESSSPOC_600s",
+   "filename": "hlsp_tess-spoc_tess_phot_0000000206461624-s0028_tess_v1_lc.fits",
+   "bytes": 394560,
+   "sha256": "cf5c1254ef17c6c598121dfbb23f34d832ffbb98bbfac8c4d217ca10e6bd9b64",
+   "uri": "mast:HLSP/tess-spoc/s0028/target/0000/0002/0646/1624/hlsp_tess-spoc_tess_phot_0000000206461624-s0028_tess_v1_lc.fits",
+   "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:HLSP/tess-spoc/s0028/target/0000/0002/0646/1624/hlsp_tess-spoc_tess_phot_0000000206461624-s0028_tess_v1_lc.fits"
+  },
+  {
+   "target": "TIC206461624",
+   "tag": "S68_TESSSPOC_200s",
+   "filename": "hlsp_tess-spoc_tess_phot_0000000206461624-s0068_tess_v1_lc.fits",
+   "bytes": 1218240,
+   "sha256": "e012c17198ceb88544b42adc481ddfd1d77e2c96b944cb0e50ffe23067f7fe7d",
+   "uri": "mast:HLSP/tess-spoc/s0068/target/0000/0002/0646/1624/hlsp_tess-spoc_tess_phot_0000000206461624-s0068_tess_v1_lc.fits",
+   "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:HLSP/tess-spoc/s0068/target/0000/0002/0646/1624/hlsp_tess-spoc_tess_phot_0000000206461624-s0068_tess_v1_lc.fits"
+  },
+  {
+   "target": "TIC206461624",
+   "tag": "S01_QLP_1800s",
+   "filename": "hlsp_qlp_tess_ffi_s0001-0000000206461624_tess_v01_llc.fits",
+   "bytes": 80640,
+   "sha256": "27055cc2f2786c05c9ac05417607eaab873dbbe5662a2447d760e7eacfe99a72",
+   "uri": "mast:HLSP/qlp/s0001/0000/0002/0646/1624/hlsp_qlp_tess_ffi_s0001-0000000206461624_tess_v01_llc.fits",
+   "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:HLSP/qlp/s0001/0000/0002/0646/1624/hlsp_qlp_tess_ffi_s0001-0000000206461624_tess_v01_llc.fits"
+  },
+  {
+   "target": "TIC206461624",
+   "tag": "S28_QLP_600s",
+   "filename": "hlsp_qlp_tess_ffi_s0028-0000000206461624_tess_v01_llc.fits",
+   "bytes": 204480,
+   "sha256": "e3df0b75158950b4c7fb7c069bc315f1a44216f97d3d457bb0f40ca19a5d4e1f",
+   "uri": "mast:HLSP/qlp/s0028/0000/0002/0646/1624/hlsp_qlp_tess_ffi_s0028-0000000206461624_tess_v01_llc.fits",
+   "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:HLSP/qlp/s0028/0000/0002/0646/1624/hlsp_qlp_tess_ffi_s0028-0000000206461624_tess_v01_llc.fits"
+  },
+  {
+   "target": "TIC206461624",
+   "tag": "S68_QLP_200s",
+   "filename": "hlsp_qlp_tess_ffi_s0068-0000000206461624_tess_v01_llc.fits",
+   "bytes": 708480,
+   "sha256": "0dcb84ce8b8fc79729d2b52f8b3e635eb72b1d50ec02dc534b5c03a9f46aff96",
+   "uri": "mast:HLSP/qlp/s0068/0000/0002/0646/1624/hlsp_qlp_tess_ffi_s0068-0000000206461624_tess_v01_llc.fits",
+   "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:HLSP/qlp/s0068/0000/0002/0646/1624/hlsp_qlp_tess_ffi_s0068-0000000206461624_tess_v01_llc.fits"
+  },
+  {
+   "target": "TIC206461624",
+   "tag": "S92_QLP_200s",
+   "filename": "hlsp_qlp_tess_ffi_s0092-0000000206461624_tess_v01_llc.fits",
+   "bytes": 685440,
+   "sha256": "f15bd28e9248277e044244d3797ddb222ffb86f0a3f0761185e02253167a248c",
+   "uri": "mast:HLSP/qlp/s0092/0000/0002/0646/1624/hlsp_qlp_tess_ffi_s0092-0000000206461624_tess_v01_llc.fits",
+   "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:HLSP/qlp/s0092/0000/0002/0646/1624/hlsp_qlp_tess_ffi_s0092-0000000206461624_tess_v01_llc.fits"
+  },
+  {
+   "target": "TIC206461624",
+   "tag": "S95_QLP_200s",
+   "filename": "hlsp_qlp_tess_ffi_s0095-0000000206461624_tess_v01_llc.fits",
+   "bytes": 648000,
+   "sha256": "28208caa971a3575503f69faad2b41f82f7cd7ebb07e514ddc983f4d4b55b6a5",
+   "uri": "mast:HLSP/qlp/s0095/0000/0002/0646/1624/hlsp_qlp_tess_ffi_s0095-0000000206461624_tess_v01_llc.fits",
+   "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:HLSP/qlp/s0095/0000/0002/0646/1624/hlsp_qlp_tess_ffi_s0095-0000000206461624_tess_v01_llc.fits"
+  },
+  {
+   "target": "TIC331133895",
+   "tag": "S13_QLP_1800s",
+   "filename": "hlsp_qlp_tess_ffi_s0013-0000000331133895_tess_v01_llc.fits",
+   "bytes": 83520,
+   "sha256": "e02d67b5b40cdea54de871f0482c477d451b61b28555938bc9ed63293404dcb6",
+   "uri": "mast:HLSP/qlp/s0013/0000/0003/3113/3895/hlsp_qlp_tess_ffi_s0013-0000000331133895_tess_v01_llc.fits",
+   "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:HLSP/qlp/s0013/0000/0003/3113/3895/hlsp_qlp_tess_ffi_s0013-0000000331133895_tess_v01_llc.fits"
+  },
+  {
+   "target": "TIC331133895",
+   "tag": "S66_QLP_200s",
+   "filename": "hlsp_qlp_tess_ffi_s0066-0000000331133895_tess_v01_llc.fits",
+   "bytes": 740160,
+   "sha256": "167e4c740de1768b8bf95c4b5847425c750600e572acf7bbf8b06dafcf8a6f25",
+   "uri": "mast:HLSP/qlp/s0066/0000/0003/3113/3895/hlsp_qlp_tess_ffi_s0066-0000000331133895_tess_v01_llc.fits",
+   "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:HLSP/qlp/s0066/0000/0003/3113/3895/hlsp_qlp_tess_ffi_s0066-0000000331133895_tess_v01_llc.fits"
+  },
+  {
+   "target": "TIC331133895",
+   "tag": "S93_QLP_200s",
+   "filename": "hlsp_qlp_tess_ffi_s0093-0000000331133895_tess_v01_llc.fits",
+   "bytes": 673920,
+   "sha256": "27979b9e054e247710f2312113eece42a1f73122292b836c927beecdb596cfcb",
+   "uri": "mast:HLSP/qlp/s0093/0000/0003/3113/3895/hlsp_qlp_tess_ffi_s0093-0000000331133895_tess_v01_llc.fits",
+   "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:HLSP/qlp/s0093/0000/0003/3113/3895/hlsp_qlp_tess_ffi_s0093-0000000331133895_tess_v01_llc.fits"
+  },
+  {
+   "target": "TIC331133895",
+   "tag": "S104_QLP_200s",
+   "filename": "hlsp_qlp_tess_ffi_s0104-0000000331133895_tess_v01_llc.fits",
+   "bytes": 682560,
+   "sha256": "b22cebfedb6cc7f5942b48ba7f0fa8ea5dd54a6615862441e3f8e0d3ba718627",
+   "uri": "mast:HLSP/qlp/s0104/0000/0003/3113/3895/hlsp_qlp_tess_ffi_s0104-0000000331133895_tess_v01_llc.fits",
+   "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:HLSP/qlp/s0104/0000/0003/3113/3895/hlsp_qlp_tess_ffi_s0104-0000000331133895_tess_v01_llc.fits"
+  },
+  {
+   "target": "TIC331133895",
+   "tag": "S13_ELEANOR_1800s",
+   "filename": "hlsp_gsfc-eleanor-lite_tess_ffi_s0013-0000000331133895_tess_v1.0_lc.fits",
+   "bytes": 109440,
+   "sha256": "bc3072e2006c98f0e488c8d0b07a31944eeab7d1921f0dc564d98f90413b2421",
+   "uri": "mast:HLSP/gsfc-eleanor-lite/s0013/0000/0003/3113/3895/hlsp_gsfc-eleanor-lite_tess_ffi_s0013-0000000331133895_tess_v1.0_lc.fits",
+   "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:HLSP/gsfc-eleanor-lite/s0013/0000/0003/3113/3895/hlsp_gsfc-eleanor-lite_tess_ffi_s0013-0000000331133895_tess_v1.0_lc.fits"
+  },
+  {
+   "target": "TIC8716152",
+   "tag": "S21_TESSSPOC_1800s",
+   "filename": "hlsp_tess-spoc_tess_phot_0000000008716152-s0021_tess_v1_lc.fits",
+   "bytes": 161280,
+   "sha256": "671c26ce68c0a190ccf78b2d9db738bd1aad499fe242609874c564c4dc85b772",
+   "uri": "mast:HLSP/tess-spoc/s0021/target/0000/0000/0871/6152/hlsp_tess-spoc_tess_phot_0000000008716152-s0021_tess_v1_lc.fits",
+   "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:HLSP/tess-spoc/s0021/target/0000/0000/0871/6152/hlsp_tess-spoc_tess_phot_0000000008716152-s0021_tess_v1_lc.fits"
+  },
+  {
+   "target": "TIC8716152",
+   "tag": "S48_TESSSPOC_600s",
+   "filename": "hlsp_tess-spoc_tess_phot_0000000008716152-s0048_tess_v1_lc.fits",
+   "bytes": 434880,
+   "sha256": "cdd87b2c13d99f6f94dae5dc77cbdbac60033d6013c128067ba1991db5138dfc",
+   "uri": "mast:HLSP/tess-spoc/s0048/target/0000/0000/0871/6152/hlsp_tess-spoc_tess_phot_0000000008716152-s0048_tess_v1_lc.fits",
+   "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:HLSP/tess-spoc/s0048/target/0000/0000/0871/6152/hlsp_tess-spoc_tess_phot_0000000008716152-s0048_tess_v1_lc.fits"
+  },
+  {
+   "target": "TIC8716152",
+   "tag": "S21_QLP_1800s",
+   "filename": "hlsp_qlp_tess_ffi_s0021-0000000008716152_tess_v01_llc.fits",
+   "bytes": 80640,
+   "sha256": "bf8edf2f0fdc2a81e2c47602219574a00afe1d7d2310344c5cdace6f6e38db7f",
+   "uri": "mast:HLSP/qlp/s0021/0000/0000/0871/6152/hlsp_qlp_tess_ffi_s0021-0000000008716152_tess_v01_llc.fits",
+   "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:HLSP/qlp/s0021/0000/0000/0871/6152/hlsp_qlp_tess_ffi_s0021-0000000008716152_tess_v01_llc.fits"
+  },
+  {
+   "target": "TIC8716152",
+   "tag": "S48_QLP_600s",
+   "filename": "hlsp_qlp_tess_ffi_s0048-0000000008716152_tess_v01_llc.fits",
+   "bytes": 224640,
+   "sha256": "0ec16e18dcc065405ad1107f019a4a7c390ea5296201a6803f242f79652b1240",
+   "uri": "mast:HLSP/qlp/s0048/0000/0000/0871/6152/hlsp_qlp_tess_ffi_s0048-0000000008716152_tess_v01_llc.fits",
+   "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:HLSP/qlp/s0048/0000/0000/0871/6152/hlsp_qlp_tess_ffi_s0048-0000000008716152_tess_v01_llc.fits"
+  },
+  {
+   "target": "TIC208699271",
+   "tag": "S11_TGLC_1800s",
+   "filename": "hlsp_tglc_tess_ffi_gaiaid-5867571293757941632-s0011-cam2-ccd2_tess_v1_llc.fits",
+   "bytes": 54720,
+   "sha256": "27ab4f711d72ea541409cc8fcb2f7cbe935e9b6c125a306e57d523d88d3977f9",
+   "uri": "mast:HLSP/tglc/s0011/cam2-ccd2/0058/6757/1293/7579/hlsp_tglc_tess_ffi_gaiaid-5867571293757941632-s0011-cam2-ccd2_tess_v1_llc.fits",
+   "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:HLSP/tglc/s0011/cam2-ccd2/0058/6757/1293/7579/hlsp_tglc_tess_ffi_gaiaid-5867571293757941632-s0011-cam2-ccd2_tess_v1_llc.fits"
+  },
+  {
+   "target": "TIC208699271",
+   "tag": "S11_ELEANOR_1800s",
+   "filename": "hlsp_gsfc-eleanor-lite_tess_ffi_s0011-0000000208699271_tess_v1.0_lc.fits",
+   "bytes": 106560,
+   "sha256": "0a3da1bf27cc20109890ec0e5615a9e70b27d2fc0f836385ac2295894a6539e1",
+   "uri": "mast:HLSP/gsfc-eleanor-lite/s0011/0000/0002/0869/9271/hlsp_gsfc-eleanor-lite_tess_ffi_s0011-0000000208699271_tess_v1.0_lc.fits",
+   "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:HLSP/gsfc-eleanor-lite/s0011/0000/0002/0869/9271/hlsp_gsfc-eleanor-lite_tess_ffi_s0011-0000000208699271_tess_v1.0_lc.fits"
+  }
+ ],
+ "gaia_dr3_archival": [
+  {
+   "filename": "gaia_dr3_epoch_phot_TIC206461624_6818802263675415680.csv",
+   "kind": "gaia_epoch_photometry",
+   "bytes": 9346,
+   "sha256": "b4ae5be1a1d065f70eb0190c5f530795b4cd6bc67a8985948fad4d543a3b1c79",
+   "url": "https://gea.esac.esa.int/data-server/data?ID=Gaia+DR3+6818802263675415680&RETRIEVAL_TYPE=EPOCH_PHOTOMETRY&FORMAT=csv",
+   "target": "TIC206461624",
+   "gaia_id": "6818802263675415680"
+  },
+  {
+   "filename": "gaia_dr3_epoch_phot_TIC208699271_5867571293757941632.csv",
+   "kind": "gaia_epoch_photometry",
+   "bytes": 22014,
+   "sha256": "f441a60e0896f3b324c1f839541e9f73f06b4ecbc5b72ee581af0fac97ac81d7",
+   "url": "https://gea.esac.esa.int/data-server/data?ID=Gaia+DR3+5867571293757941632&RETRIEVAL_TYPE=EPOCH_PHOTOMETRY&FORMAT=csv",
+   "target": "TIC208699271",
+   "gaia_id": "5867571293757941632"
+  },
+  {
+   "filename": "gaia_dr3_epoch_phot_TIC331133895_6725857595183953536.csv",
+   "kind": "gaia_epoch_photometry",
+   "bytes": 13015,
+   "sha256": "13dc18a5c5adc5e1049638c110f93e1255b01e878b9c98955cb18dc9803133ac",
+   "url": "https://gea.esac.esa.int/data-server/data?ID=Gaia+DR3+6725857595183953536&RETRIEVAL_TYPE=EPOCH_PHOTOMETRY&FORMAT=csv",
+   "target": "TIC331133895",
+   "gaia_id": "6725857595183953536"
+  },
+  {
+   "filename": "gaia_dr3_epoch_phot_TIC8716152_713937437065022464.csv",
+   "kind": "gaia_epoch_photometry",
+   "bytes": 21344,
+   "sha256": "e947318f58329f83eac3bbf1fa0904cb3636a4b4c65a16356ae9e103df96601f",
+   "url": "https://gea.esac.esa.int/data-server/data?ID=Gaia+DR3+713937437065022464&RETRIEVAL_TYPE=EPOCH_PHOTOMETRY&FORMAT=csv",
+   "target": "TIC8716152",
+   "gaia_id": "713937437065022464"
+  },
+  {
+   "filename": "gaia_dr3_neighbor_cones_63as.json",
+   "kind": "gaia_tap_cones_63as",
+   "bytes": 219796,
+   "sha256": "4434f330dcd79f32895f04bd33be3e70c21d9c98f2ab205cd162a4d03b8eb34a",
+   "url": "https://gea.esac.esa.int/tap-server/tap/sync"
+  },
+  {
+   "filename": "gaia_vari_summary_eb.json",
+   "kind": "gaia_tap_vari",
+   "bytes": 7273,
+   "sha256": "bcc95a20d5b3a575c25e2845f12fa7e58d49bc27f48f812afa2a1b3169ec8aae",
+   "url": "https://gea.esac.esa.int/tap-server/tap/sync"
+  }
+ ],
+ "gaia_dr3_compact_triples_query": {
+  "filename": "gaia_dr3_compact_triples.json",
+  "sha256_as_analysed": "3dea065e034575202337b8bc9cc9f4b29019f94127026c19463b8ed0e764666e",
+  "raw_response_sha256": "c1f7c8aff5f88898752cb546e1da12539540cda203aca5195b7962976c1af3cf",
+  "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=json&QUERY=SELECT%20TOP%2030%20n.source_id%2C%20n.nss_solution_type%2C%20n.bit_index%2C%20n.period%2C%20n.period_error%2C%20n.eccentricity%2C%20n.eccentricity_error%2C%20n.t_periastron%2C%20n.t_periastron_error%2C%20n.a_thiele_innes%2C%20n.a_thiele_innes_error%2C%20n.b_thiele_innes%2C%20n.b_thiele_innes_error%2C%20n.f_thiele_innes%2C%20n.f_thiele_innes_error%2C%20n.g_thiele_innes%2C%20n.g_thiele_innes_error%2C%20n.c_thiele_innes%2C%20n.c_thiele_innes_error%2C%20n.h_thiele_innes%2C%20n.h_thiele_innes_error%2C%20n.significance%2C%20n.goodness_of_fit%2C%20n.corr_vec%2C%20e.frequency%2C%20e.frequency_error%2C%20e.global_ranking%2C%20e.model_type%2C%20e.derived_primary_ecl_phase%2C%20e.derived_secondary_ecl_phase%2C%20e.derived_primary_ecl_duration%2C%20e.derived_secondary_ecl_duration%2C%20e.derived_primary_ecl_depth%2C%20e.derived_secondary_ecl_depth%2C%20g.ra%2C%20g.dec%2C%20g.parallax%2C%20g.parallax_error%2C%20g.phot_g_mean_mag%2C%20g.bp_rp%2C%20g.ruwe%20FROM%20gaiadr3.nss_two_body_orbit%20AS%20n%20INNER%20JOIN%20gaiadr3.vari_eclipsing_binary%20AS%20e%20ON%20n.source_id%20%3D%20e.source_id%20INNER%20JOIN%20gaiadr3.gaia_source%20AS%20g%20ON%20n.source_id%20%3D%20g.source_id%20WHERE%20n.nss_solution_type%20IN%20%28%27Orbital%27%2C%20%27AstroSpectroSB1%27%2C%20%27OrbitalTargetedSearch%27%29%20AND%20n.period%20%3C%201500%20AND%20e.frequency%20%3E%200%20AND%20%28n.period%20%2A%20e.frequency%29%20%3C%2080%20AND%20%28n.period%20%2A%20e.frequency%29%20%3E%203.5%20AND%20e.global_ranking%20%3E%200.45%20AND%20n.significance%20%3E%2010%20ORDER%20BY%20n.period%20ASC"
+ },
+ "mast_tic_cone_queries": [
+  {
+   "gaia_source_id": "6725857595183953536",
+   "endpoint": "https://mast.stsci.edu/api/v0/invoke",
+   "raw_response_sha256": "1e6c3f8c56e6f178a1e1a8521538bc5ac0d96d4f8ad89bf15803ec13663e4b9a",
+   "retrieved_utc": "2026-12-21T06:34:12Z"
+  },
+  {
+   "gaia_source_id": "6818802263675415680",
+   "endpoint": "https://mast.stsci.edu/api/v0/invoke",
+   "raw_response_sha256": "466c66424a1638cb29c67a67b3ed395bbc65a25f4b9b612fdbf9f73e60d1b184",
+   "retrieved_utc": "2026-12-21T06:34:13Z"
+  },
+  {
+   "gaia_source_id": "713937437065022464",
+   "endpoint": "https://mast.stsci.edu/api/v0/invoke",
+   "raw_response_sha256": "7b6d98d5293c6c54b0beb89992bedede34cb54be55b9e167d8756a0fde37cb8d",
+   "retrieved_utc": "2026-12-21T06:34:14Z"
+  },
+  {
+   "gaia_source_id": "5867571293757941632",
+   "endpoint": "https://mast.stsci.edu/api/v0/invoke",
+   "raw_response_sha256": "3c324debb79783c61cc9f8690564a4947a49b54724cccfd1f310eea55f8fa4a7",
+   "retrieved_utc": "2026-12-21T06:34:15Z"
+  }
+ ],
+ "note": "The cross-ISA digests in repro/receipts depend on the tarball SHA-256 values; a re-assembled tarball with identical members changes the digest but not the science fields, which can be compared directly against data/results."
+}

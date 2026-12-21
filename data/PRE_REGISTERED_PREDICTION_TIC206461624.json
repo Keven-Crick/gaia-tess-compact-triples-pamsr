@@ -1,0 +1,204 @@
+{
+  "archival_anchor_event": {
+    "bjd_anchor": 2457857.610725,
+    "n_distinct_gaia_eclipse_events": 1,
+    "observed_3band_egress_mag": {
+      "delta_BP": [
+        0.3023,
+        0.1641
+      ],
+      "delta_G": [
+        0.2927,
+        0.1663
+      ],
+      "delta_RP": [
+        0.2835,
+        0.162
+      ]
+    },
+    "source": "ESA Gaia DR3 EPOCH_PHOTOMETRY DataLink CSV",
+    "t_g_second": 2660.286903,
+    "t_g_start": 2660.110725,
+    "utc_anchor": "2017-04-14T02:39:27Z"
+  },
+  "gaia_dr3_source_id": 6818802263675415680,
+  "prediction_set_A_outer_orbit_eclipse": {
+    "P_out_d": 214.464598,
+    "P_out_err_d": 0.84853,
+    "apastron_conjunction_windows_2026_2029": [
+      {
+        "bjd_mid": 2461074.5797,
+        "btjd_mid": 4074.5797,
+        "cycle_k_since_2017_04_14": 15,
+        "sigma_1sig_d": 12.728,
+        "utc_mid": "2026-02-03T01:54:45Z",
+        "window_1sig_utc": [
+          "2026-01-21T08:26:30Z",
+          "2026-02-15T19:23:00Z"
+        ]
+      },
+      {
+        "bjd_mid": 2461289.0443,
+        "btjd_mid": 4289.0443,
+        "cycle_k_since_2017_04_14": 16,
+        "sigma_1sig_d": 13.576,
+        "utc_mid": "2026-09-05T13:03:46Z",
+        "window_1sig_utc": [
+          "2026-08-22T23:13:39Z",
+          "2026-09-19T02:53:54Z"
+        ]
+      },
+      {
+        "bjd_mid": 2461503.5089,
+        "btjd_mid": 4503.5089,
+        "cycle_k_since_2017_04_14": 17,
+        "sigma_1sig_d": 14.425,
+        "utc_mid": "2027-04-08T00:12:48Z",
+        "window_1sig_utc": [
+          "2027-03-24T14:00:47Z",
+          "2027-04-22T10:24:48Z"
+        ]
+      },
+      {
+        "bjd_mid": 2461717.9735,
+        "btjd_mid": 4717.9735,
+        "cycle_k_since_2017_04_14": 18,
+        "sigma_1sig_d": 15.274,
+        "utc_mid": "2027-11-08T11:21:49Z",
+        "window_1sig_utc": [
+          "2027-10-24T04:47:55Z",
+          "2027-11-23T17:55:43Z"
+        ]
+      },
+      {
+        "bjd_mid": 2461932.4381,
+        "btjd_mid": 4932.4381,
+        "cycle_k_since_2017_04_14": 19,
+        "sigma_1sig_d": 16.122,
+        "utc_mid": "2028-06-09T22:30:50Z",
+        "window_1sig_utc": [
+          "2028-05-24T19:35:03Z",
+          "2028-06-26T01:26:37Z"
+        ]
+      },
+      {
+        "bjd_mid": 2462146.9027,
+        "btjd_mid": 5146.9027,
+        "cycle_k_since_2017_04_14": 20,
+        "sigma_1sig_d": 16.971,
+        "utc_mid": "2029-01-10T09:39:51Z",
+        "window_1sig_utc": [
+          "2028-12-24T10:22:12Z",
+          "2029-01-27T08:57:31Z"
+        ]
+      }
+    ],
+    "decisive_falsifier": "Continuous photometric monitoring across any predicted 1-sigma apastron conjunction window showing no >=0.10 mag eclipse falsifies Hypothesis A; conversely, a single high-resolution RV spectrum showing a pure P_out = 214.465 d SB1 with zero short-period SB2 line splitting confirms Hypothesis A and falsifies a bright inner close binary.",
+    "expected_apastron_duration_hours": [
+      18.0,
+      28.0
+    ],
+    "expected_eclipse_depth_mag": [
+      0.25,
+      0.45
+    ],
+    "hypothesis": "Long-period P_out = 214.4646 +/- 0.8485 d edge-on (i_out = 90.77 deg) outer binary eclipse at apastron conjunction (u ~ 270 deg), missed by all 5 TESS sectors (S1, S28, S68, S92, S95).",
+    "periastron_conjunction_windows_2026_2028": [
+      {
+        "bjd_mid": 2461196.0961,
+        "btjd_mid": 4196.0961,
+        "cycle_k_since_2017": 16,
+        "sigma_1sig_d": 15.855,
+        "utc_mid": "2026-06-04T14:18:21Z",
+        "window_1sig_utc": [
+          "2026-05-19T17:47:11Z",
+          "2026-06-20T10:49:35Z"
+        ]
+      },
+      {
+        "bjd_mid": 2461410.5607,
+        "btjd_mid": 4410.5607,
+        "cycle_k_since_2017": 17,
+        "sigma_1sig_d": 16.674,
+        "utc_mid": "2027-01-05T01:27:22Z",
+        "window_1sig_utc": [
+          "2026-12-19T09:16:51Z",
+          "2027-01-21T17:37:58Z"
+        ]
+      },
+      {
+        "bjd_mid": 2461625.0253,
+        "btjd_mid": 4625.0253,
+        "cycle_k_since_2017": 18,
+        "sigma_1sig_d": 17.495,
+        "utc_mid": "2027-08-07T12:36:23Z",
+        "window_1sig_utc": [
+          "2027-07-21T00:43:38Z",
+          "2027-08-25T00:29:14Z"
+        ]
+      },
+      {
+        "bjd_mid": 2461839.4899,
+        "btjd_mid": 4839.4899,
+        "cycle_k_since_2017": 19,
+        "sigma_1sig_d": 18.319,
+        "utc_mid": "2028-03-08T23:45:25Z",
+        "window_1sig_utc": [
+          "2028-02-19T16:06:06Z",
+          "2028-03-27T07:24:49Z"
+        ]
+      },
+      {
+        "bjd_mid": 2462053.9545,
+        "btjd_mid": 5053.9545,
+        "cycle_k_since_2017": 20,
+        "sigma_1sig_d": 19.146,
+        "utc_mid": "2028-10-09T10:54:26Z",
+        "window_1sig_utc": [
+          "2028-09-20T07:24:14Z",
+          "2028-10-28T14:24:43Z"
+        ]
+      }
+    ]
+  },
+  "prediction_set_B_nodal_precession_cessation": {
+    "P_node_1sig_range_yr_for_11p817d": [
+      25.99,
+      128.95
+    ],
+    "P_node_1sig_range_yr_for_23p635d": [
+      12.99,
+      64.47
+    ],
+    "P_node_nominal_imut45_yr_for_23p635d": 22.45,
+    "decisive_single_rv_discriminator": "A single high-resolution optical/NIR radial-velocity epoch showing short-period SB2 line splitting (K1 + K2 > 30 km/s, or two epochs 2-6 d apart showing RV variation >> outer K_out ~ 14 km/s) decisively proves the inner binary exists and favors Hypothesis B.",
+    "hypothesis": "Inclined compact hierarchical triple where quadrupole nodal precession drove the inner binary out of eclipsing geometry between 2017-04-14 and TESS Sector 1 (2018-07-25).",
+    "next_eclipse_return_window_full_cycle_yr_23p635d": [
+      2030.3,
+      2081.8
+    ],
+    "next_eclipse_return_window_half_cycle_yr_11p817d": [
+      2030.3,
+      2081.8
+    ],
+    "next_eclipse_return_window_half_cycle_yr_23p635d": [
+      2025.7,
+      2049.5
+    ],
+    "next_eclipse_return_window_half_cycle_yr_23p635d_raw": [
+      2023.8,
+      2049.5
+    ],
+    "q_out_1sig_interval": [
+      0.348865,
+      0.644904
+    ],
+    "tess_s92_s95_exclusion_note_23p635d": "Flat TESS S92/S95 photometry through 2025.6 already excludes eclipse return during 2023.8-2025.6; effective remaining half-cycle return window starts >= 2025.7."
+  },
+  "preregistered_utc": "2026-12-21T11:30:00Z",
+  "priority_status": "Priority is unassessed",
+  "private_hold": true,
+  "schema": "tic206461624_preregistered_prediction_v1",
+  "target": "TIC 206461624 / Gaia DR3 6818802263675415680",
+  "tic": 206461624
+}

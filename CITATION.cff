@@ -1,0 +1,74 @@
+cff-version: 1.2.0
+message: "If you use this paper, code or data, please cite it as below, together with the Gaia DR3 and TESS data releases and the prior work credited in the paper."
+type: software
+title: "Real-Sky ESA Gaia DR3 and NASA TESS Disambiguation of Unstudied Compact Hierarchical Triples with Minimum-Epoch Adaptive Follow-Up Scheduling"
+version: "1.0.0"
+doi: "10.5281/zenodo.25496927"
+date-released: "2026-12-21"
+license: Apache-2.0
+repository-code: "https://github.com/Keven-Crick/gaia-tess-compact-triples-pamsr"
+authors:
+  - family-names: "Crick"
+    given-names: "Keven"
+    email: "kevencrick@icloud.com"
+    orcid: "https://orcid.org/0009-0005-1705-5205"
+    affiliation: "Independent Researcher"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25496927"
+    description: "Version DOI (1.0.0)"
+  - type: doi
+    value: "10.5281/zenodo.25496926"
+    description: "Concept DOI (all versions)"
+keywords:
+  - "hierarchical triple stars"
+  - "eclipsing binaries"
+  - "Gaia DR3"
+  - "TESS"
+  - "eclipse timing variations"
+  - "period aliasing"
+  - "nodal precession"
+  - "pre-registration"
+  - "experimental design"
+references:
+  - type: article
+    title: "Gaia Data Release 3: The first Gaia catalogue of eclipsing-binary candidates"
+    authors:
+      - family-names: "Mowlavi"
+        given-names: "N."
+    doi: "10.1051/0004-6361/202245330"
+    year: 2023
+  - type: article
+    title: "New compact hierarchical triple system candidates identified using Gaia DR3"
+    authors:
+      - family-names: "Czavalinga"
+        given-names: "D. R."
+    doi: "10.1051/0004-6361/202245300"
+    year: 2023
+  - type: article
+    title: "Why the Eclipses Switched Off: Nodal Precession in a Misaligned Triple"
+    authors:
+      - family-names: "Duan"
+        given-names: "Xiao-Wei"
+      - family-names: "Xiao"
+        given-names: "Guang-Yao"
+      - family-names: "Feng"
+        given-names: "Fabo"
+    url: "https://arxiv.org/abs/2611.41608v1"
+    year: 2026
+  - type: article
+    title: "Bayesian Experimental Design: A Review"
+    authors:
+      - family-names: "Chaloner"
+        given-names: "Kathryn"
+      - family-names: "Verdinelli"
+        given-names: "Isabella"
+    doi: "10.1214/ss/1177009939"
+    year: 1995
+  - type: article
+    title: "The zero-error side information problem and chromatic numbers"
+    authors:
+      - family-names: "Witsenhausen"
+        given-names: "Hans S."
+    doi: "10.1109/TIT.1976.1055607"
+    year: 1976

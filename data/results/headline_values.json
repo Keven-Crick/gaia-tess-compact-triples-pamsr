@@ -1,0 +1,359 @@
+{
+ "version": "1.0.0",
+ "values": [
+  {
+   "id": "p331_tess_period_d",
+   "file": "data/results/photometry_result_x86_64.json",
+   "pointer": "/targets/TIC331133895/discovered_period_d",
+   "value": 4.9673505
+  },
+  {
+   "id": "p331_gaia_period_d",
+   "file": "data/results/photometry_result_x86_64.json",
+   "pointer": "/targets/TIC331133895/alias_offset_analysis/gaia_vari_summary/P_gaia_d",
+   "value": 9.89698
+  },
+  {
+   "id": "p331_half_cycles_13",
+   "file": "data/results/photometry_result_x86_64.json",
+   "pointer": "/targets/TIC331133895/alias_offset_analysis/beat_alias_263_264_proof/half_cycles_13_at_P_tess",
+   "value": 262.9989
+  },
+  {
+   "id": "p331_gaia_cycles_13",
+   "file": "data/results/photometry_result_x86_64.json",
+   "pointer": "/targets/TIC331133895/alias_offset_analysis/beat_alias_263_264_proof/gaia_integer_cycles_13",
+   "value": 66
+  },
+  {
+   "id": "p331_span_13_d",
+   "file": "data/results/photometry_result_x86_64.json",
+   "pointer": "/targets/TIC331133895/alias_offset_analysis/beat_alias_263_264_proof/delta_t_13_d",
+   "value": 653.203848
+  },
+  {
+   "id": "p331_alias_from_span_d",
+   "file": "data/results/photometry_result_x86_64.json",
+   "pointer": "/targets/TIC331133895/alias_offset_analysis/beat_alias_263_264_proof/P_alias_from_span_d",
+   "value": 9.897028
+  },
+  {
+   "id": "p331_pred_ratio",
+   "file": "data/results/photometry_result_x86_64.json",
+   "pointer": "/targets/TIC331133895/alias_offset_analysis/beat_alias_263_264_proof/predicted_alias_ratio",
+   "value": 1.992424
+  },
+  {
+   "id": "p331_obs_ratio",
+   "file": "data/results/photometry_result_x86_64.json",
+   "pointer": "/targets/TIC331133895/alias_offset_analysis/beat_alias_263_264_proof/observed_ratio_P_gaia_over_P_tess",
+   "value": 1.992406
+  },
+  {
+   "id": "p331_ratio_discrepancy_pct",
+   "file": "data/results/photometry_result_x86_64.json",
+   "pointer": "/targets/TIC331133895/alias_offset_analysis/beat_alias_263_264_proof/ratio_fractional_discrepancy_pct",
+   "value": 0.00091
+  },
+  {
+   "id": "p331_pred_dP_min",
+   "file": "data/results/photometry_result_x86_64.json",
+   "pointer": "/targets/TIC331133895/alias_offset_analysis/beat_alias_263_264_proof/predicted_delta_P_min",
+   "value": 54.189
+  },
+  {
+   "id": "p331_obs_dP_min",
+   "file": "data/results/photometry_result_x86_64.json",
+   "pointer": "/targets/TIC331133895/alias_offset_analysis/beat_alias_263_264_proof/observed_delta_P_min",
+   "value": 54.319
+  },
+  {
+   "id": "p331_etv_drift_bound_min",
+   "file": "data/results/photometry_result_x86_64.json",
+   "pointer": "/targets/TIC331133895/alias_offset_analysis/beat_alias_263_264_proof/etv_phase_drift_upper_bound_min",
+   "value": 0.4481
+  },
+  {
+   "id": "p331_etv_drift_pct",
+   "file": "data/results/photometry_result_x86_64.json",
+   "pointer": "/targets/TIC331133895/alias_offset_analysis/beat_alias_263_264_proof/etv_drift_max_fraction_of_offset_pct",
+   "value": 0.8249
+  },
+  {
+   "id": "p331_beat_period_d",
+   "file": "data/results/photometry_result_x86_64.json",
+   "pointer": "/targets/TIC331133895/alias_offset_analysis/beat_alias_263_264_proof/beat_period_d",
+   "value": 2606.57
+  },
+  {
+   "id": "p331_t2_phase_under_gaia",
+   "file": "data/results/photometry_result_x86_64.json",
+   "pointer": "/targets/TIC331133895/alias_offset_analysis/beat_alias_263_264_proof/t2_rel_phase_under_P_gaia",
+   "value": 0.89526
+  },
+  {
+   "id": "p331_window_fwhm_d",
+   "file": "data/results/photometry_result_x86_64.json",
+   "pointer": "/targets/TIC331133895/alias_offset_analysis/gaia_periodogram_around_10d/window_dp_fwhm_d",
+   "value": 0.093139
+  },
+  {
+   "id": "p331_r_adjacent",
+   "file": "data/results/photometry_result_x86_64.json",
+   "pointer": "/targets/TIC331133895/lockstep_etv_analysis/pearson_r_adjacent_pairs",
+   "value": 0.94852
+  },
+  {
+   "id": "p331_r_sector",
+   "file": "data/results/photometry_result_x86_64.json",
+   "pointer": "/targets/TIC331133895/lockstep_etv_analysis/pearson_r_sector_means",
+   "value": 0.98261
+  },
+  {
+   "id": "p331_etv_ptp_min",
+   "file": "data/results/photometry_result_x86_64.json",
+   "pointer": "/targets/TIC331133895/lockstep_etv_analysis/etv_ptp_all_min",
+   "value": 29.5727
+  },
+  {
+   "id": "p331_dphi",
+   "file": "data/results/photometry_result_x86_64.json",
+   "pointer": "/targets/TIC331133895/duration_ratio_eccentricity/delta_phi",
+   "value": 0.500061
+  },
+  {
+   "id": "p331_ecosw",
+   "file": "data/results/photometry_result_x86_64.json",
+   "pointer": "/targets/TIC331133895/duration_ratio_eccentricity/e_cos_omega",
+   "value": 9.6e-05
+  },
+  {
+   "id": "p331_gaia_ecosw",
+   "file": "data/results/photometry_result_x86_64.json",
+   "pointer": "/targets/TIC331133895/eccentricity_gaia_dr3/e_cos_omega",
+   "value": 0.354792
+  },
+  {
+   "id": "p331_R_T14",
+   "file": "data/results/photometry_result_x86_64.json",
+   "pointer": "/targets/TIC331133895/duration_ratio_eccentricity/T_14/ratio_D2_over_D1_mean",
+   "value": 0.967993
+  },
+  {
+   "id": "p331_esinw95_T14_b0",
+   "file": "data/results/photometry_result_x86_64.json",
+   "pointer": "/targets/TIC331133895/duration_ratio_eccentricity/T_14/abs_e_sin_omega_b0_95_upper",
+   "value": 0.037804
+  },
+  {
+   "id": "p331_esinw95_FWHM_b0",
+   "file": "data/results/photometry_result_x86_64.json",
+   "pointer": "/targets/TIC331133895/duration_ratio_eccentricity/FWHM/abs_e_sin_omega_b0_95_upper",
+   "value": 0.021846
+  },
+  {
+   "id": "p331_grazing_b03_FWHM",
+   "file": "data/results/photometry_result_x86_64.json",
+   "pointer": "/targets/TIC331133895/duration_ratio_eccentricity/FWHM/impact_parameter_sensitivity_bracket/1/full_preimage_abs_e_sin_omega_95_upper",
+   "value": 0.523354
+  },
+  {
+   "id": "p331_merge_b07_FWHM",
+   "file": "data/results/photometry_result_x86_64.json",
+   "pointer": "/targets/TIC331133895/duration_ratio_eccentricity/FWHM/impact_parameter_sensitivity_bracket/3/full_preimage_abs_e_sin_omega_95_upper",
+   "value": 0.086511
+  },
+  {
+   "id": "p331_contratio",
+   "file": "data/results/photometry_result_x86_64.json",
+   "pointer": "/uniform_blend_crowding_table/TIC331133895/tic_contratio",
+   "value": 0.756495
+  },
+  {
+   "id": "p8716_tess_period_d",
+   "file": "data/results/photometry_result_x86_64.json",
+   "pointer": "/targets/TIC8716152/discovered_period_d",
+   "value": 10.0907034
+  },
+  {
+   "id": "p8716_gaia_period_d",
+   "file": "data/results/photometry_result_x86_64.json",
+   "pointer": "/targets/TIC8716152/gaia_epoch_match_analysis/P_gaia_d",
+   "value": 27.78631
+  },
+  {
+   "id": "p8716_cycles",
+   "file": "data/results/photometry_result_x86_64.json",
+   "pointer": "/targets/TIC8716152/gaia_epoch_match_analysis/two_epoch_eccentric_match/cycles_at_P_tess",
+   "value": 75.4862
+  },
+  {
+   "id": "p8716_phase_diff_cycles",
+   "file": "data/results/photometry_result_x86_64.json",
+   "pointer": "/targets/TIC8716152/gaia_epoch_match_analysis/two_epoch_eccentric_match/phase_agreement_diff_cycles",
+   "value": 0.0005
+  },
+  {
+   "id": "p8716_dphi",
+   "file": "data/results/photometry_result_x86_64.json",
+   "pointer": "/targets/TIC8716152/eccentricity_tess/delta_phi",
+   "value": 0.486699
+  },
+  {
+   "id": "p8716_ecosw",
+   "file": "data/results/photometry_result_x86_64.json",
+   "pointer": "/targets/TIC8716152/eccentricity_tess/e_cos_omega",
+   "value": -0.020894
+  },
+  {
+   "id": "p8716_e95_T14_b0",
+   "file": "data/results/photometry_result_x86_64.json",
+   "pointer": "/targets/TIC8716152/duration_ratio_eccentricity/T_14/joint_2d_e_b0_95_upper",
+   "value": 0.036838
+  },
+  {
+   "id": "p8716_e95_FWHM_b0",
+   "file": "data/results/photometry_result_x86_64.json",
+   "pointer": "/targets/TIC8716152/duration_ratio_eccentricity/FWHM/joint_2d_e_b0_95_upper",
+   "value": 0.082593
+  },
+  {
+   "id": "p206_dG_egress_start",
+   "file": "data/results/photometry_result_x86_64.json",
+   "pointer": "/targets/TIC206461624/gaia_archival_eclipse_proof/eclipse_2017_04_14_egress_pair/0/delta_g_mag",
+   "value": 0.29271
+  },
+  {
+   "id": "p206_dG_egress_end",
+   "file": "data/results/photometry_result_x86_64.json",
+   "pointer": "/targets/TIC206461624/gaia_archival_eclipse_proof/eclipse_2017_04_14_egress_pair/1/delta_g_mag",
+   "value": 0.16631
+  },
+  {
+   "id": "p206_P_out_d",
+   "file": "data/results/photometry_result_x86_64.json",
+   "pointer": "/targets/TIC206461624/gaia_archival_eclipse_proof/hypothesis_A_outer_orbit_eclipse/P_out_d",
+   "value": 214.464598
+  },
+  {
+   "id": "p206_u_deg",
+   "file": "data/results/photometry_result_x86_64.json",
+   "pointer": "/targets/TIC206461624/gaia_archival_eclipse_proof/hypothesis_A_outer_orbit_eclipse/u_omega_plus_nu_deg",
+   "value": 263.039
+  },
+  {
+   "id": "p206_n_conj_in_tess",
+   "file": "data/results/photometry_result_x86_64.json",
+   "pointer": "/targets/TIC206461624/gaia_archival_eclipse_proof/hypothesis_A_outer_orbit_eclipse/n_outer_conjunctions_inside_tess_sectors",
+   "value": 0
+  },
+  {
+   "id": "p206_Pnode_23p6_range_yr",
+   "file": "data/results/photometry_result_x86_64.json",
+   "pointer": "/targets/TIC206461624/gaia_archival_eclipse_proof/hypothesis_B_nodal_precession_cessation/for_P_in_23p635d/P_node_1sig_imut20_70_yr",
+   "value": [
+    12.99,
+    64.47
+   ]
+  },
+  {
+   "id": "p206_return_window_eff_yr",
+   "file": "data/results/photometry_result_x86_64.json",
+   "pointer": "/targets/TIC206461624/gaia_archival_eclipse_proof/hypothesis_B_nodal_precession_cessation/for_P_in_23p635d/effective_remaining_return_window_half_cycle_yr",
+   "value": [
+    2025.7,
+    2049.5
+   ]
+  },
+  {
+   "id": "p206_prereg_sha256",
+   "file": "data/results/photometry_result_x86_64.json",
+   "pointer": "/preregistered_prediction_sha256",
+   "value": "5180e16ba064a414151a2b9b6f6aa6cf37214b7391c4941946103700b5199ffe"
+  },
+  {
+   "id": "p_controls_all_pass",
+   "file": "data/results/photometry_result_x86_64.json",
+   "pointer": "/controls/all_pass",
+   "value": true
+  },
+  {
+   "id": "s206_adapt_worst_cost",
+   "file": "data/results/scheduler_result_x86_64.json",
+   "pointer": "/payload/primary_targets/TIC 206461624/oed_comparison/PA_MSR_Exact_Adaptive_MinCost/worst_cost",
+   "value": 9
+  },
+  {
+   "id": "s206_fixed_cost",
+   "file": "data/results/scheduler_result_x86_64.json",
+   "pointer": "/payload/primary_targets/TIC 206461624/oed_comparison/PA_MSR_Exact_NonAdaptive/min_weighted_cost",
+   "value": 11
+  },
+  {
+   "id": "s206_greedy_exp_cost",
+   "file": "data/results/scheduler_result_x86_64.json",
+   "pointer": "/payload/primary_targets/TIC 206461624/oed_comparison/Greedy_Bayesian_MI_Adaptive/expected_cost",
+   "value": 7.666667
+  },
+  {
+   "id": "s206_dopt_cost",
+   "file": "data/results/scheduler_result_x86_64.json",
+   "pointer": "/payload/primary_targets/TIC 206461624/oed_comparison/D_Optimal_Fisher/cost_to_full_resolution",
+   "value": 26
+  },
+  {
+   "id": "s331_adapt_worst_cost",
+   "file": "data/results/scheduler_result_x86_64.json",
+   "pointer": "/payload/primary_targets/TIC 331133895/oed_comparison/PA_MSR_Exact_Adaptive_MinCost/worst_cost",
+   "value": 4
+  },
+  {
+   "id": "s331_fixed_cost",
+   "file": "data/results/scheduler_result_x86_64.json",
+   "pointer": "/payload/primary_targets/TIC 331133895/oed_comparison/PA_MSR_Exact_NonAdaptive/min_weighted_cost",
+   "value": 5
+  },
+  {
+   "id": "s8716_adapt_worst_cost",
+   "file": "data/results/scheduler_result_x86_64.json",
+   "pointer": "/payload/secondary_targets/TIC 8716152/oed_comparison/PA_MSR_Exact_Adaptive_MinCost/worst_cost",
+   "value": 4
+  },
+  {
+   "id": "s8716_fixed_cost",
+   "file": "data/results/scheduler_result_x86_64.json",
+   "pointer": "/payload/secondary_targets/TIC 8716152/oed_comparison/PA_MSR_Exact_NonAdaptive/min_weighted_cost",
+   "value": 5
+  },
+  {
+   "id": "s_skyA_chi",
+   "file": "data/results/scheduler_result_x86_64.json",
+   "pointer": "/payload/tic206461624_skyplane_orientation_resolvability/part_A_impossibility_RV_GaiaDR4_TESS/chi_G_pair",
+   "value": 2
+  },
+  {
+   "id": "s_skyA_max_rv_sigma",
+   "file": "data/results/scheduler_result_x86_64.json",
+   "pointer": "/payload/tic206461624_skyplane_orientation_resolvability/part_A_impossibility_RV_GaiaDR4_TESS/max_rv_sep_sigma_at_0p1kms",
+   "value": 0.243541
+  },
+  {
+   "id": "s_skyB_gap_sigma",
+   "file": "data/results/scheduler_result_x86_64.json",
+   "pointer": "/payload/tic206461624_skyplane_orientation_resolvability/part_B_instrument_upgrade_VLTI_CHARA/gap_sigma",
+   "value": 15.29471
+  },
+  {
+   "id": "s_skyB_chi_after",
+   "file": "data/results/scheduler_result_x86_64.json",
+   "pointer": "/payload/tic206461624_skyplane_orientation_resolvability/part_B_instrument_upgrade_VLTI_CHARA/chi_G_pair_after",
+   "value": 1
+  },
+  {
+   "id": "s_controls_all_passed",
+   "file": "data/results/scheduler_result_x86_64.json",
+   "pointer": "/payload/controls/all_passed",
+   "value": true
+  }
+ ]
+}
