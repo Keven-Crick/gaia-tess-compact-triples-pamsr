@@ -1,8 +1,8 @@
 {
  "release": "gaia-tess-compact-triples-pamsr",
- "version": "1.0.1",
+ "version": "1.0.2",
  "date": "2026-12-21",
- "doi": "10.5281/zenodo.25516261",
+ "doi": "10.5281/zenodo.25516459",
  "concept_doi": "10.5281/zenodo.25496926",
  "scope_note": "Archived results of two independent full-mode runs of each analysis script, one on an x86_64 host and one on an aarch64 host, under python3 -B -u -E -s -S against byte-pinned input tarballs. Both architectures produced the same cross-ISA digest for each script. The public scripts in src/ differ from the executed scripts only in comments, docstrings, report and figure titles, three result-key names, the schema and package strings, default input file names, and two renamed identifiers; their abstract syntax trees are identical once string constants are blanked and the two identifiers are mapped. public_cross_isa_digest is the digest the public scripts compute from the distributed result files; it was derived from the archived outputs, not from a fresh run. Priority is unassessed.",
  "input_tarball_sha256": {

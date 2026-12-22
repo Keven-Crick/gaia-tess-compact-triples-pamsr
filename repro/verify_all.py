@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Standard-library verifier for gaia-tess-compact-triples-pamsr v1.0.1 (fail-loud, no network, no analysis re-run).
+"""Standard-library verifier for gaia-tess-compact-triples-pamsr v1.0.2 (fail-loud, no network, no analysis re-run).
 
 Checks:
   1. Every file is listed in SHA256SUMS with a matching hash; no unlisted files, no bytecode caches,
@@ -28,8 +28,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "1.0.1"
-DOI = "10.5281/zenodo.25516261"
+VERSION = "1.0.2"
+DOI = "10.5281/zenodo.25516459"
 CONCEPT_DOI = "10.5281/zenodo.25496926"
 PRED_FILE = "data/PRE_REGISTERED_PREDICTION_TIC206461624.json"
 PRED_SHA256 = "5180e16ba064a414151a2b9b6f6aa6cf37214b7391c4941946103700b5199ffe"
