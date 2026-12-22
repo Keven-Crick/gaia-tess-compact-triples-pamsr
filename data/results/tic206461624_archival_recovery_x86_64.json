@@ -1,0 +1,391 @@
+{
+  "V2": {
+    "expected": {
+      "depth_mag_ASASSN_g": 0.311,
+      "depth_sigma": 0.02,
+      "duration_sigma_h": 1.1,
+      "total_duration_h": 21.9
+    },
+    "first": {
+      "first_contact_utc": "2027-04-18T11:06Z",
+      "full_depth_end_utc": "2027-04-18T23:54Z",
+      "full_depth_start_utc": "2027-04-18T20:14Z",
+      "k": 17,
+      "last_contact_utc": "2027-04-19T09:02Z",
+      "mid_1sigma_utc": [
+        "2027-04-18T21:41Z",
+        "2027-04-18T22:26Z"
+      ],
+      "mid_3sigma_utc": [
+        "2027-04-18T20:56Z",
+        "2027-04-18T23:11Z"
+      ],
+      "mid_bjd_tdb": 2461514.418,
+      "mid_geocentric_utc": "2027-04-18T22:04Z",
+      "sigma_d": 0.016
+    },
+    "sha256": "5de44c3c6519db0b44ecf95432ad25a8a65a8aaecccde6fbbe86b86874e2a42b",
+    "v1_comparison": {
+      "shift_d": 10.91,
+      "shift_in_v1_sigma": 0.76,
+      "v1_mid_bjd": 2461503.5089,
+      "v1_sigma_d": 14.425
+    }
+  },
+  "asas3_1999_2009_test": {
+    "capped_chi2_fitted_ephemeris": 11.0,
+    "capped_chi2_no_eclipse": 50.33,
+    "epochs_predicted_in_eclipse": [
+      {
+        "bjd_tdb": 2452909.7011,
+        "k": -23,
+        "observed": 0.159,
+        "predicted": 0.064
+      },
+      {
+        "bjd_tdb": 2453124.8804,
+        "k": -22,
+        "observed": 0.104,
+        "predicted": 0.129
+      },
+      {
+        "bjd_tdb": 2454630.8473,
+        "k": -15,
+        "observed": 0.375,
+        "predicted": 0.298
+      }
+    ],
+    "fraction_of_all_points_with_dip_ge_0p10": 0.0307,
+    "note": "Single exposures, no comparison stars; supporting only. Not used in the fit.",
+    "scatter_mag": 0.0378
+  },
+  "asassn_clock_check_s": {
+    "max_abs_difference": 0.78,
+    "max_abs_if_earth_term_omitted": 497.0,
+    "n": 4998
+  },
+  "branch": "BRANCH_1_ECLIPSES_RECOVERED",
+  "candidates_outside_windows": 0,
+  "control_C4": {
+    "injected_found": 3,
+    "null_found": 0
+  },
+  "control_C6": {
+    "jumps": 12,
+    "shared_jump_found": 0,
+    "target_only_found": 12
+  },
+  "controls": {
+    "C10_exact_fraction_intervals": true,
+    "C11_sealed_v1_untouched_and_v2_distinct": true,
+    "C1_prereg_tamper_rejected": true,
+    "C2_input_tar_tamper_rejected": true,
+    "C3_frozen_code_edit_rejected": true,
+    "C4_injection_recovered_null_silent": true,
+    "C5_single_exposure_spike_vetoed": true,
+    "C6_zero_point_jump_vetoed": true,
+    "C7_clock_exact_and_wrong_clock_rejected": true,
+    "C8_unconverged_chains_rejected": true,
+    "C9_wrong_period_rejected": true
+  },
+  "cross_isa_digest": "daac52ff2ae45306d1b47033fa30126c9d52c06ecfc81da2bee95758d8720448",
+  "frozen_replay": {
+    "S_max": 1680.39,
+    "candidate_lines": 5,
+    "joint": "joint S_max 1680.39 P 215.1099 P-P4[sig] 0.05 template b,T14h,k 0.0 20.0 0.451 N visits in windows 68",
+    "lnBF": "ln BF(H_A vs flat)= 832.78",
+    "null": "null S_max over 40 phase shifts: max 3.78 median 0.08  p= 0.024390243902439025",
+    "null_S_max": 3.78
+  },
+  "input_tar_sha256": "89c060ae0997465a3339981ab079f5b5bffe3e41e9ffceb013f307e96c6488b5",
+  "joint_fit": {
+    "acceptance": [
+      0.213,
+      0.232,
+      0.206,
+      0.202
+    ],
+    "chi2_best": 58.02,
+    "derived": {
+      "R1_Rsun": {
+        "mean": 1.147,
+        "q025": 1.017,
+        "q16": 1.06,
+        "q50": 1.156,
+        "q84": 1.223,
+        "q975": 1.257,
+        "sd": 0.072
+      },
+      "R2_Rsun": {
+        "mean": 0.553,
+        "q025": 0.46,
+        "q16": 0.483,
+        "q50": 0.542,
+        "q84": 0.622,
+        "q975": 0.71,
+        "sd": 0.067
+      },
+      "inclination_deg": {
+        "mean": 89.874,
+        "q025": 89.776,
+        "q16": 89.817,
+        "q50": 89.87,
+        "q84": 89.935,
+        "q975": 89.988,
+        "sd": 0.056
+      },
+      "inputs": "DR4 M1=0.965 M2=0.556 e=0.3846 omega=291.05 held fixed; their errors are not propagated into the radii"
+    },
+    "diagnostics": {
+      "P": {
+        "ess_bulk": 12583.0,
+        "ess_tail": 15229.0,
+        "rhat": 1.0002
+      },
+      "T14": {
+        "ess_bulk": 4242.0,
+        "ess_tail": 10411.0,
+        "rhat": 1.0002
+      },
+      "T_mid_k8": {
+        "ess_bulk": 14471.0,
+        "ess_tail": 14936.0,
+        "rhat": 1.0002
+      },
+      "impact": {
+        "ess_bulk": 1908.0,
+        "ess_tail": 1002.0,
+        "rhat": 1.0006
+      },
+      "radius_ratio": {
+        "ess_bulk": 2011.0,
+        "ess_tail": 1012.0,
+        "rhat": 1.0005
+      }
+    },
+    "gaia_orbit_only_check": {
+      "conjunction_bjd_tdb": 2457857.362,
+      "corr_tperi_omega": 0.9824,
+      "difference_d": -0.192,
+      "fitted_2017_mid_eclipse": 2457857.5541,
+      "note": "Linear propagation of the DR4 covariance of P, e, t_periastron and omega (order from the DR4 datamodel). Uses no eclipse. Known before the freeze.",
+      "sigma_d": 2.637
+    },
+    "gate_pass": true,
+    "limb_darkening_shift": {
+      "u1+0.10": {
+        "dP": -2e-05,
+        "dT14_h": 0.27,
+        "dT17": -0.0001
+      },
+      "u1-0.10": {
+        "dP": -5e-05,
+        "dT14_h": -0.13,
+        "dT17": -0.0008
+      }
+    },
+    "max_abs_resid_sigma": 2.99,
+    "n_data": 75,
+    "n_draws": 16000,
+    "n_par": 5,
+    "parameters": {
+      "P": {
+        "mean": 215.109614,
+        "q025": 215.108076,
+        "q16": 215.108853,
+        "q50": 215.109641,
+        "q84": 215.110362,
+        "q975": 215.111017,
+        "sd": 0.000756
+      },
+      "T14": {
+        "mean": 0.91382,
+        "q025": 0.834124,
+        "q16": 0.862512,
+        "q50": 0.916823,
+        "q84": 0.961441,
+        "q975": 0.989227,
+        "sd": 0.044412
+      },
+      "T_mid_k8": {
+        "mean": 2459578.430986,
+        "q025": 2459578.418141,
+        "q16": 2459578.424513,
+        "q50": 2459578.431022,
+        "q84": 2459578.437495,
+        "q975": 2459578.443827,
+        "sd": 0.006536
+      },
+      "impact": {
+        "mean": 0.432449,
+        "q025": 0.048347,
+        "q16": 0.24658,
+        "q50": 0.453678,
+        "q84": 0.602007,
+        "q975": 0.740821,
+        "sd": 0.175505
+      },
+      "radius_ratio": {
+        "mean": 0.480714,
+        "q025": 0.451099,
+        "q16": 0.455898,
+        "q50": 0.468252,
+        "q84": 0.507319,
+        "q975": 0.583629,
+        "sd": 0.033441
+      }
+    },
+    "period_vs_gaia_dr3_sigma": 0.76,
+    "period_vs_gaia_dr4_rv_only_orbit": {
+      "P_d_tcb": 214.374,
+      "err": 0.186,
+      "note": "The RV-only DR4 orbit disagrees with the eclipse period; the combined astrometry+RV DR4 orbit agrees.",
+      "tension_sigma": 3.95
+    },
+    "period_vs_gaia_dr4_sigma": 0.044
+  },
+  "machine": "x86_64",
+  "mode": "full",
+  "n_visits_total": 1436,
+  "prereg_sha256": "ed719bf3b17eff168137b6600518e2e0ebd0e83c735905316b846d261bc834ad",
+  "priority_status": "Priority is unassessed",
+  "python": "3.12.3",
+  "recovered": [
+    {
+      "bjd_tdb": 2458072.54585,
+      "camera": "g/bi",
+      "comparison_stars_mag": 0.0071,
+      "dip_mag": 0.2658,
+      "grade": "supporting single exposure",
+      "inside_prereg_window_exact_fraction": true,
+      "k": 1,
+      "min_exposure_dip": 0.2658,
+      "n_exposures": 1,
+      "sigma_visit": 0.0179
+    },
+    {
+      "bjd_tdb": 2458287.82496,
+      "camera": "g/bi",
+      "comparison_stars_mag": 0.0008,
+      "dip_mag": 0.2978,
+      "grade": "confirmed",
+      "inside_prereg_window_exact_fraction": true,
+      "k": 2,
+      "min_exposure_dip": 0.2895,
+      "n_exposures": 3,
+      "sigma_visit": 0.0133
+    },
+    {
+      "bjd_tdb": 2458717.7198,
+      "camera": "g/bE",
+      "comparison_stars_mag": -0.0033,
+      "dip_mag": 0.1187,
+      "grade": "confirmed",
+      "inside_prereg_window_exact_fraction": true,
+      "k": 4,
+      "min_exposure_dip": 0.1115,
+      "n_exposures": 3,
+      "sigma_visit": 0.0121
+    },
+    {
+      "bjd_tdb": 2459793.82747,
+      "camera": "g/bq",
+      "comparison_stars_mag": -0.0003,
+      "dip_mag": 0.1004,
+      "grade": "confirmed",
+      "inside_prereg_window_exact_fraction": true,
+      "k": 9,
+      "min_exposure_dip": 0.0979,
+      "n_exposures": 3,
+      "sigma_visit": 0.0164
+    },
+    {
+      "bjd_tdb": 2460438.84673,
+      "camera": "g/bE",
+      "comparison_stars_mag": 0.0007,
+      "dip_mag": 0.3257,
+      "grade": "confirmed",
+      "inside_prereg_window_exact_fraction": true,
+      "k": 12,
+      "min_exposure_dip": 0.3184,
+      "n_exposures": 3,
+      "sigma_visit": 0.0121
+    },
+    {
+      "bjd_tdb": 2461299.57151,
+      "camera": "g/bi",
+      "comparison_stars_mag": 0.0064,
+      "dip_mag": 0.1327,
+      "grade": "confirmed",
+      "inside_prereg_window_exact_fraction": true,
+      "k": 16,
+      "min_exposure_dip": 0.108,
+      "n_exposures": 3,
+      "sigma_visit": 0.0133
+    }
+  ],
+  "release": "gaia-tess-compact-triples-pamsr",
+  "schema": "tic206461624_archival_recovery_v1_1_0",
+  "shorter_period_exclusion": {
+    "fitted_period": 0,
+    "gaia_dr3_vsx_23p635d": 32,
+    "rule": "count of >=2-exposure visits within 0.35 T14 of a predicted mid-eclipse that show D<0.05 mag",
+    "submultiples": {
+      "10": 32,
+      "11": 41,
+      "12": 36,
+      "13": 42,
+      "14": 47,
+      "15": 44,
+      "16": 65,
+      "17": 73,
+      "18": 59,
+      "19": 75,
+      "2": 2,
+      "20": 68,
+      "21": 82,
+      "22": 78,
+      "23": 89,
+      "24": 85,
+      "25": 78,
+      "26": 89,
+      "27": 88,
+      "28": 88,
+      "29": 138,
+      "3": 9,
+      "30": 112,
+      "4": 6,
+      "5": 11,
+      "6": 21,
+      "7": 25,
+      "8": 24,
+      "9": 23
+    }
+  },
+  "status": "COMPLETE",
+  "swasp_test": {
+    "n_points": 8712,
+    "points_predicted_in_eclipse": 0
+  },
+  "tess_s106": {
+    "first": 2461234.997,
+    "last": 2461261.875,
+    "n": 7458,
+    "note": "S106 ends before the k=16 eclipse, so a flat curve is expected.",
+    "predicted_mid_eclipse_k16": 2461299.308,
+    "six_hour_bin_min_max": [
+      0.989,
+      1.001
+    ]
+  },
+  "verdict": "PASS",
+  "visuals_sha256": {
+    "PRE_REGISTERED_PREDICTION_TIC206461624_V2.json": "5de44c3c6519db0b44ecf95432ad25a8a65a8aaecccde6fbbe86b86874e2a42b",
+    "fig1_folded_eclipse.svg": "2ac82a08c858e78b932a78613116750167d2f22c82a6741b27b28c01e795ef67",
+    "fig2_windows.svg": "db7e93f63aeedfd3f19e2427939a5ddaadef69cd2459e34ee7fc7e29df987cae",
+    "fig3_completeness.svg": "ac1468267fbfcb9fd38ea08aa909d574147db0645d82e3b7922309ed6a57fd3a",
+    "fig4_prediction_width.svg": "4015d11f7560649b71f4a60c5e8e70bb91aa6a36648707b3c1a0abc073af7647",
+    "report.html": "11cf1cb5f724dc1b33feb53a20f97db839a745350c851a45cd4180f009a849d7"
+  },
+  "wall_s": 419.3
+}

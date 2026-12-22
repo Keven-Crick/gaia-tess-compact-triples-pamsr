@@ -1,5 +1,5 @@
 {
- "version": "1.0.2",
+ "version": "1.1.0",
  "values": [
   {
    "id": "p331_tess_period_d",
@@ -380,6 +380,150 @@
    "file": "data/results/photometry_result_x86_64.json",
    "pointer": "/controls/NC5_qlp_frozen_roemer_drift_rejected/pass",
    "value": true
+  },
+  {
+   "id": "wa_n_mc",
+   "file": "data/results/tic206461624_cov_mc_x86_64.json",
+   "pointer": "/n_mc",
+   "value": 100000
+  },
+  {
+   "id": "wa_corr_apr_nov",
+   "file": "data/results/tic206461624_cov_mc_x86_64.json",
+   "pointer": "/mc_full_covariance/corr_matrix/1/3",
+   "value": 1.0
+  },
+  {
+   "id": "wa_corr_jan_aug",
+   "file": "data/results/tic206461624_cov_mc_x86_64.json",
+   "pointer": "/mc_full_covariance/corr_matrix/0/2",
+   "value": 0.99998
+  },
+  {
+   "id": "wa_1sig_both_apa_miss",
+   "file": "data/results/tic206461624_cov_mc_x86_64.json",
+   "pointer": "/mc_full_covariance/sealed_windows/1sigma/p_both_apastron_miss",
+   "value": 0.31904
+  },
+  {
+   "id": "wa_1sig_both_peri_miss",
+   "file": "data/results/tic206461624_cov_mc_x86_64.json",
+   "pointer": "/mc_full_covariance/sealed_windows/1sigma/p_both_periastron_miss",
+   "value": 0.30723
+  },
+  {
+   "id": "wa_1sig_all_four_miss",
+   "file": "data/results/tic206461624_cov_mc_x86_64.json",
+   "pointer": "/mc_full_covariance/sealed_windows/1sigma/p_all_four_miss",
+   "value": 0.28973
+  },
+  {
+   "id": "wa_1sig_at_least_two_miss",
+   "file": "data/results/tic206461624_cov_mc_x86_64.json",
+   "pointer": "/mc_full_covariance/sealed_windows/1sigma/p_at_least_two_miss",
+   "value": 0.33654
+  },
+  {
+   "id": "wa_2sig_apr_miss",
+   "file": "data/results/tic206461624_cov_mc_x86_64.json",
+   "pointer": "/mc_full_covariance/sealed_windows/2sigma/p_both_apastron_miss",
+   "value": 0.04731
+  },
+  {
+   "id": "wa_3sig_apr_miss",
+   "file": "data/results/tic206461624_cov_mc_x86_64.json",
+   "pointer": "/mc_full_covariance/sealed_windows/3sigma/p_both_apastron_miss",
+   "value": 0.00275
+  },
+  {
+   "id": "wa_timing_2017_min",
+   "file": "data/results/tic206461624_cov_mc_x86_64.json",
+   "pointer": "/timing/rows/0/total_offset_min",
+   "value": -2.678
+  },
+  {
+   "id": "wa_timing_jan27_min",
+   "file": "data/results/tic206461624_cov_mc_x86_64.json",
+   "pointer": "/timing/rows/1/total_offset_min",
+   "value": -4.523
+  },
+  {
+   "id": "wa_timing_aug27_min",
+   "file": "data/results/tic206461624_cov_mc_x86_64.json",
+   "pointer": "/timing/rows/3/total_offset_min",
+   "value": 9.737
+  },
+  {
+   "id": "wb_branch",
+   "file": "data/results/tic206461624_archival_recovery_x86_64.json",
+   "pointer": "/branch",
+   "value": "BRANCH_1_ECLIPSES_RECOVERED"
+  },
+  {
+   "id": "wb_n_visits_total",
+   "file": "data/results/tic206461624_archival_recovery_x86_64.json",
+   "pointer": "/n_visits_total",
+   "value": 1436
+  },
+  {
+   "id": "wb_candidates_outside",
+   "file": "data/results/tic206461624_archival_recovery_x86_64.json",
+   "pointer": "/candidates_outside_windows",
+   "value": 0
+  },
+  {
+   "id": "wb_S_max",
+   "file": "data/results/tic206461624_archival_recovery_x86_64.json",
+   "pointer": "/frozen_replay/S_max",
+   "value": 1680.39
+  },
+  {
+   "id": "wb_null_S_max",
+   "file": "data/results/tic206461624_archival_recovery_x86_64.json",
+   "pointer": "/frozen_replay/null_S_max",
+   "value": 3.78
+  },
+  {
+   "id": "wb_P_mean_d",
+   "file": "data/results/tic206461624_archival_recovery_x86_64.json",
+   "pointer": "/joint_fit/parameters/P/mean",
+   "value": 215.109614
+  },
+  {
+   "id": "wb_P_sd_d",
+   "file": "data/results/tic206461624_archival_recovery_x86_64.json",
+   "pointer": "/joint_fit/parameters/P/sd",
+   "value": 0.000756
+  },
+  {
+   "id": "wb_dr4_sigma",
+   "file": "data/results/tic206461624_archival_recovery_x86_64.json",
+   "pointer": "/joint_fit/period_vs_gaia_dr4_sigma",
+   "value": 0.044
+  },
+  {
+   "id": "wb_dr4_rv_tension_sigma",
+   "file": "data/results/tic206461624_archival_recovery_x86_64.json",
+   "pointer": "/joint_fit/period_vs_gaia_dr4_rv_only_orbit/tension_sigma",
+   "value": 3.95
+  },
+  {
+   "id": "wb_dr3_23p6_flat_visits",
+   "file": "data/results/tic206461624_archival_recovery_x86_64.json",
+   "pointer": "/shorter_period_exclusion/gaia_dr3_vsx_23p635d",
+   "value": 32
+  },
+  {
+   "id": "wb_v2_mid_utc",
+   "file": "data/results/tic206461624_archival_recovery_x86_64.json",
+   "pointer": "/V2/first/mid_geocentric_utc",
+   "value": "2027-04-18T22:04Z"
+  },
+  {
+   "id": "wb_v2_sha256",
+   "file": "data/results/tic206461624_archival_recovery_x86_64.json",
+   "pointer": "/V2/sha256",
+   "value": "5de44c3c6519db0b44ecf95432ad25a8a65a8aaecccde6fbbe86b86874e2a42b"
   }
  ]
 }

@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use this paper, code or data, please cite it as below, together with the Gaia DR3 and TESS data releases and the prior work credited in the paper."
 type: software
 title: "Real-Sky ESA Gaia DR3 and NASA TESS Disambiguation of Unstudied Compact Hierarchical Triples with Minimum-Epoch Adaptive Follow-Up Scheduling"
-version: "1.0.2"
-doi: "10.5281/zenodo.25516459"
+version: "1.1.0"
+doi: "10.5281/zenodo.25527535"
 date-released: "2026-12-22"
 license: Apache-2.0
 repository-code: "https://github.com/Keven-Crick/gaia-tess-compact-triples-pamsr"
@@ -15,8 +15,11 @@ authors:
     affiliation: "Independent Researcher"
 identifiers:
   - type: doi
+    value: "10.5281/zenodo.25527535"
+    description: "Version DOI (1.1.0)"
+  - type: doi
     value: "10.5281/zenodo.25516459"
-    description: "Version DOI (1.0.2)"
+    description: "Version DOI (1.0.2, superseded by 1.1.0)"
   - type: doi
     value: "10.5281/zenodo.25516261"
     description: "Version DOI (1.0.1, superseded by 1.0.2)"
@@ -85,3 +88,32 @@ references:
     doi: "10.17909/t9-r086-e880"
     url: "https://archive.stsci.edu/hlsp/qlp"
     year: 2026
+  - type: article
+    title: "Multi-Epoch Spectroscopic Solver for detecting double-lined systems"
+    authors:
+      - family-names: "Nachmani"
+        given-names: "Gil"
+      - family-names: "Faigler"
+        given-names: "Simchon"
+      - family-names: "Mazeh"
+        given-names: "Tsevi"
+    doi: "10.1093/mnras/stag250"
+    year: 2026
+  - type: article
+    title: "The All-Sky Automated Survey for Supernovae (ASAS-SN) Light Curve Server v1.0"
+    authors:
+      - family-names: "Kochanek"
+        given-names: "C. S."
+    doi: "10.1088/1538-3873/aa80d9"
+    year: 2017
+  - type: article
+    title: "Achieving Better Than 1 Minute Accuracy in the Heliocentric and Barycentric Julian Dates"
+    authors:
+      - family-names: "Eastman"
+        given-names: "Jason"
+      - family-names: "Siverd"
+        given-names: "Robert"
+      - family-names: "Gaudi"
+        given-names: "B. Scott"
+    doi: "10.1086/655938"
+    year: 2010

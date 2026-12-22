@@ -1,8 +1,8 @@
 {
  "release": "gaia-tess-compact-triples-pamsr",
- "version": "1.0.2",
+ "version": "1.1.0",
  "date": "2026-12-21",
- "doi": "10.5281/zenodo.25516459",
+ "doi": "10.5281/zenodo.25527535",
  "concept_doi": "10.5281/zenodo.25496926",
  "scope_note": "Archived results of two independent full-mode runs of each analysis script, one on an x86_64 host and one on an aarch64 host, under python3 -B -u -E -s -S against byte-pinned input tarballs. Both architectures produced the same cross-ISA digest for each script. The public scripts in src/ differ from the executed scripts only in comments, docstrings, report and figure titles, three result-key names, the schema and package strings, default input file names, and two renamed identifiers; their abstract syntax trees are identical once string constants are blanked and the two identifiers are mapped. public_cross_isa_digest is the digest the public scripts compute from the distributed result files; it was derived from the archived outputs, not from a fresh run. Priority is unassessed.",
  "input_tarball_sha256": {
@@ -69,6 +69,95 @@
      "executed_result_sha256": "03755e2189b0f41db514522f7606370351474292be8b6d37b46ea4fa42fc73ea"
     }
    }
+  },
+  {
+   "package": "cov_mc",
+   "public_script": "src/tic206461624_cov_mc.py",
+   "public_script_sha256": "0bf618e05bea94f9b523639a15f1713723d01cc3f6c5b780c3809944973d438b",
+   "executed_script_sha256": "e490454171c29d59d9bc385c8fa497bd702ae6cd548a13196f215db6bbac34f4",
+   "distributed_result": "data/results/tic206461624_cov_mc_x86_64.json",
+   "public_cross_isa_digest": "9793b5cd72618a642427ff42fbdd1074d96709202f1ee64c4e0511a1ac9dd3ea",
+   "core_keys": [
+    "schema",
+    "condition",
+    "inputs",
+    "n_mc",
+    "seed",
+    "posterior",
+    "periastron_cycles",
+    "centring_note",
+    "mc_full_covariance",
+    "mc_diagonal_errors",
+    "delta_method",
+    "naive_independent_all_four_miss",
+    "analytic_single_window_miss",
+    "anchor_error_sensitivity",
+    "apastron_identity",
+    "detection",
+    "timing",
+    "anchor",
+    "rv_note",
+    "controls",
+    "priority",
+    "acceptance",
+    "verdict"
+   ],
+   "runs": {
+    "x86_64": {
+     "exit_code": 0,
+     "status": "COMPLETE",
+     "verdict": "PASS",
+     "wall_s": 5.723,
+     "executed_cross_isa_digest": "3e0d66004f294206f8db831006d6567e3b54b8c16cbcc11a34d42376e3c51813",
+     "executed_result_sha256": "328d7eb148024b68d40b5b0469d1b8c966b12fb65da11d484d515a21cdb85f6b"
+    },
+    "aarch64": {
+     "exit_code": 0,
+     "status": "COMPLETE",
+     "verdict": "PASS",
+     "wall_s": 2.135,
+     "executed_cross_isa_digest": "3e0d66004f294206f8db831006d6567e3b54b8c16cbcc11a34d42376e3c51813",
+     "executed_result_sha256": "33d44130cfc3039f079d52bcc656d12386886e0273503be42ff611ecffe4aae0"
+    }
+   }
+  },
+  {
+   "package": "archival_recovery",
+   "public_script": "src/archival_recovery/run_recovery.py",
+   "public_script_sha256": "4379e37c6552246f3dd8b55baae0053be8ac9c6892684a51904f7ce154679370",
+   "executed_script_sha256": "c1264a3a69faedb65398eb621f77a0a3329b007a687790e8748d187e8fb28820",
+   "distributed_result": "data/results/tic206461624_archival_recovery_x86_64.json",
+   "public_cross_isa_digest": "cd61106de349de159afceed964942e73bf4d87a8bebbae5dd6be1fffd6d1f242",
+   "runs": {
+    "x86_64": {
+     "exit_code": 0,
+     "status": "COMPLETE",
+     "verdict": "PASS",
+     "wall_s": 419.3,
+     "executed_cross_isa_digest": "daac52ff2ae45306d1b47033fa30126c9d52c06ecfc81da2bee95758d8720448",
+     "executed_result_sha256": "22de768dec1c8e4e6f5842e69a524de20011f3f1fe9d42e33aed631929454218"
+    },
+    "aarch64": {
+     "exit_code": 0,
+     "status": "COMPLETE",
+     "verdict": "PASS",
+     "wall_s": 110.2,
+     "executed_cross_isa_digest": "daac52ff2ae45306d1b47033fa30126c9d52c06ecfc81da2bee95758d8720448",
+     "executed_result_sha256": "6e7c8e87a969540de1a73307f5568d61a2752aa24b1d877d9059ebb786c8b0fd"
+    }
+   }
   }
- ]
+ ],
+ "preregistered_prediction_v2": {
+  "file": "data/PRE_REGISTERED_PREDICTION_TIC206461624_V2.json",
+  "sha256": "5de44c3c6519db0b44ecf95432ad25a8a65a8aaecccde6fbbe86b86874e2a42b",
+  "next_eclipse_mid_geocentric_utc": "2027-04-18T22:04Z",
+  "next_eclipse_mid_bjd_tdb": 2461514.418,
+  "sigma_d": 0.016
+ },
+ "archival_recovery_preregistration": {
+  "public_sanitized_file": "data/PRE_REG_ARCHIVAL_RECOVERY_PUBLIC.json",
+  "executed_frozen_sha256": "ed719bf3b17eff168137b6600518e2e0ebd0e83c735905316b846d261bc834ad",
+  "note": "Executed pre-registration frozen before unblinding carried 3 internal tracking labels removed in the public copy."
+ }
 }

@@ -1,0 +1,138 @@
+{
+ "basis": "Eclipses recovered in ASAS-SN at k=1,2,4,9,12,16 under pre-registration ed719bf3b17eff168137b6600518e2e0ebd0e83c735905316b846d261bc834ad plus the 2017-04-14 Gaia pair",
+ "eclipses": [
+  {
+   "first_contact_utc": "2027-04-18T11:06Z",
+   "full_depth_end_utc": "2027-04-18T23:54Z",
+   "full_depth_start_utc": "2027-04-18T20:14Z",
+   "k": 17,
+   "last_contact_utc": "2027-04-19T09:02Z",
+   "mid_1sigma_utc": [
+    "2027-04-18T21:41Z",
+    "2027-04-18T22:26Z"
+   ],
+   "mid_3sigma_utc": [
+    "2027-04-18T20:56Z",
+    "2027-04-18T23:11Z"
+   ],
+   "mid_bjd_tdb": 2461514.418,
+   "mid_geocentric_utc": "2027-04-18T22:04Z",
+   "sigma_d": 0.016
+  },
+  {
+   "first_contact_utc": "2027-11-19T13:40Z",
+   "full_depth_end_utc": "2027-11-20T02:28Z",
+   "full_depth_start_utc": "2027-11-19T22:48Z",
+   "k": 18,
+   "last_contact_utc": "2027-11-20T11:36Z",
+   "mid_1sigma_utc": [
+    "2027-11-20T00:15Z",
+    "2027-11-20T01:01Z"
+   ],
+   "mid_3sigma_utc": [
+    "2027-11-19T23:29Z",
+    "2027-11-20T01:48Z"
+   ],
+   "mid_bjd_tdb": 2461729.527,
+   "mid_geocentric_utc": "2027-11-20T00:38Z",
+   "sigma_d": 0.016
+  },
+  {
+   "first_contact_utc": "2028-06-21T16:13Z",
+   "full_depth_end_utc": "2028-06-22T05:01Z",
+   "full_depth_start_utc": "2028-06-22T01:21Z",
+   "k": 19,
+   "last_contact_utc": "2028-06-22T14:09Z",
+   "mid_1sigma_utc": [
+    "2028-06-22T02:47Z",
+    "2028-06-22T03:35Z"
+   ],
+   "mid_3sigma_utc": [
+    "2028-06-22T01:59Z",
+    "2028-06-22T04:23Z"
+   ],
+   "mid_bjd_tdb": 2461944.637,
+   "mid_geocentric_utc": "2028-06-22T03:11Z",
+   "sigma_d": 0.017
+  },
+  {
+   "first_contact_utc": "2029-01-22T19:03Z",
+   "full_depth_end_utc": "2029-01-23T07:51Z",
+   "full_depth_start_utc": "2029-01-23T04:11Z",
+   "k": 20,
+   "last_contact_utc": "2029-01-23T16:59Z",
+   "mid_1sigma_utc": [
+    "2029-01-23T05:36Z",
+    "2029-01-23T06:26Z"
+   ],
+   "mid_3sigma_utc": [
+    "2029-01-23T04:47Z",
+    "2029-01-23T07:15Z"
+   ],
+   "mid_bjd_tdb": 2462159.746,
+   "mid_geocentric_utc": "2029-01-23T06:01Z",
+   "sigma_d": 0.017
+  },
+  {
+   "first_contact_utc": "2029-08-25T21:25Z",
+   "full_depth_end_utc": "2029-08-26T10:13Z",
+   "full_depth_start_utc": "2029-08-26T06:33Z",
+   "k": 21,
+   "last_contact_utc": "2029-08-26T19:21Z",
+   "mid_1sigma_utc": [
+    "2029-08-26T07:58Z",
+    "2029-08-26T08:49Z"
+   ],
+   "mid_3sigma_utc": [
+    "2029-08-26T07:06Z",
+    "2029-08-26T09:40Z"
+   ],
+   "mid_bjd_tdb": 2462374.856,
+   "mid_geocentric_utc": "2029-08-26T08:23Z",
+   "sigma_d": 0.018
+  },
+  {
+   "first_contact_utc": "2030-03-29T00:17Z",
+   "full_depth_end_utc": "2030-03-29T13:05Z",
+   "full_depth_start_utc": "2030-03-29T09:25Z",
+   "k": 22,
+   "last_contact_utc": "2030-03-29T22:13Z",
+   "mid_1sigma_utc": [
+    "2030-03-29T10:49Z",
+    "2030-03-29T11:42Z"
+   ],
+   "mid_3sigma_utc": [
+    "2030-03-29T09:56Z",
+    "2030-03-29T12:35Z"
+   ],
+   "mid_bjd_tdb": 2462589.966,
+   "mid_geocentric_utc": "2030-03-29T11:15Z",
+   "sigma_d": 0.018
+  }
+ ],
+ "ephemeris": {
+  "mid_eclipse_bjd_tdb_k0": 2457857.5541,
+  "period_d_tdb": 215.10961,
+  "period_sigma_d": 0.00076
+ },
+ "expected": {
+  "depth_mag_ASASSN_g": 0.311,
+  "depth_sigma": 0.02,
+  "duration_sigma_h": 1.1,
+  "total_duration_h": 21.9
+ },
+ "falsifier": "Photometry good to 0.03 mag covering the 3-sigma mid-eclipse interval at the predicted full-depth time and showing no dip of at least 0.20 mag falsifies this ephemeris.",
+ "priority_status": "Priority is unassessed",
+ "private_hold": true,
+ "relation_to_v1": "Separate document. V1 (sha256 5180e16ba064a414151a2b9b6f6aa6cf37214b7391c4941946103700b5199ffe) stays unchanged and is not withdrawn; the V2 April 2027 mid-eclipse is inside its 1-sigma window.",
+ "schema": "tic206461624_preregistered_prediction_v2",
+ "supersedes": null,
+ "target": "TIC 206461624 / Gaia DR3 and DR4 6818802263675415680",
+ "time_scale": "mid_bjd_tdb is BJD_TDB. UTC values are geocentric (Earth light-travel removed) and assume TT-UTC=69.184 s, i.e. no new leap second.",
+ "v1_comparison": {
+  "shift_d": 10.91,
+  "shift_in_v1_sigma": 0.76,
+  "v1_mid_bjd": 2461503.5089,
+  "v1_sigma_d": 14.425
+ }
+}

@@ -1,18 +1,22 @@
 #!/usr/bin/env python3
-"""Standard-library verifier for gaia-tess-compact-triples-pamsr v1.0.2 (fail-loud, no network, no analysis re-run).
+"""Standard-library verifier for gaia-tess-compact-triples-pamsr v1.1.0 (fail-loud, no network, no analysis re-run).
 
 Checks:
   1. Every file is listed in SHA256SUMS with a matching hash; no unlisted files, no bytecode caches,
      no CI workflow directory.
-  2. data/PRE_REGISTERED_PREDICTION_TIC206461624.json has SHA-256 5180e16b...ffe, regenerating it from
-     the prediction embedded in the verified photometry output reproduces the same bytes, and its
-     Hypothesis B half-cycle return window for P_in = 23.635 d is [2025.7, 2049.5].
-  3. Archived x86_64 and aarch64 receipts both PASS with exit code 0 and an identical cross-ISA digest,
-     the public scripts match their listed SHA-256, and the cross-ISA digest recomputed from each
-     distributed result file with the digest function of the public script equals the stored value.
-  4. Every number listed in data/results/headline_values.json (the values quoted in the paper) is
+  2. Sealed V1 prediction data/PRE_REGISTERED_PREDICTION_TIC206461624.json has SHA-256 5180e16b...ffe
+     (100% untouched since v1.0.0), regenerating it from the verified photometry output reproduces the
+     same bytes, and its Hypothesis B half-cycle return window for P_in = 23.635 d is [2025.7, 2049.5].
+  3. Separate sealed V2 prediction data/PRE_REGISTERED_PREDICTION_TIC206461624_V2.json has SHA-256
+     5de44c3c...a42b (distinct from V1), matches the archival recovery output, and predicts the k=17
+     eclipse midpoint at 2027-04-18T22:04Z (BJD_TDB 2461514.418 +/- 0.016 d).
+  4. Archived x86_64 and aarch64 receipts for all four packages (photometry, scheduler, cov_mc,
+     archival_recovery) PASS with exit code 0 and identical cross-ISA digests, the public scripts
+     match their listed SHA-256, and every public cross-ISA digest recomputed from the distributed
+     result with the AST-loaded digest functions of the public script equals the stored value.
+  5. Every value listed in data/results/headline_values.json (86 values quoted in the paper) is
      present at its JSON pointer in the distributed results.
-  5. Six negative controls must be caught.
+  6. Eight negative controls must be caught.
 
 Only the digest helper functions are loaded from src/ (via the AST); no analysis code is executed.
 """
@@ -28,18 +32,27 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "1.0.2"
-DOI = "10.5281/zenodo.25516459"
+VERSION = "1.1.0"
+DOI = "10.5281/zenodo.25527535"
 CONCEPT_DOI = "10.5281/zenodo.25496926"
-PRED_FILE = "data/PRE_REGISTERED_PREDICTION_TIC206461624.json"
-PRED_SHA256 = "5180e16ba064a414151a2b9b6f6aa6cf37214b7391c4941946103700b5199ffe"
+PRED_V1_FILE = "data/PRE_REGISTERED_PREDICTION_TIC206461624.json"
+PRED_V1_SHA256 = "5180e16ba064a414151a2b9b6f6aa6cf37214b7391c4941946103700b5199ffe"
+PRED_V2_FILE = "data/PRE_REGISTERED_PREDICTION_TIC206461624_V2.json"
+PRED_V2_SHA256 = "5de44c3c6519db0b44ecf95432ad25a8a65a8aaecccde6fbbe86b86874e2a42b"
 RETURN_WINDOW_23P6 = [2025.7, 2049.5]
 EXECUTED_DIGEST = {
     "photometry": "14a86fd163b4e56b033be8eea904521c3d5a34695c05b612cc926d611601a768",
     "scheduler": "c49cc5789d8b0a0f3ccfdd79771afb40f17cbb708f3856660267defe0cff2578",
+    "cov_mc": "3e0d66004f294206f8db831006d6567e3b54b8c16cbcc11a34d42376e3c51813",
+    "archival_recovery": "daac52ff2ae45306d1b47033fa30126c9d52c06ecfc81da2bee95758d8720448",
 }
-DIGEST_FUNCS = {"photometry": ("_quantize_for_digest", "compute_cross_isa_digest"),
-                "scheduler": ("canonical_json", "sha256_bytes")}
+DIGEST_FUNCS = {
+    "photometry": ("_quantize_for_digest", "compute_cross_isa_digest"),
+    "scheduler": ("canonical_json", "sha256_bytes"),
+    "cov_mc": ("sha256_hex", "quantise", "digest_of"),
+    "archival_recovery": ("sha", "qz"),
+}
+WB_NON_DIGEST_KEYS = {"cross_isa_digest", "machine", "python", "wall_s", "mode"}
 SUMS_LINE = re.compile(r"^([0-9a-f]{64})  (\S.*)$")
 
 
@@ -97,22 +110,37 @@ def regenerate_prediction_bytes(pred: dict) -> bytes:
     return (json.dumps(pred, sort_keys=True, indent=2) + "\n").encode("utf-8")
 
 
-def check_prediction(phot: dict) -> list[str]:
+def check_predictions(phot: dict, cov_mc: dict, recov: dict) -> list[str]:
     errs: list[str] = []
-    raw = (ROOT / PRED_FILE).read_bytes()
-    if sha256_bytes(raw) != PRED_SHA256:
-        errs.append("pre-registered prediction SHA-256 mismatch")
-    pred = json.loads(raw)
-    window = pred["prediction_set_B_nodal_precession_cessation"]["next_eclipse_return_window_half_cycle_yr_23p635d"]
+    raw_v1 = (ROOT / PRED_V1_FILE).read_bytes()
+    if sha256_bytes(raw_v1) != PRED_V1_SHA256:
+        errs.append("V1 pre-registered prediction SHA-256 mismatch")
+    pred_v1 = json.loads(raw_v1)
+    window = pred_v1["prediction_set_B_nodal_precession_cessation"]["next_eclipse_return_window_half_cycle_yr_23p635d"]
     if window != RETURN_WINDOW_23P6:
-        errs.append(f"Hypothesis B effective return window is {window}, expected {RETURN_WINDOW_23P6}")
-    if pred["preregistered_utc"] != "2026-12-21T11:30:00Z":
-        errs.append("pre-registration timestamp changed")
+        errs.append(f"V1 Hypothesis B effective return window is {window}, expected {RETURN_WINDOW_23P6}")
+    if pred_v1["preregistered_utc"] != "2026-12-21T11:30:00Z":
+        errs.append("V1 pre-registration timestamp changed")
     embedded = phot["targets"]["TIC206461624"]["preregistered_prediction"]
-    if sha256_bytes(regenerate_prediction_bytes(embedded)) != PRED_SHA256:
-        errs.append("prediction regenerated from verified output does not reproduce the sealed bytes")
-    if phot["preregistered_prediction_sha256"] != PRED_SHA256:
-        errs.append("verified output stores a different prediction SHA-256")
+    if sha256_bytes(regenerate_prediction_bytes(embedded)) != PRED_V1_SHA256:
+        errs.append("V1 prediction regenerated from verified output does not reproduce the sealed bytes")
+    if phot["preregistered_prediction_sha256"] != PRED_V1_SHA256:
+        errs.append("photometry output stores a different V1 prediction SHA-256")
+    if cov_mc["inputs"]["prediction_sha256_before"] != PRED_V1_SHA256 or cov_mc["inputs"]["prediction_sha256_after"] != PRED_V1_SHA256:
+        errs.append("cov_mc receipt shows V1 prediction mismatch")
+
+    raw_v2 = (ROOT / PRED_V2_FILE).read_bytes()
+    v2_sha = sha256_bytes(raw_v2)
+    if v2_sha != PRED_V2_SHA256:
+        errs.append("V2 pre-registered prediction SHA-256 mismatch")
+    if v2_sha == PRED_V1_SHA256:
+        errs.append("V2 prediction must be distinct from V1")
+    pred_v2 = json.loads(raw_v2)
+    if recov["V2"]["sha256"] != PRED_V2_SHA256:
+        errs.append("archival_recovery output stores a different V2 prediction SHA-256")
+    first = pred_v2["eclipses"][0]
+    if first["mid_geocentric_utc"] != "2027-04-18T22:04Z" or first["mid_bjd_tdb"] != 2461514.418:
+        errs.append(f"V2 k=17 eclipse midpoint mismatch: {first}")
     return errs
 
 
@@ -120,24 +148,34 @@ def load_digest_functions(script: Path, names: tuple[str, ...]) -> dict:
     tree = ast.parse(script.read_text(encoding="utf-8"))
     body = [n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name in names]
     if sorted(n.name for n in body) != sorted(names):
-        raise RuntimeError(f"digest functions not found in {script.name}")
+        raise RuntimeError(f"digest functions {names} not found in {script.name}")
     ns: dict = {"json": json, "hashlib": hashlib, "math": math, "Any": object}
     exec(compile(ast.Module(body=body, type_ignores=[]), str(script), "exec"), ns)
     return ns
 
 
-def public_digest(pkg: str, ns: dict, result: dict) -> str:
+def public_digest(pkg: str, ns: dict, result: dict, pkg_meta: dict) -> str:
     if pkg == "photometry":
         return ns["compute_cross_isa_digest"](result)
-    return ns["sha256_bytes"](ns["canonical_json"](result["payload"]).encode("utf-8"))
+    if pkg == "scheduler":
+        return ns["sha256_bytes"](ns["canonical_json"](result["payload"]).encode("utf-8"))
+    if pkg == "cov_mc":
+        core = {k: result[k] for k in pkg_meta["core_keys"]}
+        return ns["digest_of"](core)
+    if pkg == "archival_recovery":
+        core = {k: v for k, v in result.items() if k not in WB_NON_DIGEST_KEYS}
+        return ns["sha"](json.dumps(ns["qz"](core), sort_keys=True).encode())
+    raise ValueError(f"unknown package {pkg}")
 
 
 def check_receipts(rec: dict, results: dict, funcs: dict) -> list[str]:
     errs: list[str] = []
     if rec.get("version") != VERSION or rec.get("doi") != DOI or rec.get("concept_doi") != CONCEPT_DOI:
         errs.append("receipt version/DOI mismatch")
-    if rec["preregistered_prediction"]["sha256"] != PRED_SHA256:
-        errs.append("receipt stores a different prediction SHA-256")
+    if rec["preregistered_prediction"]["sha256"] != PRED_V1_SHA256:
+        errs.append("receipt stores a different V1 prediction SHA-256")
+    if rec["preregistered_prediction_v2"]["sha256"] != PRED_V2_SHA256:
+        errs.append("receipt stores a different V2 prediction SHA-256")
     pkgs = {p["package"]: p for p in rec.get("packages", [])}
     if set(pkgs) != set(EXECUTED_DIGEST):
         return errs + [f"receipt packages {sorted(pkgs)} != {sorted(EXECUTED_DIGEST)}"]
@@ -160,13 +198,16 @@ def check_receipts(rec: dict, results: dict, funcs: dict) -> list[str]:
             errs.append(f"{tag} distributed result is not PASS/COMPLETE")
         if res.get("cross_isa_digest") != EXECUTED_DIGEST[name]:
             errs.append(f"{tag} distributed result carries a different executed digest")
-        if public_digest(name, funcs[name], res) != p["public_cross_isa_digest"]:
+        if public_digest(name, funcs[name], res, p) != p["public_cross_isa_digest"]:
             errs.append(f"{tag} digest recomputed from {p['distributed_result']} != stored public digest")
-    phot, sched = results["photometry"], results["scheduler"]
-    if phot["controls"]["all_pass"] is not True:
+    if results["photometry"]["controls"]["all_pass"] is not True:
         errs.append("[photometry] controls did not all pass")
-    if sched["payload"]["controls"]["all_passed"] is not True:
+    if results["scheduler"]["payload"]["controls"]["all_passed"] is not True:
         errs.append("[scheduler] controls did not all pass")
+    if not all(c["pass"] is True for c in results["cov_mc"]["controls"].values()):
+        errs.append("[cov_mc] controls did not all pass")
+    if not all(v is True for v in results["archival_recovery"]["controls"].values()):
+        errs.append("[archival_recovery] controls did not all pass")
     return errs
 
 
@@ -185,18 +226,19 @@ def check_headlines(hv: dict, docs: dict) -> list[str]:
     return errs
 
 
-def negative_controls(phot: dict, sched: dict, funcs: dict, hv: dict, docs: dict) -> list[str]:
+def negative_controls(results: dict, funcs: dict, pkgs: dict, hv: dict, docs: dict) -> list[str]:
     errs: list[str] = []
-    raw = (ROOT / PRED_FILE).read_bytes()
-    if sha256_bytes(raw.replace(b"2025.7", b"2023.8", 1)) == PRED_SHA256:
+    phot, sched, cov_mc, recov = results["photometry"], results["scheduler"], results["cov_mc"], results["archival_recovery"]
+    raw = (ROOT / PRED_V1_FILE).read_bytes()
+    if sha256_bytes(raw.replace(b"2025.7", b"2023.8", 1)) == PRED_V1_SHA256:
         errs.append("NC1 failed: stale 2023.8 return-window edit not caught")
     tampered = json.loads(json.dumps(phot))
     tampered["targets"]["TIC331133895"]["lockstep_etv_analysis"]["pearson_r_adjacent_pairs"] += 1e-3
-    if public_digest("photometry", funcs["photometry"], tampered) == public_digest("photometry", funcs["photometry"], phot):
+    if public_digest("photometry", funcs["photometry"], tampered, pkgs["photometry"]) == public_digest("photometry", funcs["photometry"], phot, pkgs["photometry"]):
         errs.append("NC2 failed: perturbed photometry result left the digest unchanged")
     tampered = json.loads(json.dumps(sched))
     tampered["payload"]["tic206461624_skyplane_orientation_resolvability"]["part_A_impossibility_RV_GaiaDR4_TESS"]["chi_G_pair"] = 1
-    if public_digest("scheduler", funcs["scheduler"], tampered) == public_digest("scheduler", funcs["scheduler"], sched):
+    if public_digest("scheduler", funcs["scheduler"], tampered, pkgs["scheduler"]) == public_digest("scheduler", funcs["scheduler"], sched, pkgs["scheduler"]):
         errs.append("NC3 failed: perturbed scheduler result left the digest unchanged")
     bad = json.loads(json.dumps(hv))
     bad["values"][0]["value"] = 4.9673505
@@ -204,12 +246,20 @@ def negative_controls(phot: dict, sched: dict, funcs: dict, hv: dict, docs: dict
         errs.append("NC4 failed: altered headline value not caught")
     emb = json.loads(json.dumps(phot["targets"]["TIC206461624"]["preregistered_prediction"]))
     emb["prediction_set_B_nodal_precession_cessation"]["next_eclipse_return_window_half_cycle_yr_23p635d"] = [2023.8, 2049.5]
-    if sha256_bytes(regenerate_prediction_bytes(emb)) == PRED_SHA256:
-        errs.append("NC5 failed: regenerated prediction with stale window matched the sealed SHA-256")
+    if sha256_bytes(regenerate_prediction_bytes(emb)) == PRED_V1_SHA256:
+        errs.append("NC5 failed: regenerated V1 prediction with stale window matched the sealed SHA-256")
     bad_roemer = json.loads(json.dumps(phot))
     bad_roemer["qlp_roemer_drift_audit"]["excluded_files"] = []
-    if public_digest("photometry", funcs["photometry"], bad_roemer) == public_digest("photometry", funcs["photometry"], phot):
+    if public_digest("photometry", funcs["photometry"], bad_roemer, pkgs["photometry"]) == public_digest("photometry", funcs["photometry"], phot, pkgs["photometry"]):
         errs.append("NC6 failed: clearing qlp_roemer_drift_audit.excluded_files left digest unchanged")
+    bad_cov = json.loads(json.dumps(cov_mc))
+    bad_cov["mc_full_covariance"]["sealed_windows"]["1sigma"]["p_all_four_miss"] = 0.0101
+    if public_digest("cov_mc", funcs["cov_mc"], bad_cov, pkgs["cov_mc"]) == public_digest("cov_mc", funcs["cov_mc"], cov_mc, pkgs["cov_mc"]):
+        errs.append("NC7 failed: replacing correlated miss rate with naive 1.01% left cov_mc digest unchanged")
+    bad_rec = json.loads(json.dumps(recov))
+    bad_rec["joint_fit"]["parameters"]["P"]["mean"] = 214.4646
+    if public_digest("archival_recovery", funcs["archival_recovery"], bad_rec, pkgs["archival_recovery"]) == public_digest("archival_recovery", funcs["archival_recovery"], recov, pkgs["archival_recovery"]):
+        errs.append("NC8 failed: altering recovered orbital period left archival_recovery digest unchanged")
     return errs
 
 
@@ -221,23 +271,25 @@ def main() -> int:
         pkgs = {p["package"]: p for p in rec["packages"]}
         results = {name: load_json(p["distributed_result"]) for name, p in pkgs.items()}
         funcs = {name: load_digest_functions(ROOT / pkgs[name]["public_script"], DIGEST_FUNCS[name]) for name in pkgs}
-        failures += check_prediction(results["photometry"])
+        failures += check_predictions(results["photometry"], results["cov_mc"], results["archival_recovery"])
         failures += check_receipts(rec, results, funcs)
         hv = load_json("data/results/headline_values.json")
         docs = {pkgs[n]["distributed_result"]: results[n] for n in pkgs}
         failures += check_headlines(hv, docs)
-        nc = negative_controls(results["photometry"], results["scheduler"], funcs, hv, docs)
+        nc = negative_controls(results, funcs, pkgs, hv, docs)
         failures += nc
-    except Exception as exc:  # fail loud on any structural problem
+    except Exception as exc:
         failures.append(f"verifier error: {type(exc).__name__}: {exc}")
         nc = ["not run"]
         hv = {"values": []}
     summary = {
         "release": "gaia-tess-compact-triples-pamsr",
         "version": VERSION,
-        "prediction_sha256": PRED_SHA256,
+        "prediction_v1_sha256": PRED_V1_SHA256,
+        "prediction_v2_sha256": PRED_V2_SHA256,
+        "packages_verified": 4,
         "headline_values_checked": len(hv["values"]),
-        "negative_controls": "6/6 caught" if not nc else "FAILED",
+        "negative_controls": "8/8 caught" if not nc else "FAILED",
         "failures": failures,
         "verdict": "FAIL" if failures else "PASS",
     }

@@ -1,0 +1,727 @@
+{
+  "anchor": {
+    "delta_G": [
+      0.2927,
+      0.1663
+    ],
+    "midpoint_offset_d": -0.25,
+    "midpoint_sigma_d": 0.2,
+    "t_first_in_eclipse_bjd_tdb": 2457857.6104971603,
+    "t_second_bjd_tdb": 2457857.7866744916
+  },
+  "archive_roles": {
+    "asas3": "supporting (k=-27..-13, single exposures, 0.033 mag)",
+    "asassn": "decisive",
+    "atlas": "forced photometry requires an account and star saturates; not used",
+    "crts": "saturated; not used",
+    "gaia_dr4": "46 transits; none in any window except the known 2017 pair",
+    "neowise": "supporting (k=6,12)",
+    "swasp": "supporting (k=-18)",
+    "tess": "S1,28,68,92,95,106: no in-front window observed; used only for behind-conjunction limits",
+    "ztf": "667 images, but the G=11.6 star is above the ~12.5-13 mag saturation limit; not used"
+  },
+  "author": "Keven Crick (ORCID 0009-0005-1705-5205)",
+  "candidate_rule": "visit with >=2 exposures; median D>=0.10 mag; every exposure D>=0.07; D>=6 sigma_camera; |ensemble|<=0.05 mag; at least one exposure without FWHM/throughput/depth warning. Vetoes single-point spikes and camera zero-point jumps.",
+  "conjunction_behind_windows_dr4": {
+    "note": "companion behind primary; depth expected to be only the companion flux fraction (a few percent or less), so a null here does not test Hypothesis A",
+    "windows": [
+      {
+        "halfwidth_d": 6.95,
+        "k": -5,
+        "mid_bjd_tdb": 2456694.493
+      },
+      {
+        "halfwidth_d": 6.76,
+        "k": -4,
+        "mid_bjd_tdb": 2456909.595
+      },
+      {
+        "halfwidth_d": 6.6,
+        "k": -3,
+        "mid_bjd_tdb": 2457124.697
+      },
+      {
+        "halfwidth_d": 6.49,
+        "k": -2,
+        "mid_bjd_tdb": 2457339.799
+      },
+      {
+        "halfwidth_d": 6.42,
+        "k": -1,
+        "mid_bjd_tdb": 2457554.901
+      },
+      {
+        "halfwidth_d": 6.4,
+        "k": 0,
+        "mid_bjd_tdb": 2457770.003
+      },
+      {
+        "halfwidth_d": 6.42,
+        "k": 1,
+        "mid_bjd_tdb": 2457985.105
+      },
+      {
+        "halfwidth_d": 6.49,
+        "k": 2,
+        "mid_bjd_tdb": 2458200.206
+      },
+      {
+        "halfwidth_d": 6.6,
+        "k": 3,
+        "mid_bjd_tdb": 2458415.308
+      },
+      {
+        "halfwidth_d": 6.76,
+        "k": 4,
+        "mid_bjd_tdb": 2458630.41
+      },
+      {
+        "halfwidth_d": 6.95,
+        "k": 5,
+        "mid_bjd_tdb": 2458845.512
+      },
+      {
+        "halfwidth_d": 7.18,
+        "k": 6,
+        "mid_bjd_tdb": 2459060.614
+      },
+      {
+        "halfwidth_d": 7.44,
+        "k": 7,
+        "mid_bjd_tdb": 2459275.716
+      },
+      {
+        "halfwidth_d": 7.73,
+        "k": 8,
+        "mid_bjd_tdb": 2459490.818
+      },
+      {
+        "halfwidth_d": 8.04,
+        "k": 9,
+        "mid_bjd_tdb": 2459705.919
+      },
+      {
+        "halfwidth_d": 8.38,
+        "k": 10,
+        "mid_bjd_tdb": 2459921.021
+      },
+      {
+        "halfwidth_d": 8.74,
+        "k": 11,
+        "mid_bjd_tdb": 2460136.123
+      },
+      {
+        "halfwidth_d": 9.11,
+        "k": 12,
+        "mid_bjd_tdb": 2460351.225
+      },
+      {
+        "halfwidth_d": 9.5,
+        "k": 13,
+        "mid_bjd_tdb": 2460566.327
+      },
+      {
+        "halfwidth_d": 9.9,
+        "k": 14,
+        "mid_bjd_tdb": 2460781.429
+      },
+      {
+        "halfwidth_d": 10.31,
+        "k": 15,
+        "mid_bjd_tdb": 2460996.531
+      },
+      {
+        "halfwidth_d": 10.74,
+        "k": 16,
+        "mid_bjd_tdb": 2461211.632
+      },
+      {
+        "halfwidth_d": 11.17,
+        "k": 17,
+        "mid_bjd_tdb": 2461426.734
+      }
+    ]
+  },
+  "conjunction_in_front_windows": [
+    {
+      "dr4_mid_bjd_tdb": 2451834.5086,
+      "dr4_mid_geo_utc": "2000-10-17T00:07Z",
+      "dr4_search_halfwidth_3sig_plus_0p6_d": 15.346,
+      "dr4_sigma_d": 4.915,
+      "k": -28
+    },
+    {
+      "dr4_mid_bjd_tdb": 2452049.6104,
+      "dr4_mid_geo_utc": "2001-05-20T02:37Z",
+      "dr4_search_halfwidth_3sig_plus_0p6_d": 14.821,
+      "dr4_sigma_d": 4.74,
+      "k": -27
+    },
+    {
+      "dr4_mid_bjd_tdb": 2452264.7123,
+      "dr4_mid_geo_utc": "2001-12-21T05:09Z",
+      "dr4_search_halfwidth_3sig_plus_0p6_d": 14.295,
+      "dr4_sigma_d": 4.565,
+      "k": -26
+    },
+    {
+      "dr4_mid_bjd_tdb": 2452479.8141,
+      "dr4_mid_geo_utc": "2002-07-24T07:23Z",
+      "dr4_search_halfwidth_3sig_plus_0p6_d": 13.769,
+      "dr4_sigma_d": 4.39,
+      "k": -25
+    },
+    {
+      "dr4_mid_bjd_tdb": 2452694.916,
+      "dr4_mid_geo_utc": "2003-02-24T10:05Z",
+      "dr4_search_halfwidth_3sig_plus_0p6_d": 13.244,
+      "dr4_sigma_d": 4.215,
+      "k": -24
+    },
+    {
+      "dr4_mid_bjd_tdb": 2452910.0178,
+      "dr4_mid_geo_utc": "2003-09-27T12:18Z",
+      "dr4_search_halfwidth_3sig_plus_0p6_d": 12.718,
+      "dr4_sigma_d": 4.039,
+      "k": -23
+    },
+    {
+      "dr4_mid_bjd_tdb": 2453125.1197,
+      "dr4_mid_geo_utc": "2004-04-29T14:53Z",
+      "dr4_search_halfwidth_3sig_plus_0p6_d": 12.192,
+      "dr4_sigma_d": 3.864,
+      "k": -22
+    },
+    {
+      "dr4_mid_bjd_tdb": 2453340.2215,
+      "dr4_mid_geo_utc": "2004-11-30T17:19Z",
+      "dr4_search_halfwidth_3sig_plus_0p6_d": 11.667,
+      "dr4_sigma_d": 3.689,
+      "k": -21
+    },
+    {
+      "dr3_mid_bjd_tdb": 2453568.0686,
+      "dr3_mid_geo_utc": "2005-07-16T13:30Z",
+      "dr3_search_halfwidth_d": 51.515,
+      "dr3_sigma_d": 16.972,
+      "dr4_mid_bjd_tdb": 2453555.3234,
+      "dr4_mid_geo_utc": "2005-07-03T19:38Z",
+      "dr4_search_halfwidth_3sig_plus_0p6_d": 11.142,
+      "dr4_sigma_d": 3.514,
+      "k": -20
+    },
+    {
+      "dr3_mid_bjd_tdb": 2453782.5332,
+      "dr3_mid_geo_utc": "2006-02-16T00:54Z",
+      "dr3_search_halfwidth_d": 48.97,
+      "dr3_sigma_d": 16.123,
+      "dr4_mid_bjd_tdb": 2453770.4253,
+      "dr4_mid_geo_utc": "2006-02-03T22:19Z",
+      "dr4_search_halfwidth_3sig_plus_0p6_d": 10.616,
+      "dr4_sigma_d": 3.339,
+      "k": -19
+    },
+    {
+      "dr3_mid_bjd_tdb": 2453996.9978,
+      "dr3_mid_geo_utc": "2006-09-18T11:48Z",
+      "dr3_search_halfwidth_d": 46.425,
+      "dr3_sigma_d": 15.275,
+      "dr4_mid_bjd_tdb": 2453985.5271,
+      "dr4_mid_geo_utc": "2006-09-07T00:30Z",
+      "dr4_search_halfwidth_3sig_plus_0p6_d": 10.091,
+      "dr4_sigma_d": 3.164,
+      "k": -18
+    },
+    {
+      "dr3_mid_bjd_tdb": 2454211.4624,
+      "dr3_mid_geo_utc": "2007-04-20T23:08Z",
+      "dr3_search_halfwidth_d": 43.879,
+      "dr3_sigma_d": 14.426,
+      "dr4_mid_bjd_tdb": 2454200.629,
+      "dr4_mid_geo_utc": "2007-04-10T03:09Z",
+      "dr4_search_halfwidth_3sig_plus_0p6_d": 9.566,
+      "dr4_sigma_d": 2.989,
+      "k": -17
+    },
+    {
+      "dr3_mid_bjd_tdb": 2454425.927,
+      "dr3_mid_geo_utc": "2007-11-21T10:14Z",
+      "dr3_search_halfwidth_d": 41.334,
+      "dr3_sigma_d": 13.578,
+      "dr4_mid_bjd_tdb": 2454415.7308,
+      "dr4_mid_geo_utc": "2007-11-11T05:30Z",
+      "dr4_search_halfwidth_3sig_plus_0p6_d": 9.041,
+      "dr4_sigma_d": 2.814,
+      "k": -16
+    },
+    {
+      "dr3_mid_bjd_tdb": 2454640.3916,
+      "dr3_mid_geo_utc": "2008-06-22T21:17Z",
+      "dr3_search_halfwidth_d": 38.789,
+      "dr3_sigma_d": 12.73,
+      "dr4_mid_bjd_tdb": 2454630.8327,
+      "dr4_mid_geo_utc": "2008-06-13T07:54Z",
+      "dr4_search_halfwidth_3sig_plus_0p6_d": 8.516,
+      "dr4_sigma_d": 2.639,
+      "k": -15
+    },
+    {
+      "dr3_mid_bjd_tdb": 2454854.8562,
+      "dr3_mid_geo_utc": "2009-01-23T08:39Z",
+      "dr3_search_halfwidth_d": 36.243,
+      "dr3_sigma_d": 11.881,
+      "dr4_mid_bjd_tdb": 2454845.9345,
+      "dr4_mid_geo_utc": "2009-01-14T10:31Z",
+      "dr4_search_halfwidth_3sig_plus_0p6_d": 7.992,
+      "dr4_sigma_d": 2.464,
+      "k": -14
+    },
+    {
+      "dr3_mid_bjd_tdb": 2455069.3208,
+      "dr3_mid_geo_utc": "2009-08-25T19:32Z",
+      "dr3_search_halfwidth_d": 33.698,
+      "dr3_sigma_d": 11.033,
+      "dr4_mid_bjd_tdb": 2455061.0364,
+      "dr4_mid_geo_utc": "2009-08-17T12:43Z",
+      "dr4_search_halfwidth_3sig_plus_0p6_d": 7.467,
+      "dr4_sigma_d": 2.289,
+      "k": -13
+    },
+    {
+      "dr3_mid_bjd_tdb": 2455283.7854,
+      "dr3_mid_geo_utc": "2010-03-28T06:55Z",
+      "dr3_search_halfwidth_d": 31.153,
+      "dr3_sigma_d": 10.184,
+      "dr4_mid_bjd_tdb": 2455276.1382,
+      "dr4_mid_geo_utc": "2010-03-20T15:24Z",
+      "dr4_search_halfwidth_3sig_plus_0p6_d": 6.943,
+      "dr4_sigma_d": 2.114,
+      "k": -12
+    },
+    {
+      "dr3_mid_bjd_tdb": 2455498.25,
+      "dr3_mid_geo_utc": "2010-10-28T17:56Z",
+      "dr3_search_halfwidth_d": 28.608,
+      "dr3_sigma_d": 9.336,
+      "dr4_mid_bjd_tdb": 2455491.2401,
+      "dr4_mid_geo_utc": "2010-10-21T17:41Z",
+      "dr4_search_halfwidth_3sig_plus_0p6_d": 6.419,
+      "dr4_sigma_d": 1.94,
+      "k": -11
+    },
+    {
+      "dr3_mid_bjd_tdb": 2455712.7146,
+      "dr3_mid_geo_utc": "2011-05-31T05:05Z",
+      "dr3_search_halfwidth_d": 26.063,
+      "dr3_sigma_d": 8.488,
+      "dr4_mid_bjd_tdb": 2455706.3419,
+      "dr4_mid_geo_utc": "2011-05-24T20:10Z",
+      "dr4_search_halfwidth_3sig_plus_0p6_d": 5.896,
+      "dr4_sigma_d": 1.765,
+      "k": -10
+    },
+    {
+      "dr3_mid_bjd_tdb": 2455927.1791,
+      "dr3_mid_geo_utc": "2011-12-31T16:22Z",
+      "dr3_search_halfwidth_d": 23.518,
+      "dr3_sigma_d": 7.639,
+      "dr4_mid_bjd_tdb": 2455921.4438,
+      "dr4_mid_geo_utc": "2011-12-25T22:43Z",
+      "dr4_search_halfwidth_3sig_plus_0p6_d": 5.374,
+      "dr4_sigma_d": 1.591,
+      "k": -9
+    },
+    {
+      "dr3_mid_bjd_tdb": 2456141.6437,
+      "dr3_mid_geo_utc": "2012-08-02T03:17Z",
+      "dr3_search_halfwidth_d": 20.974,
+      "dr3_sigma_d": 6.791,
+      "dr4_mid_bjd_tdb": 2456136.5457,
+      "dr4_mid_geo_utc": "2012-07-28T00:56Z",
+      "dr4_search_halfwidth_3sig_plus_0p6_d": 4.852,
+      "dr4_sigma_d": 1.417,
+      "k": -8
+    },
+    {
+      "dr3_mid_bjd_tdb": 2456356.1083,
+      "dr3_mid_geo_utc": "2013-03-04T14:42Z",
+      "dr3_search_halfwidth_d": 18.429,
+      "dr3_sigma_d": 5.943,
+      "dr4_mid_bjd_tdb": 2456351.6475,
+      "dr4_mid_geo_utc": "2013-02-28T03:39Z",
+      "dr4_search_halfwidth_3sig_plus_0p6_d": 4.332,
+      "dr4_sigma_d": 1.244,
+      "k": -7
+    },
+    {
+      "dr3_mid_bjd_tdb": 2456570.5729,
+      "dr3_mid_geo_utc": "2013-10-05T01:38Z",
+      "dr3_search_halfwidth_d": 15.885,
+      "dr3_sigma_d": 5.095,
+      "dr4_mid_bjd_tdb": 2456566.7494,
+      "dr4_mid_geo_utc": "2013-10-01T05:52Z",
+      "dr4_search_halfwidth_3sig_plus_0p6_d": 3.814,
+      "dr4_sigma_d": 1.071,
+      "k": -6
+    },
+    {
+      "dr3_mid_bjd_tdb": 2456785.0375,
+      "dr3_mid_geo_utc": "2014-05-07T12:54Z",
+      "dr3_search_halfwidth_d": 13.342,
+      "dr3_sigma_d": 4.247,
+      "dr4_mid_bjd_tdb": 2456781.8512,
+      "dr4_mid_geo_utc": "2014-05-04T08:26Z",
+      "dr4_search_halfwidth_3sig_plus_0p6_d": 3.299,
+      "dr4_sigma_d": 0.9,
+      "k": -5
+    },
+    {
+      "dr3_mid_bjd_tdb": 2456999.5021,
+      "dr3_mid_geo_utc": "2014-12-08T00:04Z",
+      "dr3_search_halfwidth_d": 10.8,
+      "dr3_sigma_d": 3.4,
+      "dr4_mid_bjd_tdb": 2456996.9531,
+      "dr4_mid_geo_utc": "2014-12-05T10:53Z",
+      "dr4_search_halfwidth_3sig_plus_0p6_d": 2.789,
+      "dr4_sigma_d": 0.73,
+      "k": -4
+    },
+    {
+      "dr3_mid_bjd_tdb": 2457213.9667,
+      "dr3_mid_geo_utc": "2015-07-10T11:04Z",
+      "dr3_search_halfwidth_d": 8.26,
+      "dr3_sigma_d": 2.553,
+      "dr4_mid_bjd_tdb": 2457212.0549,
+      "dr4_mid_geo_utc": "2015-07-08T13:11Z",
+      "dr4_search_halfwidth_3sig_plus_0p6_d": 2.289,
+      "dr4_sigma_d": 0.563,
+      "k": -3
+    },
+    {
+      "dr3_mid_bjd_tdb": 2457428.4313,
+      "dr3_mid_geo_utc": "2016-02-09T22:27Z",
+      "dr3_search_halfwidth_d": 5.726,
+      "dr3_sigma_d": 1.709,
+      "dr4_mid_bjd_tdb": 2457427.1568,
+      "dr4_mid_geo_utc": "2016-02-08T15:52Z",
+      "dr4_search_halfwidth_3sig_plus_0p6_d": 1.811,
+      "dr4_sigma_d": 0.404,
+      "k": -2
+    },
+    {
+      "dr3_mid_bjd_tdb": 2457642.8959,
+      "dr3_mid_geo_utc": "2016-09-11T09:21Z",
+      "dr3_search_halfwidth_d": 3.215,
+      "dr3_sigma_d": 0.872,
+      "dr4_mid_bjd_tdb": 2457642.2586,
+      "dr4_mid_geo_utc": "2016-09-10T18:03Z",
+      "dr4_search_halfwidth_3sig_plus_0p6_d": 1.398,
+      "dr4_sigma_d": 0.266,
+      "k": -1
+    },
+    {
+      "dr3_mid_bjd_tdb": 2458071.8251,
+      "dr3_mid_geo_utc": "2017-11-14T07:46Z",
+      "dr3_search_halfwidth_d": 3.215,
+      "dr3_sigma_d": 0.872,
+      "dr4_mid_bjd_tdb": 2458072.4624,
+      "dr4_mid_geo_utc": "2017-11-14T23:04Z",
+      "dr4_search_halfwidth_3sig_plus_0p6_d": 1.398,
+      "dr4_sigma_d": 0.266,
+      "k": 1
+    },
+    {
+      "dr3_mid_bjd_tdb": 2458286.2897,
+      "dr3_mid_geo_utc": "2018-06-16T18:51Z",
+      "dr3_search_halfwidth_d": 5.726,
+      "dr3_sigma_d": 1.709,
+      "dr4_mid_bjd_tdb": 2458287.5642,
+      "dr4_mid_geo_utc": "2018-06-18T01:26Z",
+      "dr4_search_halfwidth_3sig_plus_0p6_d": 1.811,
+      "dr4_sigma_d": 0.404,
+      "k": 2
+    },
+    {
+      "dr3_mid_bjd_tdb": 2458500.7543,
+      "dr3_mid_geo_utc": "2019-01-17T06:12Z",
+      "dr3_search_halfwidth_d": 8.26,
+      "dr3_sigma_d": 2.553,
+      "dr4_mid_bjd_tdb": 2458502.6661,
+      "dr4_mid_geo_utc": "2019-01-19T04:05Z",
+      "dr4_search_halfwidth_3sig_plus_0p6_d": 2.289,
+      "dr4_sigma_d": 0.563,
+      "k": 3
+    },
+    {
+      "dr3_mid_bjd_tdb": 2458715.2189,
+      "dr3_mid_geo_utc": "2019-08-19T17:05Z",
+      "dr3_search_halfwidth_d": 10.8,
+      "dr3_sigma_d": 3.4,
+      "dr4_mid_bjd_tdb": 2458717.7679,
+      "dr4_mid_geo_utc": "2019-08-22T06:16Z",
+      "dr4_search_halfwidth_3sig_plus_0p6_d": 2.789,
+      "dr4_sigma_d": 0.73,
+      "k": 4
+    },
+    {
+      "dr3_mid_bjd_tdb": 2458929.6835,
+      "dr3_mid_geo_utc": "2020-03-21T04:29Z",
+      "dr3_search_halfwidth_d": 13.342,
+      "dr3_sigma_d": 4.247,
+      "dr4_mid_bjd_tdb": 2458932.8698,
+      "dr4_mid_geo_utc": "2020-03-24T08:57Z",
+      "dr4_search_halfwidth_3sig_plus_0p6_d": 3.299,
+      "dr4_sigma_d": 0.9,
+      "k": 5
+    },
+    {
+      "dr3_mid_bjd_tdb": 2459144.1481,
+      "dr3_mid_geo_utc": "2020-10-21T15:28Z",
+      "dr3_search_halfwidth_d": 15.885,
+      "dr3_sigma_d": 5.095,
+      "dr4_mid_bjd_tdb": 2459147.9716,
+      "dr4_mid_geo_utc": "2020-10-25T11:14Z",
+      "dr4_search_halfwidth_3sig_plus_0p6_d": 3.814,
+      "dr4_sigma_d": 1.071,
+      "k": 6
+    },
+    {
+      "dr3_mid_bjd_tdb": 2459358.6127,
+      "dr3_mid_geo_utc": "2021-05-24T02:39Z",
+      "dr3_search_halfwidth_d": 18.429,
+      "dr3_sigma_d": 5.943,
+      "dr4_mid_bjd_tdb": 2459363.0735,
+      "dr4_mid_geo_utc": "2021-05-28T13:42Z",
+      "dr4_search_halfwidth_3sig_plus_0p6_d": 4.332,
+      "dr4_sigma_d": 1.244,
+      "k": 7
+    },
+    {
+      "dr3_mid_bjd_tdb": 2459573.0773,
+      "dr3_mid_geo_utc": "2021-12-24T13:55Z",
+      "dr3_search_halfwidth_d": 20.974,
+      "dr3_sigma_d": 6.791,
+      "dr4_mid_bjd_tdb": 2459578.1753,
+      "dr4_mid_geo_utc": "2021-12-29T16:16Z",
+      "dr4_search_halfwidth_3sig_plus_0p6_d": 4.852,
+      "dr4_sigma_d": 1.417,
+      "k": 8
+    },
+    {
+      "dr3_mid_bjd_tdb": 2459787.5418,
+      "dr3_mid_geo_utc": "2022-07-27T00:51Z",
+      "dr3_search_halfwidth_d": 23.518,
+      "dr3_sigma_d": 7.639,
+      "dr4_mid_bjd_tdb": 2459793.2772,
+      "dr4_mid_geo_utc": "2022-08-01T18:30Z",
+      "dr4_search_halfwidth_3sig_plus_0p6_d": 5.374,
+      "dr4_sigma_d": 1.591,
+      "k": 9
+    },
+    {
+      "dr3_mid_bjd_tdb": 2460002.0064,
+      "dr3_mid_geo_utc": "2023-02-26T12:16Z",
+      "dr3_search_halfwidth_d": 26.063,
+      "dr3_sigma_d": 8.488,
+      "dr4_mid_bjd_tdb": 2460008.379,
+      "dr4_mid_geo_utc": "2023-03-04T21:12Z",
+      "dr4_search_halfwidth_3sig_plus_0p6_d": 5.896,
+      "dr4_sigma_d": 1.765,
+      "k": 10
+    },
+    {
+      "dr3_mid_bjd_tdb": 2460216.471,
+      "dr3_mid_geo_utc": "2023-09-28T23:10Z",
+      "dr3_search_halfwidth_d": 28.608,
+      "dr3_sigma_d": 9.336,
+      "dr4_mid_bjd_tdb": 2460223.4809,
+      "dr4_mid_geo_utc": "2023-10-05T23:25Z",
+      "dr4_search_halfwidth_3sig_plus_0p6_d": 6.419,
+      "dr4_sigma_d": 1.94,
+      "k": 11
+    },
+    {
+      "dr3_mid_bjd_tdb": 2460430.9356,
+      "dr3_mid_geo_utc": "2024-04-30T10:28Z",
+      "dr3_search_halfwidth_d": 31.153,
+      "dr3_sigma_d": 10.184,
+      "dr4_mid_bjd_tdb": 2460438.5828,
+      "dr4_mid_geo_utc": "2024-05-08T01:59Z",
+      "dr4_search_halfwidth_3sig_plus_0p6_d": 6.943,
+      "dr4_sigma_d": 2.114,
+      "k": 12
+    },
+    {
+      "dr3_mid_bjd_tdb": 2460645.4002,
+      "dr3_mid_geo_utc": "2024-11-30T21:37Z",
+      "dr3_search_halfwidth_d": 33.698,
+      "dr3_sigma_d": 11.033,
+      "dr4_mid_bjd_tdb": 2460653.6846,
+      "dr4_mid_geo_utc": "2024-12-09T04:27Z",
+      "dr4_search_halfwidth_3sig_plus_0p6_d": 7.467,
+      "dr4_sigma_d": 2.289,
+      "k": 13
+    },
+    {
+      "dr3_mid_bjd_tdb": 2460859.8648,
+      "dr3_mid_geo_utc": "2025-07-03T08:38Z",
+      "dr3_search_halfwidth_d": 36.243,
+      "dr3_sigma_d": 11.881,
+      "dr4_mid_bjd_tdb": 2460868.7865,
+      "dr4_mid_geo_utc": "2025-07-12T06:44Z",
+      "dr4_search_halfwidth_3sig_plus_0p6_d": 7.992,
+      "dr4_sigma_d": 2.464,
+      "k": 14
+    },
+    {
+      "dr3_mid_bjd_tdb": 2461074.3294,
+      "dr3_mid_geo_utc": "2026-02-02T20:01Z",
+      "dr3_search_halfwidth_d": 38.789,
+      "dr3_sigma_d": 12.73,
+      "dr4_mid_bjd_tdb": 2461083.8883,
+      "dr4_mid_geo_utc": "2026-02-12T09:26Z",
+      "dr4_search_halfwidth_3sig_plus_0p6_d": 8.516,
+      "dr4_sigma_d": 2.639,
+      "k": 15
+    },
+    {
+      "dr3_mid_bjd_tdb": 2461288.794,
+      "dr3_mid_geo_utc": "2026-09-05T06:54Z",
+      "dr3_search_halfwidth_d": 41.334,
+      "dr3_sigma_d": 13.578,
+      "dr4_mid_bjd_tdb": 2461298.9902,
+      "dr4_mid_geo_utc": "2026-09-15T11:37Z",
+      "dr4_search_halfwidth_3sig_plus_0p6_d": 9.041,
+      "dr4_sigma_d": 2.814,
+      "k": 16
+    },
+    {
+      "dr3_mid_bjd_tdb": 2461503.2586,
+      "dr3_mid_geo_utc": "2027-04-07T18:16Z",
+      "dr3_search_halfwidth_d": 43.879,
+      "dr3_sigma_d": 14.426,
+      "dr4_mid_bjd_tdb": 2461514.092,
+      "dr4_mid_geo_utc": "2027-04-18T14:15Z",
+      "dr4_search_halfwidth_3sig_plus_0p6_d": 9.566,
+      "dr4_sigma_d": 2.989,
+      "k": 17
+    }
+  ],
+  "decision": {
+    "branch1": ">=1 candidate visit in a DR4 window AND S_max>=50 AND S_max above all 40 null values AND no more than one in-window visit further than 5 sigma from the best model. Then joint fit with rank-normalised R-hat<1.01 and bulk and tail ESS>=400, and a separate V2 prediction.",
+    "branch2": "no candidate visit AND S_max<16: report ln BF and the P posterior under A",
+    "branch3": "anything else: report as mixed"
+  },
+  "disclosures": [
+    "Gaia DR4 nss_two_body_orbit row was read before freezing; it defines the primary windows. Gaia DR4 vari_eclipsing_binary was NOT queried.",
+    "In-window observation TIMES, camera names and quality bits were read to compute completeness. In-window magnitudes were not read, printed or plotted. Raw files were downloaded in full to disk before the freeze.",
+    "Thresholds and per-camera scatter were tuned only on epochs outside all DR3 3-sigma, DR4 3-sigma and conjunction-behind windows (1099 ASAS-SN visits).",
+    "Known before freezing: TESS S1,S28,S68,S92,S95 flat; Gaia DR3 epoch photometry with the 2017-04-14 pair. DR4 epoch photometry was downloaded; only its transit times were read.",
+    "DR4 orbit alone places the companion-in-front conjunction 0.248 d before the first 2017 in-eclipse point. This was seen before the freeze and is reported as a consistency fact, not a blind test.",
+    "Sky Patrol v2 retired 2026-12-01; Sky Patrol v3 public API used. Sky Patrol v1 (OSU) needs a reCAPTCHA and was not used."
+  ],
+  "ephemeris": {
+    "DR3": {
+      "P_d_tdb": 214.4645943109737,
+      "sigma_d": 0.84852993
+    },
+    "DR4": {
+      "P_d_tdb": 215.1018548032687,
+      "sigma_d": 0.17540784,
+      "source": "gaiadr4.nss_two_body_orbit AstroSpectroSB1"
+    }
+  },
+  "false_positive_calibration": {
+    "also": "0 candidates at thresholds 0.03,0.05,0.07,0.10,0.15 mag",
+    "candidates": 0,
+    "fp_rate_upper95": 0.00272,
+    "open_visits": 1099
+  },
+  "frozen_code_sha256": {
+    "core.py": "754eaca9c2cec8361e9b5594722d401c40a3be9f33410df14175a624d9e84088",
+    "det.py": "f6f185c5c44ba7e2252a16cab58c46c6aa833ac70d269e6c2f91be3614432198",
+    "tmpl.py": "6eaaf1ef731cccb39b4545f186b039c9163d216f254e242a339b8b98e8ec260a",
+    "unblind.py": "7832bc9574167558e5d679f1b899400c2efc37e14b3bd83818d495785b749f6c"
+  },
+  "frozen_input_sha256": {
+    "asas3.dat": "5f7e42853007eda7f310c1f87dfb08b3cca156555b019b87c76fa88509114bbe",
+    "dr4_EPOCH_PHOTOMETRY": "995bde3dcd47dd4403017c423375e22d3a3b0cb2c337897412596e08bb048ca2",
+    "neowise.tbl": "5b7f08ffe147130d0381733ea6037cdf17c7e478069f2d88167180e3dc28ccc0",
+    "swasp.csv": "e297ab2e61b32f767215787d98b0e4b30b91019890706e54279eae4ab61f7c92",
+    "v3/comp_162678286.csv": "68c38acb4499c8afe59bfb186a5ed81eaa42541011e0418371c5a72c507158ca",
+    "v3/comp_162678519.csv": "efd9d5f17454c927d9d301f52fd3097f75613e66d9e5a0682308b7054151a747",
+    "v3/comp_162678526.csv": "f52206dead56417f3648aed1d46eec625cc6fa854d08ba3e1216876a21f22f1a",
+    "v3/comp_162678678.csv": "a67ed3a8ae88a04604e6cb9a4d601633a5e734dafe88c2eadc9463d55a09cd78",
+    "v3/comp_162678695.csv": "d9c8e28048f8f342054671e5c5c1f8a2c4898e31de63ff7b61754283b24cc94d",
+    "v3/target_gaia.json": "8aea4ddaeddfadacc3f7c00ff429f42e3e71f731fb85e433de829c888d829c73",
+    "v3/target_lc.csv": "bc0f1187a6afed288742cbdf60d6199043234004db429db73019bdb33cd6a86d",
+    "v3/tess_all.csv": "99cea9eb79dba0104f8024480f23f11e7ea6de56d8bd450647a8702bfe2f301a"
+  },
+  "frozen_utc": "2026-12-22T08:06:52Z",
+  "injection_completeness": {
+    "asassn_dr4_prior": {
+      "11": 0.289,
+      "12": 0.319,
+      "13": 0.32,
+      "14": 0.218,
+      "16": 0.288,
+      "2": 0.668,
+      "4": 0.695,
+      "6": 0.022,
+      "7": 0.187,
+      "8": 0.004,
+      "9": 0.596
+    },
+    "draws": 4000,
+    "p_no_window_detects_given_A_dr3": 0.0527,
+    "p_no_window_detects_given_A_dr4": 0.0493,
+    "rehearsal": "two phase-shifted open-data injections recovered, two nulls gave ln BF -5.9 and -10.1"
+  },
+  "joint_statistic": "S = sum over in-window visits of (D^2-(D-m)^2)/s^2, s=max(0.012,1.3 sigma_cam) (plus 0.012 in quadrature when n=1), maximised over 21 limb-darkened transit templates (b 0,0.3,0.6; T14 18-30 h; radius ratio and phase solved from the Gaia 2017 pair) and P in DR4 +/-4 sigma; null from 40 phase shifts on data outside DR4 windows",
+  "no_posthoc_tuning": true,
+  "photometry": {
+    "asassn": "Sky Patrol v3 reduced, default aperture, g and V; drop quality & 0x617, undetected, err>=0.3",
+    "baseline": "same-camera running median, +/-45 d, at least 8 exposures, excluding own +/-0.5 d and all DR4 windows",
+    "differential": "target residual minus median residual of comparison stars in the same image",
+    "ensemble": [
+      "162678286",
+      "162678519",
+      "162678526",
+      "162678678",
+      "162678695"
+    ],
+    "visit": "same camera, gaps <=0.05 d"
+  },
+  "priority_status": "Priority is unassessed",
+  "private_hold": true,
+  "release": "gaia-tess-compact-triples-pamsr",
+  "schema": "tic206461624_archival_recovery_prereg_v1",
+  "sealed_prior_prediction_sha256": "5180e16ba064a414151a2b9b6f6aa6cf37214b7391c4941946103700b5199ffe (untouched)",
+  "sigma_camera_open_data": {
+    "V/ba": 0.0069,
+    "V/be": 0.009,
+    "g/bA": 0.0068,
+    "g/bE": 0.0093,
+    "g/bi": 0.0102,
+    "g/bm": 0.0121,
+    "g/bq": 0.0126
+  },
+  "single_exposure_rule": "n=1 visit with D>=0.15, >=8 sigma, |ensemble|<=0.05 counts as supporting only",
+  "target": {
+    "dec": -23.589569,
+    "gaia": "6818802263675415680",
+    "ra": 330.878079,
+    "tic": 206461624
+  },
+  "time_protocol": {
+    "asas3_swasp": "HJD_UTC + (TT-UTC) + solar-system-barycentre Sun offset",
+    "asassn_v3": "bjd column is BJD_TDB at mid-exposure; used as given",
+    "canonical": "BJD_TDB",
+    "check": "Roemer reproduces the audit table within 2.4 s at three epochs; TCB-TDB within 0.01 s",
+    "error_budget_s": 10,
+    "gaia": "BJD_TCB -> TDB by IAU 2006 B3 (L_B 1.550519768e-8, JD0 2443144.5003725)",
+    "neowise": "MJD_UTC geocentric + (TT-UTC) + Earth Roemer",
+    "tess": "BJD_TDB; Sky Patrol product; QLP S14/S15/S80/S83/S85/S99-S105 times not used"
+  },
+  "window_rule": "Primary: DR4 window, 3*hypot(k*sigma_P, sigma_mid)+0.6 d. Secondary: DR3 windows named in the ticket. The scan reports every candidate at any epoch."
+}
