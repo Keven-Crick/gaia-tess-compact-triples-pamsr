@@ -2,9 +2,9 @@ cff-version: 1.2.0
 message: "If you use this paper, code or data, please cite it as below, together with the Gaia DR3 and TESS data releases and the prior work credited in the paper."
 type: software
 title: "Real-Sky ESA Gaia DR3 and NASA TESS Disambiguation of Unstudied Compact Hierarchical Triples with Minimum-Epoch Adaptive Follow-Up Scheduling"
-version: "1.0.0"
-doi: "10.5281/zenodo.25496927"
-date-released: "2026-12-21"
+version: "1.0.1"
+doi: "10.5281/zenodo.25516261"
+date-released: "2026-12-22"
 license: Apache-2.0
 repository-code: "https://github.com/Keven-Crick/gaia-tess-compact-triples-pamsr"
 authors:
@@ -15,8 +15,11 @@ authors:
     affiliation: "Independent Researcher"
 identifiers:
   - type: doi
+    value: "10.5281/zenodo.25516261"
+    description: "Version DOI (1.0.1)"
+  - type: doi
     value: "10.5281/zenodo.25496927"
-    description: "Version DOI (1.0.0)"
+    description: "Version DOI (1.0.0, superseded by 1.0.1)"
   - type: doi
     value: "10.5281/zenodo.25496926"
     description: "Concept DOI (all versions)"

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Copyright (c) 2026 Keven Crick - SPDX-License-Identifier: Apache-2.0
 """
-Gaia DR3 / TESS compact hierarchical triple photometry analysis (v1.0.0):
+Gaia DR3 / TESS compact hierarchical triple photometry analysis (v1.0.1):
 Standalone pure-stdlib Python 3 dual-ISA real-sky MAST TESS photometric
 disambiguation, archival ESA Gaia DR3 epoch-photometry alias & egress proofs,
 direct eclipse duration-ratio (D_2/D_1) e*sin(omega) & joint 2D eccentricity
@@ -9,6 +9,12 @@ constraints, uniform 21"/42"/63" TESS+Gaia blend/crowding audit, eclipse
 timing variation (ETV), pre-registered TIC 206461624 prediction verification,
 and exact 112-bit dyadic spectroscopic q_out package for Gaia DR3 compact
 hierarchical triples.
+
+r6 adds a header-independent Roemer-drift audit of every FITS time column. Public
+MIT QLP light curves from Sector 99 orbit 2 through at least Sector 104 carry a
+missing or frozen barycentric correction although their headers claim
+TIMESYS='TDB' and TIMEREF='SOLARSYSTEM'. Any file that fails the audit is excluded
+before analysis; in the pinned tarball that is the S104 file of TIC 331133895.
 
 Runnable strictly under `python3 -B -u -E -s -S` (zero third-party imports).
 """
@@ -45,6 +51,18 @@ GAIA_EPOCH_PHOT_BJD_OFFSET = 2455197.5
 TESS_BTJD_OFFSET = 2457000.0
 GAIA_DR3_EPOCH_BTJD = GAIA_DR3_EPOCH_BJD - TESS_BTJD_OFFSET  # 388.5
 PREREGISTERED_UTC = "2026-12-21T11:30:00Z"
+
+# Roemer-drift audit: light time for 1 AU, and per-segment limits in minutes.
+AU_LIGHT_TIME_S = 499.004784
+NOMINAL_CADENCES_S = (20.0, 120.0, 200.0, 600.0, 1800.0)
+ROEMER_RESIDUAL_TOL_MIN = 0.10
+# A segment can expose a frozen correction only if the expected drift exceeds the tolerance.
+ROEMER_MIN_EXPECTED_DRIFT_MIN = 0.12
+ROEMER_SEGMENT_GAP_D = 0.5
+ROEMER_MIN_ROWS = 50
+
+EXPECTED_N_FITS = 20
+EXPECTED_ROEMER_EXCLUSIONS = ("hlsp_qlp_tess_ffi_s0104-0000000331133895_tess_v01_llc.fits",)
 
 
 def bjd_to_iso_utc(bjd):
@@ -990,6 +1008,25 @@ def read_tess_fits_bytes(filename, raw_bytes):
             cys.append(cyv)
         return ts, fs, fes, cxs, cys
 
+    # Timing audit input: every row with a finite TIME, whatever its quality flag or flux.
+    cad_i = col_idx.get("CADENCENO")
+    audit_times, audit_cads = [], []
+    for row in row_struct.iter_unpack(tbl_bytes):
+        tv = row[t_i]
+        if not isfinite(tv):
+            continue
+        if tv > 2400000.0:
+            tv = tv - TESS_BTJD_OFFSET
+        elif bjdrefi != TESS_BTJD_OFFSET:
+            tv = tv + (bjdrefi - TESS_BTJD_OFFSET)
+        if tv <= 1000.0:
+            continue
+        audit_times.append(tv)
+        if cad_i is not None:
+            audit_cads.append(int(row[cad_i]))
+    ra_str = hdu0.get("RA_OBJ") or hdu1.get("RA_OBJ")
+    dec_str = hdu0.get("DEC_OBJ") or hdu1.get("DEC_OBJ")
+
     f_name, f_i = f_cands[0]
     ts, fs, fes, cxs, cys = extract_rows(f_i, strict_quality=True)
     quality_mode = "strict_q0"
@@ -1067,6 +1104,190 @@ def read_tess_fits_bytes(filename, raw_bytes):
         "flux": fs_q,
         "cx": cxs_q,
         "cy": cys_q,
+        "_timing_audit_input": {
+            "times": audit_times,
+            "cadencenos": audit_cads if cad_i is not None else None,
+            "ra_deg": float(ra_str) if ra_str else None,
+            "dec_deg": float(dec_str) if dec_str else None,
+            "timesys": hdu1.get("TIMESYS") or hdu0.get("TIMESYS"),
+            "timeref": hdu1.get("TIMEREF") or hdu0.get("TIMEREF"),
+        },
+    }
+
+
+def earth_roemer_delay_min(btjd, ra_deg, dec_deg):
+    """Earth Roemer delay toward (ra, dec) in minutes from a low-precision solar position (drift good to ~0.01 min per orbit)."""
+    d = btjd + TESS_BTJD_OFFSET - 2451545.0
+    g = math.radians(357.529 + 0.98560028 * d)
+    lon = math.radians(280.459 + 0.98564736 * d + 1.915 * math.sin(g) + 0.020 * math.sin(2.0 * g))
+    r_au = 1.00014 - 0.01671 * math.cos(g)
+    eps = math.radians(23.4393)
+    x = -r_au * math.cos(lon)
+    y = -r_au * math.sin(lon) * math.cos(eps)
+    z = -r_au * math.sin(lon) * math.sin(eps)
+    a = math.radians(ra_deg)
+    b = math.radians(dec_deg)
+    proj = x * math.cos(b) * math.cos(a) + y * math.cos(b) * math.sin(a) + z * math.sin(b)
+    return AU_LIGHT_TIME_S * proj / 60.0
+
+
+def _central_range(vals):
+    """Range after dropping the lowest and highest 1% of values, so isolated bad rows cannot decide the audit."""
+    s = sorted(vals)
+    k = (len(s) - 1) // 100
+    return s[len(s) - 1 - k] - s[k]
+
+
+def audit_qlp_roemer_drift(filename, product, sector, times, cadencenos, ra_deg, dec_deg, timesys=None, timeref=None):
+    """
+    Header-independent barycentric check of one light curve.
+
+    The spacecraft clock ticks uniformly, so within one orbit TIME - CADENCENO * cadence must drift
+    exactly like the Earth's Roemer delay toward the target. A constant difference means the
+    barycentric correction is missing or frozen. Fails closed: a file passes only if every segment
+    matches the Roemer model and at least one segment has enough expected drift to expose a fault.
+
+    Products without a CADENCENO column (eleanor-lite, TGLC) get cadence counts rebuilt from the TIME
+    grid. That is safe at cadences of 600 s or more, where the drift is far below half a cadence.
+    """
+    row = {
+        "filename": filename,
+        "product": product,
+        "sector": sector,
+        "header_timesys": timesys,
+        "header_timeref": timeref,
+        "ra_deg": round(ra_deg, 6) if ra_deg is not None else None,
+        "dec_deg": round(dec_deg, 6) if dec_deg is not None else None,
+        "n_rows": len(times),
+        "cadence_count_source": "CADENCENO" if cadencenos is not None else "rebuilt_from_TIME_grid",
+        "cadence_s": None,
+        "segments": [],
+        "n_discriminating_segments": 0,
+        "offset_minus_roemer_min": None,
+        "median_expected_roemer_min": None,
+        "offset_minus_clean_group_min": None,
+        "pass": False,
+        "fault_kind": None,
+        "reason": "",
+    }
+
+    def fail(kind, reason):
+        row["fault_kind"] = kind
+        row["reason"] = reason
+        return row
+
+    if len(times) < ROEMER_MIN_ROWS or ra_deg is None or dec_deg is None:
+        return fail("UNAUDITABLE", "too few timed rows or no RA_OBJ/DEC_OBJ")
+
+    if cadencenos is not None:
+        pts = sorted(zip(times, cadencenos))
+        steps = [(b[0] - a[0]) * 86400.0 / (b[1] - a[1]) for a, b in zip(pts, pts[1:]) if b[1] > a[1]]
+    else:
+        pts = [(t, None) for t in sorted(times)]
+        steps = [(b[0] - a[0]) * 86400.0 for a, b in zip(pts, pts[1:]) if 0.0 < b[0] - a[0] < 0.1]
+    if not steps:
+        return fail("UNAUDITABLE", "no usable cadence steps")
+    step = _median(steps)
+    cad = min(NOMINAL_CADENCES_S, key=lambda c: abs(c - step))
+    if abs(step - cad) > 0.01 * cad:
+        return fail("UNAUDITABLE", f"median cadence step {step:.2f} s is not a nominal TESS cadence")
+    if cadencenos is None and cad < 600.0:
+        return fail("UNAUDITABLE", "no CADENCENO column and cadence below 600 s")
+    row["cadence_s"] = cad
+
+    segs = [[pts[0]]]
+    for a, b in zip(pts, pts[1:]):
+        if b[0] - a[0] > ROEMER_SEGMENT_GAP_D:
+            segs.append([])
+        segs[-1].append(b)
+
+    all_ok = True
+    all_flat = True
+    n_disc = 0
+    offsets, roemers = [], []
+    for seg in segs:
+        t0 = seg[0][0]
+        clock, model = [], []
+        for t, c in seg:
+            k = c if c is not None else math.floor((t - t0) * 86400.0 / cad + 0.5)
+            clock.append(t * 1440.0 - k * cad / 60.0)
+            model.append(earth_roemer_delay_min(t, ra_deg, dec_deg))
+        resid = [u - v for u, v in zip(clock, model)]
+        offsets.extend(resid)
+        roemers.extend(model)
+        obs_rng = _central_range(clock)
+        exp_rng = _central_range(model)
+        res_rng = _central_range(resid)
+        disc = exp_rng >= ROEMER_MIN_EXPECTED_DRIFT_MIN
+        ok = res_rng <= ROEMER_RESIDUAL_TOL_MIN
+        if disc:
+            n_disc += 1
+            if obs_rng > 0.25 * exp_rng:
+                all_flat = False
+        all_ok = all_ok and ok
+        row["segments"].append({
+            "t_start_btjd": round(t0, 5),
+            "t_end_btjd": round(seg[-1][0], 5),
+            "n_rows": len(seg),
+            "observed_end_minus_start_min": round(clock[-1] - clock[0], 4),
+            "expected_end_minus_start_min": round(model[-1] - model[0], 4),
+            "observed_drift_range_min": round(obs_rng, 4),
+            "expected_drift_range_min": round(exp_rng, 4),
+            "residual_range_min": round(res_rng, 4),
+            "discriminating": disc,
+            "matches_roemer": ok,
+        })
+    row["n_discriminating_segments"] = n_disc
+    row["median_expected_roemer_min"] = round(_median(roemers), 4)
+    if cadencenos is not None:
+        row["offset_minus_roemer_min"] = round(_median(offsets), 4)
+
+    if n_disc == 0:
+        return fail("NO_ROEMER_LEVERAGE", "expected Roemer drift is too small in every segment to test the time column")
+    if not all_ok:
+        worst = max(row["segments"], key=lambda s: s["residual_range_min"])
+        desc = (
+            f"segment {worst['t_start_btjd']:.3f}-{worst['t_end_btjd']:.3f}: TIME-CADENCENO*{cad:.0f}s drifts "
+            f"{worst['observed_drift_range_min']:.3f} min where the Roemer delay drifts "
+            f"{worst['expected_drift_range_min']:.3f} min"
+        )
+        if all_flat:
+            return fail("ROEMER_DRIFT_FROZEN_OR_MISSING", desc)
+        return fail("ROEMER_DRIFT_MISMATCH", desc)
+    row["pass"] = True
+    row["reason"] = "TIME follows the Earth Roemer delay in every segment"
+    return row
+
+
+def summarize_roemer_audit(rows):
+    """Compare each clock offset with clean files of the same product and cadence, label the fault, and total the audit."""
+    groups = {}
+    for r in rows:
+        if r["pass"] and r["offset_minus_roemer_min"] is not None:
+            groups.setdefault((r["product"], r["cadence_s"]), []).append(r["offset_minus_roemer_min"])
+    for r in rows:
+        ref = groups.get((r["product"], r["cadence_s"]), [])
+        if r["offset_minus_roemer_min"] is None or len(ref) < 3:
+            continue
+        diff = r["offset_minus_roemer_min"] - _median(ref)
+        r["offset_minus_clean_group_min"] = round(diff, 4)
+        if r["fault_kind"] == "ROEMER_DRIFT_FROZEN_OR_MISSING":
+            # With no correction at all the offset falls short by the Roemer delay itself.
+            absent = abs(diff + r["median_expected_roemer_min"]) <= 1.0
+            r["fault_kind"] = "BARYCENTRIC_CORRECTION_MISSING" if absent else "BARYCENTRIC_CORRECTION_FROZEN"
+            r["reason"] += f"; clock offset {diff:+.2f} min from clean {r['product']} {r['cadence_s']:.0f}s files"
+    excluded = sorted(r["filename"] for r in rows if not r["pass"])
+    return {
+        "applicable": True,
+        "tolerance_residual_range_min": ROEMER_RESIDUAL_TOL_MIN,
+        "min_expected_drift_range_min": ROEMER_MIN_EXPECTED_DRIFT_MIN,
+        "n_files": len(rows),
+        "n_pass": sum(1 for r in rows if r["pass"]),
+        "n_excluded": len(excluded),
+        "excluded_files": excluded,
+        "expected_excluded_files": list(EXPECTED_ROEMER_EXCLUSIONS),
+        "pass": bool(len(rows) == EXPECTED_N_FITS and excluded == sorted(EXPECTED_ROEMER_EXCLUSIONS)),
+        "files": rows,
     }
 
 
@@ -5237,13 +5458,32 @@ def _inject_eb_signal(noise_secs, period_d, t0_btjd, depth_pri, depth_sec=0.0, s
     return out
 
 
+def _nc5_frozen_roemer_control():
+    """Synthetic 200 s QLP-like curves with identical valid headers: a genuine Roemer-drifting twin and two faulty ones."""
+    ra, dec = 272.343828, -40.562125
+    cad_d = 200.0 / 86400.0
+    n_orbit = 5400  # 12.5 d
+    cads = list(range(n_orbit)) + list(range(n_orbit + 432, 2 * n_orbit + 432))  # 1 d gap between orbits
+    clock = [4165.0 + k * cad_d for k in cads]
+    frozen = earth_roemer_delay_min(clock[0], ra, dec) / 1440.0
+    variants = {
+        "genuine_roemer_twin": [t + earth_roemer_delay_min(t, ra, dec) / 1440.0 for t in clock],
+        "missing_correction": clock,
+        "frozen_offset": [t + frozen for t in clock],
+    }
+    return {
+        name: audit_qlp_roemer_drift(f"synthetic_{name}", "QLP", 104, ts, cads, ra, dec, "TDB", "SOLARSYSTEM")
+        for name, ts in variants.items()
+    }
+
+
 def run_mandatory_controls(
     tic206_prim_sectors, in_tess_path, in_tess_sha256,
     in_archival_path=None, in_archival_sha256=None, mode="full",
 ):
     """
-    Execute all 6 mandatory positive & negative controls (PC1, PC2, NC1, NC2, NC3, NC4).
-    All 6 MUST pass; main() fails closed with exit 1 on any failure.
+    Execute all 7 mandatory positive & negative controls (PC1, PC2, NC1, NC2, NC3, NC4, NC5).
+    All 7 MUST pass; main() fails closed with exit 1 on any failure.
     """
     noise_secs = _make_shifted_real_noise_sectors(tic206_prim_sectors)
     t_start = noise_secs[0]["times"][0]
@@ -5335,7 +5575,18 @@ def run_mandatory_controls(
             nc4_reason = f"SHA-256 pin mismatch rejected for archival control ({os.path.basename(__file__)})"
     nc4_pass = bool(nc4_rejected)
 
-    all_pass = bool(pc1_pass and pc2_pass and nc1_pass and nc2_pass and nc3_pass and nc4_pass)
+    # --- NC5: QLP-like curve with valid TDB headers but no Roemer drift is rejected; its genuine twin is accepted ---
+    nc5 = _nc5_frozen_roemer_control()
+    nc5_twin = nc5["genuine_roemer_twin"]
+    nc5_bad = [nc5["missing_correction"], nc5["frozen_offset"]]
+    nc5_pass = bool(
+        nc5_twin["pass"]
+        and all((not r["pass"]) and r["fault_kind"] == "ROEMER_DRIFT_FROZEN_OR_MISSING" for r in nc5_bad)
+        and all(r["header_timesys"] == "TDB" and r["header_timeref"] == "SOLARSYSTEM" for r in nc5.values())
+        and all(r["segments"][0]["expected_drift_range_min"] >= 0.8 for r in nc5.values())
+    )
+
+    all_pass = bool(pc1_pass and pc2_pass and nc1_pass and nc2_pass and nc3_pass and nc4_pass and nc5_pass)
     return {
         "all_pass": all_pass,
         "PC1_h1_unequal_odd_even_rejects_h2": {
@@ -5381,6 +5632,19 @@ def run_mandatory_controls(
             "rejected": nc4_rejected,
             "error_excerpt": nc4_reason[:120],
             "criterion": "verify_file_sha256 raises ValueError on flipped archival-epochs tar digest",
+        },
+        "NC5_qlp_frozen_roemer_drift_rejected": {
+            "pass": nc5_pass,
+            "variants": {
+                name: {
+                    "accepted": r["pass"],
+                    "fault_kind": r["fault_kind"],
+                    "observed_drift_range_min": [s["observed_drift_range_min"] for s in r["segments"]],
+                    "expected_drift_range_min": [s["expected_drift_range_min"] for s in r["segments"]],
+                }
+                for name, r in nc5.items()
+            },
+            "criterion": "missing and frozen corrections rejected despite TDB/SOLARSYSTEM headers; genuine twin accepted",
         },
     }
 
@@ -5763,7 +6027,7 @@ def render_fig2_tic331133895(res331, out_path):
     y_lo = max(0.0, min(0.95, f_min - 0.03))
     y_hi = 1.03
     dp_str = f"{dphi_t:.5f}" if dphi_t is not None else "NONE"
-    _draw_panel_axes(cv, ax0, ay0, ax1, ay1, f"A. TRUE P={P_use:.5f}D PHASE FOLD (DPHI={dp_str} -> E*COS(W)~0)", "ORBITAL PHASE (S13, S66, S93, S104)", "NORM FLUX", -0.15, 0.85, y_lo, y_hi)
+    _draw_panel_axes(cv, ax0, ay0, ax1, ay1, f"A. TRUE P={P_use:.5f}D PHASE FOLD (DPHI={dp_str} -> E*COS(W)~0)", "ORBITAL PHASE (S13, S66, S93 / S104 EXCLUDED)", "NORM FLUX", -0.15, 0.85, y_lo, y_hi)
     m5, _ = _map_xy(0.5, 1.0, ax0, ay0, ax1, ay1, -0.15, 0.85, y_lo, y_hi)
     cv.line(m5, ay0 + 2, m5, ay1 - 2, (214, 110, 26), dashed=True)
     cv.text(m5 + 4, ay0 + 18, "SEC PHI=0.500", (200, 96, 20), scale=1)
@@ -5807,7 +6071,7 @@ def render_fig2_tic331133895(res331, out_path):
     else:
         _draw_panel_axes(cv, bx0, by0, bx1, by1, "B. GAIA 263:264 ALIAS PERIODOGRAM", "PERIOD (DAYS)", "POWER", 9.80, 10.05, 0.0, 1.0)
 
-    # Panel C (bottom-left): Lockstep Primary (blue) + Secondary (orange) O-C ETV curve across S13..S104
+    # Panel C (bottom-left): Lockstep Primary (blue) + Secondary (orange) O-C ETV curve across the Roemer-verified sectors S13..S93
     cx0, cy0, cx1, cy1 = 78, 468, 610, 774
     all_pts = []
     if ep_j and ep_j.get("primary_points"):
@@ -5828,7 +6092,7 @@ def render_fig2_tic331133895(res331, out_path):
         _draw_panel_axes(
             cv, cx0, cy0, cx1, cy1,
             f"C. LOCKSTEP ETVS PRI(B)/SEC(O): PTP={ptp_a:.1f}M R_ADJ={r_adj:.3f} R_SEC={r_sec:.3f}",
-            "BTJD (S13, S66, S93, S104)", "O-C (MIN)", tmin_e, tmax_e, -omax, omax,
+            "BTJD (S13, S66, S93 / S104 EXCLUDED: BAD QLP TIMES)", "O-C (MIN)", tmin_e, tmax_e, -omax, omax,
         )
         _, z_y = _map_xy(tmin_e, 0.0, cx0, cy0, cx1, cy1, tmin_e, tmax_e, -omax, omax)
         cv.line(cx0 + 2, z_y, cx1 - 2, z_y, (130, 140, 155), dashed=True)
@@ -6080,7 +6344,21 @@ def render_report_html(payload, out_path):
             f"<tr><td>{esc(fm['target'])}</td><td>S{esc(fm['sector'])}</td><td>{esc(fm['product'])}</td>"
             f"<td>{esc(fm['n_valid'])}/{esc(fm['n_raw'])}</td><td>{esc(fm['cadence_s'])}s</td>"
             f"<td>{esc(fm['mad_oot'])}</td><td>{esc(fm.get('n_upper_spikes_clipped', 0))}</td>"
-            f"<td>{esc(fm['crowdsap'])}</td><td>{esc(fm.get('flfrcsap'))}</td></tr>"
+            f"<td>{esc(fm['crowdsap'])}</td><td>{esc(fm.get('flfrcsap'))}</td>"
+            f"<td>{'yes' if fm['included_in_analysis'] else 'NO (bad times)'}</td></tr>"
+        )
+
+    roemer = payload["qlp_roemer_drift_audit"]
+    roemer_rows = []
+    for fr in roemer.get("files", []):
+        segs = fr["segments"]
+        roemer_rows.append(
+            f"<tr><td>{esc(fr['filename'])}</td><td>{esc(fr['header_timesys'])} / {esc(fr['header_timeref'])}</td>"
+            f"<td>{esc(fr['cadence_count_source'])}</td>"
+            f"<td>{esc(', '.join(str(s['observed_drift_range_min']) for s in segs))}</td>"
+            f"<td>{esc(', '.join(str(s['expected_drift_range_min']) for s in segs))}</td>"
+            f"<td>{esc(', '.join(str(s['residual_range_min']) for s in segs))}</td>"
+            f"<td><b>{'PASS' if fr['pass'] else 'EXCLUDED: ' + esc(fr['fault_kind'])}</b><br>{esc(fr['reason'])}</td></tr>"
         )
 
     ctrl_rows = []
@@ -6187,6 +6465,7 @@ th {{ background: #e9eff7; }}
 
 <h2>3. TIC 331133895 — Exact 263:264 Gaia Alias Proof, Lockstep ETVs &amp; Direct D_2/D_1 e*sin(omega)</h2>
 <div class="note"><b>Eccentricity Caveat:</b> Eclipse phase separation Delta_phi = {esc((t331.get('eccentricity_tess') or {}).get('delta_phi'))} constrains <b>ONLY</b> e*cos(omega) (~0) and never implies a circular orbit without direct secondary-to-primary eclipse duration ratio D_2/D_1 constraints on e*sin(omega).</div>
+<div class="note"><b>Sector 104 excluded:</b> the public QLP S104 file of TIC 331133895 has no valid barycentric correction although its headers claim TDB / SOLARSYSTEM. All results below use only the Roemer-verified sectors {esc(t331['primary_sectors'])} ({esc(t331['n_primary_eclipses'])} primary and {esc(t331['n_secondary_eclipses'])} secondary eclipses). They replace the earlier S104-inclusive values.</div>
 <p><b>True TESS Period:</b> <code>{esc(t331['discovered_period_d'])} d</code> |
    <b>263:264 Beat Alias Offset:</b> observed <code>{esc(alias331.get('observed_delta_P_min'))} min</code> vs predicted <code>{esc(alias331.get('predicted_delta_P_min'))} min</code> (ratio discrepancy <code>{esc(alias331.get('ratio_fractional_discrepancy_pct'))}%</code>; ETV drift &lt;= <code>{esc(alias331.get('etv_phase_drift_upper_bound_min'))} min</code>) |
    <b>Lockstep ETV PTP / r_adj / r_sec:</b> <code>{esc(lock331.get('etv_ptp_all_min'))} min / {esc(lock331.get('pearson_r_adjacent_pairs'))} / {esc(lock331.get('pearson_r_sector_means'))}</code> |
@@ -6211,7 +6490,7 @@ th {{ background: #e9eff7; }}
 {''.join(crowd_rows)}
 </table>
 
-<h2>7. Mandatory Positive &amp; Negative Controls (PC1-PC2, NC1-NC4)</h2>
+<h2>7. Mandatory Positive &amp; Negative Controls (PC1-PC2, NC1-NC5)</h2>
 <table>
 <tr><th>Control</th><th>Status</th><th>Metrics</th></tr>
 {''.join(ctrl_rows)}
@@ -6219,8 +6498,15 @@ th {{ background: #e9eff7; }}
 
 <h2>8. MAST TESS FITS Ingestion Summary</h2>
 <table>
-<tr><th>Target</th><th>Sector</th><th>Product</th><th>Valid/Raw</th><th>Cadence</th><th>MAD OOT</th><th>Upper Spikes Clipped</th><th>CROWDSAP</th><th>FLFRCSAP</th></tr>
+<tr><th>Target</th><th>Sector</th><th>Product</th><th>Valid/Raw</th><th>Cadence</th><th>MAD OOT</th><th>Upper Spikes Clipped</th><th>CROWDSAP</th><th>FLFRCSAP</th><th>Used</th></tr>
 {''.join(fits_rows)}
+</table>
+
+<h2>9. Roemer-Drift Audit of Every Time Column</h2>
+<p>{esc(roemer.get('n_pass'))} of {esc(roemer.get('n_files'))} files pass; {esc(roemer.get('n_excluded'))} excluded. Within each segment, TIME minus cadence count times cadence must drift like the Earth's Roemer delay to within {esc(roemer.get('tolerance_residual_range_min'))} min. Values are per segment, in minutes.</p>
+<table>
+<tr><th>File</th><th>Header TIMESYS / TIMEREF</th><th>Cadence count</th><th>Observed drift</th><th>Expected Roemer drift</th><th>Residual</th><th>Result</th></tr>
+{''.join(roemer_rows)}
 </table>
 </body>
 </html>
@@ -6310,7 +6596,7 @@ def _build_toy_sectors():
                 d1=0.0, d2=0.0, edge_glitch=(sec == 92),
             )
         )
-    for sec, t0 in ((13, 1653.9), (66, 3098.1), (93, 3820.4), (104, 4120.2)):
+    for sec, t0 in ((13, 1653.9), (66, 3098.1), (93, 3820.4)):
         out["TIC331133895"].append(
             make_sec(
                 "TIC331133895", sec, t0, 26.5, 30.0 / 1440.0, "QLP",
@@ -6491,6 +6777,8 @@ def _load_real_bundles(in_tess, in_tess_sha, in_archival, in_archival_sha):
     target_by_tic = {f"{sp['tic']:016d}": sp["tic_key"] for sp in TARGET_SPECS}
     target_by_gaia = {str(sp["gaia_id"]): sp["tic_key"] for sp in TARGET_SPECS}
     sectors_by_target = {sp["tic_key"]: [] for sp in TARGET_SPECS}
+    excluded_by_target = {sp["tic_key"]: [] for sp in TARGET_SPECS}
+    audit_rows = []
     member_hashes = {}
     stage0_contratios = {}
 
@@ -6530,7 +6818,14 @@ def _load_real_bundles(in_tess, in_tess_sha, in_archival, in_archival_sha):
                 continue
             sec_obj = read_tess_fits_bytes(bname, raw)
             sec_obj["target"] = tkey
-            sectors_by_target[tkey].append(sec_obj)
+            ti = sec_obj.pop("_timing_audit_input")
+            audit = audit_qlp_roemer_drift(
+                bname, sec_obj["product"], sec_obj["sector"], ti["times"], ti["cadencenos"],
+                ti["ra_deg"], ti["dec_deg"], ti["timesys"], ti["timeref"],
+            )
+            audit["target"] = tkey
+            audit_rows.append(audit)
+            (sectors_by_target if audit["pass"] else excluded_by_target)[tkey].append(sec_obj)
 
     return {
         "in_tess_sha256": tess_sha,
@@ -6542,6 +6837,57 @@ def _load_real_bundles(in_tess, in_tess_sha, in_archival, in_archival_sha):
         "stage0_contratios": stage0_contratios,
         "archival": {"epochs": epochs, "vari_summary": vari_summary, "cones": cones},
         "sectors_by_target": sectors_by_target,
+        "excluded_by_target": excluded_by_target,
+        "roemer_audit": summarize_roemer_audit(audit_rows),
+    }
+
+
+def verify_tic331_roemer_clean(t331, mode):
+    """Check the TIC 331133895 solution built only from Roemer-verified sectors against its acceptance windows."""
+    joint = t331.get("ephemeris_joint") or {}
+    lock = t331.get("lockstep_etv_analysis") or {}
+    alias = (t331.get("alias_offset_analysis") or {}).get("beat_alias_263_264_proof") or {}
+    dur = t331.get("duration_ratio_eccentricity") or {}
+    vals = {
+        "primary_sectors": t331["primary_sectors"],
+        "n_primary_eclipses": t331["n_primary_eclipses"],
+        "n_secondary_eclipses": t331["n_secondary_eclipses"],
+        "P_in_d": joint.get("P_fit_d"),
+        "P_in_err_d": joint.get("P_err_d"),
+        "etv_rms_all_min": lock.get("etv_rms_all_min"),
+        "etv_ptp_all_min": lock.get("etv_ptp_all_min"),
+        "r_sec": lock.get("pearson_r_sector_means"),
+        "n_sector_means": len(lock.get("per_sector_oc") or []),
+        "r_adj": lock.get("pearson_r_adjacent_pairs"),
+        "n_adjacent_pairs": lock.get("n_adjacent_pri_sec_pairs"),
+        "alias_label": alias.get("alias_harmonic_ratio_label"),
+        "alias_dominance_confirmed": alias.get("alias_dominance_confirmed"),
+        "D2_over_D1_T14": (dur.get("T_14") or {}).get("ratio_D2_over_D1_mean"),
+        "D2_over_D1_FWHM": (dur.get("FWHM") or {}).get("ratio_D2_over_D1_mean"),
+        "e_95_upper_T14_b0": (dur.get("T_14") or {}).get("joint_2d_e_b0_95_upper"),
+        "e_95_upper_FWHM_b0": (dur.get("FWHM") or {}).get("joint_2d_e_b0_95_upper"),
+    }
+
+    def near(key, ref, tol):
+        return vals[key] is not None and abs(vals[key] - ref) <= tol
+
+    checks = {
+        "sectors_are_13_66_93": vals["primary_sectors"] == [13, 66, 93],
+        "eclipses_are_25": vals["n_primary_eclipses"] + vals["n_secondary_eclipses"] == 25,
+        "P_in_near_4p9673527_d": near("P_in_d", 4.9673527, 2e-5),
+        "etv_rms_near_9p66_min": near("etv_rms_all_min", 9.66, 0.10),
+        "etv_ptp_near_31p33_min": near("etv_ptp_all_min", 31.33, 0.30),
+        "r_sec_near_0p9827": near("r_sec", 0.9827, 0.003),
+        "r_adj_at_least_0p90": vals["r_adj"] is not None and vals["r_adj"] >= 0.90,
+        "alias_263_264_confirmed": vals["alias_label"] == "263:264" and vals["alias_dominance_confirmed"] is True,
+        "duration_ratio_bounds_present": vals["e_95_upper_T14_b0"] is not None and vals["e_95_upper_FWHM_b0"] is not None,
+    }
+    return {
+        "applicable": mode == "full",
+        "values": vals,
+        "checks": checks,
+        "pass": all(checks.values()) if mode == "full" else True,
+        "note": "r_sec uses only 3 sector means (1 degree of freedom); r_adj over adjacent pairs is the stronger statistic.",
     }
 
 
@@ -6565,6 +6911,8 @@ def compute_cross_isa_digest(payload):
         "inputs": payload["inputs"],
         "q_out_dyadic_selfcheck": payload["q_out_dyadic_selfcheck"],
         "fits_inventory": payload["fits_inventory"],
+        "qlp_roemer_drift_audit": payload["qlp_roemer_drift_audit"],
+        "tic331133895_roemer_clean_check": payload["tic331133895_roemer_clean_check"],
         "uniform_blend_crowding_table": payload["uniform_blend_crowding_table"],
         "preregistered_prediction_sha256": payload["preregistered_prediction_sha256"],
         "targets": payload["targets"],
@@ -6630,10 +6978,14 @@ def main(argv=None):
             archival = bundle["archival"]
             stage0_contratios = bundle["stage0_contratios"]
             sectors_by_target = bundle["sectors_by_target"]
+            excluded_by_target = bundle["excluded_by_target"]
+            roemer_audit = bundle["roemer_audit"]
             inputs_meta = {
                 "in_tess_sha256": bundle["in_tess_sha256"],
                 "in_archival_sha256": bundle["in_archival_sha256"],
-                "n_fits_members": sum(len(v) for v in sectors_by_target.values()),
+                "n_fits_members": roemer_audit["n_files"],
+                "n_fits_used": roemer_audit["n_pass"],
+                "n_fits_excluded_bad_times": roemer_audit["n_excluded"],
                 "member_hashes": bundle["member_hashes"],
                 "archival_member_hashes": bundle["archival_member_hashes"],
             }
@@ -6643,6 +6995,8 @@ def main(argv=None):
             archival = _build_toy_archival()
             stage0_contratios = {}
             sectors_by_target = _build_toy_sectors()
+            excluded_by_target = {sp["tic_key"]: [] for sp in TARGET_SPECS}
+            roemer_audit = {"applicable": False, "pass": True, "note": "toy mode reads no FITS files; NC5 exercises the audit"}
             inputs_meta = {
                 "in_tess_sha256": "TOY_SYNTHETIC",
                 "in_archival_sha256": "TOY_SYNTHETIC",
@@ -6725,9 +7079,14 @@ def main(argv=None):
         fits_inv = []
         for sp in TARGET_SPECS:
             tk = sp["tic_key"]
-            for s in sorted(sectors_by_target[tk], key=lambda x: (x["sector"], x["product"], x["filename"])):
+            used = {s["filename"] for s in sectors_by_target[tk]}
+            for s in sorted(
+                sectors_by_target[tk] + excluded_by_target[tk],
+                key=lambda x: (x["sector"], x["product"], x["filename"]),
+            ):
                 fits_inv.append({
                     "target": tk,
+                    "included_in_analysis": s["filename"] in used,
                     "filename": s["filename"],
                     "sector": s["sector"],
                     "product": s["product"],
@@ -6770,14 +7129,18 @@ def main(argv=None):
         }
 
         kepler_selfcheck = _selfcheck_kepler_duration_ratio()
-        verdict = "PASS" if (q_selfcheck["pass"] and kepler_selfcheck["pass"] and controls["all_pass"]) else "FAIL"
+        clean331 = verify_tic331_roemer_clean(t331_clean, mode)
+        verdict = "PASS" if (
+            q_selfcheck["pass"] and kepler_selfcheck["pass"] and controls["all_pass"]
+            and roemer_audit["pass"] and clean331["pass"]
+        ) else "FAIL"
         wall_s = round(time.monotonic() - t0, 3)
         if wall_s > cfg["budget_s"]:
             out_path.write_text(json.dumps({"status": "BUDGET", "verdict": "INCONCLUSIVE", "wall_s": wall_s}, indent=2) + "\n", encoding="utf-8")
             return 75
 
         payload = {
-            "schema": "gaia_tess_triples_photometry_v1",
+            "schema": "gaia_tess_triples_photometry_v1_0_1",
             "status": "COMPLETE" if verdict == "PASS" else "FAIL",
             "verdict": verdict,
             "mode": mode,
@@ -6786,8 +7149,10 @@ def main(argv=None):
             "wall_s": wall_s,
             "inputs": inputs_meta,
             "q_out_dyadic_selfcheck": q_selfcheck,
-            "kepler_duration_ratio_selfcheck": kepler_selfcheck,
+            "bdf2250_kepler_duration_ratio_selfcheck": kepler_selfcheck,
             "fits_inventory": fits_inv,
+            "qlp_roemer_drift_audit": roemer_audit,
+            "tic331133895_roemer_clean_check": clean331,
             "uniform_blend_crowding_table": uniform_crowding,
             "preregistered_prediction_sha256": t206_clean["prediction_sha256"],
             "preregistered_prediction_file_check": pred_file_check,
@@ -6820,6 +7185,9 @@ def main(argv=None):
             "cross_isa_digest": payload["cross_isa_digest"],
             "preregistered_prediction_sha256": payload["preregistered_prediction_sha256"],
             "controls_all_pass": controls["all_pass"],
+            "roemer_audit_pass": roemer_audit["pass"],
+            "roemer_excluded_files": roemer_audit.get("excluded_files", []),
+            "tic331133895_clean_check": clean331["checks"],
             "tic206461624_verdict": t206_clean["disambiguation_verdict"],
             "tic331133895_P_in_d": t331_clean["discovered_period_d"],
             "tic8716152_P_in_d": t871_clean["discovered_period_d"],

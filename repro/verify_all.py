@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Standard-library verifier for gaia-tess-compact-triples-pamsr v1.0.0 (fail-loud, no network, no analysis re-run).
+"""Standard-library verifier for gaia-tess-compact-triples-pamsr v1.0.1 (fail-loud, no network, no analysis re-run).
 
 Checks:
   1. Every file is listed in SHA256SUMS with a matching hash; no unlisted files, no bytecode caches,
@@ -12,7 +12,7 @@ Checks:
      distributed result file with the digest function of the public script equals the stored value.
   4. Every number listed in data/results/headline_values.json (the values quoted in the paper) is
      present at its JSON pointer in the distributed results.
-  5. Five negative controls must be caught.
+  5. Six negative controls must be caught.
 
 Only the digest helper functions are loaded from src/ (via the AST); no analysis code is executed.
 """
@@ -28,14 +28,14 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "1.0.0"
-DOI = "10.5281/zenodo.25496927"
+VERSION = "1.0.1"
+DOI = "10.5281/zenodo.25516261"
 CONCEPT_DOI = "10.5281/zenodo.25496926"
 PRED_FILE = "data/PRE_REGISTERED_PREDICTION_TIC206461624.json"
 PRED_SHA256 = "5180e16ba064a414151a2b9b6f6aa6cf37214b7391c4941946103700b5199ffe"
 RETURN_WINDOW_23P6 = [2025.7, 2049.5]
 EXECUTED_DIGEST = {
-    "photometry": "6bfbb1a8ae6c482c12953f7579f65267e9e061213aca01a2933eaab0698c0b91",
+    "photometry": "14a86fd163b4e56b033be8eea904521c3d5a34695c05b612cc926d611601a768",
     "scheduler": "c49cc5789d8b0a0f3ccfdd79771afb40f17cbb708f3856660267defe0cff2578",
 }
 DIGEST_FUNCS = {"photometry": ("_quantize_for_digest", "compute_cross_isa_digest"),
@@ -199,13 +199,17 @@ def negative_controls(phot: dict, sched: dict, funcs: dict, hv: dict, docs: dict
     if public_digest("scheduler", funcs["scheduler"], tampered) == public_digest("scheduler", funcs["scheduler"], sched):
         errs.append("NC3 failed: perturbed scheduler result left the digest unchanged")
     bad = json.loads(json.dumps(hv))
-    bad["values"][0]["value"] = 4.9673518
+    bad["values"][0]["value"] = 4.9673505
     if not check_headlines(bad, docs):
         errs.append("NC4 failed: altered headline value not caught")
     emb = json.loads(json.dumps(phot["targets"]["TIC206461624"]["preregistered_prediction"]))
     emb["prediction_set_B_nodal_precession_cessation"]["next_eclipse_return_window_half_cycle_yr_23p635d"] = [2023.8, 2049.5]
     if sha256_bytes(regenerate_prediction_bytes(emb)) == PRED_SHA256:
         errs.append("NC5 failed: regenerated prediction with stale window matched the sealed SHA-256")
+    bad_roemer = json.loads(json.dumps(phot))
+    bad_roemer["qlp_roemer_drift_audit"]["excluded_files"] = []
+    if public_digest("photometry", funcs["photometry"], bad_roemer) == public_digest("photometry", funcs["photometry"], phot):
+        errs.append("NC6 failed: clearing qlp_roemer_drift_audit.excluded_files left digest unchanged")
     return errs
 
 
@@ -233,7 +237,7 @@ def main() -> int:
         "version": VERSION,
         "prediction_sha256": PRED_SHA256,
         "headline_values_checked": len(hv["values"]),
-        "negative_controls": "5/5 caught" if not nc else "FAILED",
+        "negative_controls": "6/6 caught" if not nc else "FAILED",
         "failures": failures,
         "verdict": "FAIL" if failures else "PASS",
     }

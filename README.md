@@ -1,6 +1,6 @@
 # Real-Sky ESA Gaia DR3 and NASA TESS Disambiguation of Unstudied Compact Hierarchical Triples with Minimum-Epoch Adaptive Follow-Up Scheduling
 
-**Version 1.0.0** · December 21, 2026 · DOI [10.5281/zenodo.25496927](https://doi.org/10.5281/zenodo.25496927) (Concept DOI [10.5281/zenodo.25496926](https://doi.org/10.5281/zenodo.25496926)) · Apache-2.0 · Keven Crick (ORCID [0009-0005-1705-5205](https://orcid.org/0009-0005-1705-5205))
+**Version 1.0.1 (Erratum Release)** · December 22, 2026 · DOI [10.5281/zenodo.25516261](https://doi.org/10.5281/zenodo.25516261) (Concept DOI [10.5281/zenodo.25496926](https://doi.org/10.5281/zenodo.25496926); supersedes v1.0.0, [10.5281/zenodo.25496927](https://doi.org/10.5281/zenodo.25496927)) · Apache-2.0 · Keven Crick (ORCID [0009-0005-1705-5205](https://orcid.org/0009-0005-1705-5205))
 
 A full paper (`paper/main.pdf`, 14 pages), pure-standard-library Python analysis code, verified outputs and a sealed pre-registered prediction for four Gaia DR3 compact hierarchical triple candidates that a dated search found without dedicated follow-up.
 
@@ -8,10 +8,14 @@ A full paper (`paper/main.pdf`, 14 pages), pure-standard-library Python analysis
 
 | Target | Result |
 |---|---|
-| TIC 331133895 | TESS inner period 4.9673505 d. The Gaia DR3 period 9.89698 d is a sampling alias: three Gaia in-eclipse epochs span 262.999 TESS half-cycles, folded by Gaia as 66 cycles, which predicts the period ratio 2·263/264 to 0.00091% of the observed value. Primary and secondary eclipse timings shift in lockstep (Pearson r = 0.949 adjacent pairs, 0.983 sector means). e cos ω = (9.6 ± 2.2)×10⁻⁵ and \|e sin ω\| ≤ 0.038 (95%, central eclipses) replace the Gaia-implied \|e cos ω\| ≈ 0.35. |
+| TIC 331133895 | TESS inner period 4.9673527 ± 0.0000003 d across three Roemer-validated sectors (S13, S66, S93; 25 eclipses; QLP Sector 104 automatically excluded due to missing upstream barycentric correction). The Gaia DR3 period 9.89698 d is a sampling alias: three Gaia in-eclipse epochs span 262.999 TESS half-cycles, folded by Gaia as 66 cycles, predicting 2·263/264 to 0.00095%. Primary and secondary timings shift in lockstep (O−C RMS 9.66 min, peak-to-peak 31.3 min; Pearson r = 0.954 over 13 adjacent pairs as primary evidence, r = 0.983 over 3 sector means with 1 df). e cos ω = (1.19 ± 0.30)×10⁻⁴ and \|e sin ω\| ≤ 0.054 (T₁₄) / ≤ 0.032 (FWHM) (95%, central eclipses) replace the Gaia-implied \|e cos ω\| ≈ 0.35. |
 | TIC 8716152 | TESS inner period 10.0907034 d, eccentric (Δφ = 0.4867). Two Gaia eclipses 761.709 d apart sit 75.4862 TESS cycles apart, matching the eccentric spacing to 0.0005 cycles; the Gaia period 27.786 d is an alias. |
 | TIC 206461624 | Gaia DR3 caught one achromatic three-band eclipse egress on 2017-04-14; five TESS sectors with full phase coverage show no eclipse. Two hypotheses (an outer-orbit eclipse, or inner eclipses switched off by nodal precession) are quantified and pre-registered. |
 | TIC 208699271 | Crowded field, one TESS sector, no confirmed eclipse; used only as an archival test case for the scheduler. |
+
+## Version 1.0.1 Erratum (Upstream MIT QLP Barycentric-Time Fault)
+
+Public MIT QLP TESS light curves from Sector 99 orbit 2 through at least Sector 104 omit or freeze barycentric time corrections (frozen per-target offset in S100–S101; missing correction in S102–S104) despite `TIMESYS='TDB'` and `TIMEREF='SOLARSYSTEM'` FITS headers. Version 1.0.1 adds a fail-closed per-orbit Earth Roemer-drift audit (`TIME - CADENCENO * cadence_s` vs Earth Roemer delay, `0.10 min` limit) plus negative control `NC5`: 19/20 pinned FITS files pass (all `<= S95`), and `hlsp_qlp_tess_ffi_s0104-0000000331133895_tess_v01_llc.fits` (`TIC 331133895` S104, drifting `0.018 min` vs `1.334 min` expected, `-7.80 min` clock offset) is automatically excluded. Recomputing `TIC 331133895` on S13/S66/S93 (`25` eclipses) strengthens the lockstep ETV signal (`9.66 min` RMS, `r_adj = 0.954` over 13 pairs; note `r_sec = 0.983` now has 1 df across 3 sectors, and `GSFC-ELEANOR-LITE`/`TGLC` cadence counts are reconstructed from the 1800 s grid). `TIC 206461624` (including the sealed prediction `5180e16b…`), `TIC 8716152`, `TIC 208699271` and the scheduler are unchanged.
 
 Follow-up planning is cast as exact zero-error identification over a finite set of physical hypotheses per target and compared with greedy mutual information, Bayesian D-optimal, uniform and random cadences under matched costs and thresholds. In this model, radial velocities plus Gaia DR4 astrometry cannot fix the inner sky-plane node of TIC 206461624, while one interferometric epoch at an assumed 0.05 mas precision would (15.3σ).
 
@@ -33,7 +37,7 @@ sha256sum --strict -c SHA256SUMS
 python3 repro/verify_all.py
 ```
 
-`verify_all.py` (standard library only, no network, no analysis re-run) checks every file hash; the prediction hash, that regenerating the prediction from the verified output reproduces the sealed bytes, and its 2025.7–2049.5 window; both architecture receipts; the digests recomputed from the distributed outputs with the digest functions of the released scripts; the 58 numbers quoted in the paper; and five negative controls.
+`verify_all.py` (standard library only, no network, no analysis re-run) checks every file hash; the prediction hash, that regenerating the prediction from the verified output reproduces the sealed bytes, and its 2025.7–2049.5 window; both architecture receipts; the digests recomputed from the distributed outputs with the digest functions of the released scripts; the 62 numbers and audit checks quoted in the paper; and six negative controls.
 
 ## Re-running the analysis
 
@@ -51,7 +55,7 @@ python3 -B -u -E -s -S src/followup_scheduler.py mode=full \
 
 Both scripts also accept `mode=toy`, a fast self-test on synthetic data. The archived digests apply to the original byte-identical tarballs; a re-assembled tarball with identical members changes the digest but not the science fields, which can be compared directly with `data/results/`.
 
-The scripts in `src/` are the executed scripts with internal labels removed from comments, docstrings, report titles, three result-key names, default file names and two identifiers. Their syntax trees are identical once string constants are blanked and the two identifiers are mapped. Because key names enter the digest, the released scripts have their own digests (photometry `1178903b…`, scheduler `31159110…`), derived from the archived outputs rather than from a fresh run; the executed digests were `6bfbb1a8…` and `c49cc578…`.
+The scripts in `src/` are the executed scripts with internal labels removed from comments, docstrings, report titles, three result-key names, default file names and two identifiers. Their syntax trees are identical once string constants are blanked and the two identifiers are mapped. Because key names enter the digest, the released scripts have their own digests (photometry `9511ab3e…`, scheduler `31159110…`), derived from the archived outputs rather than from a fresh run; the executed digests were `14a86fd1…` and `c49cc578…`.
 
 ## Scope
 

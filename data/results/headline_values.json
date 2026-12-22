@@ -1,11 +1,11 @@
 {
- "version": "1.0.0",
+ "version": "1.0.1",
  "values": [
   {
    "id": "p331_tess_period_d",
    "file": "data/results/photometry_result_x86_64.json",
    "pointer": "/targets/TIC331133895/discovered_period_d",
-   "value": 4.9673505
+   "value": 4.9673527
   },
   {
    "id": "p331_gaia_period_d",
@@ -17,7 +17,7 @@
    "id": "p331_half_cycles_13",
    "file": "data/results/photometry_result_x86_64.json",
    "pointer": "/targets/TIC331133895/alias_offset_analysis/beat_alias_263_264_proof/half_cycles_13_at_P_tess",
-   "value": 262.9989
+   "value": 262.99878
   },
   {
    "id": "p331_gaia_cycles_13",
@@ -47,13 +47,13 @@
    "id": "p331_obs_ratio",
    "file": "data/results/photometry_result_x86_64.json",
    "pointer": "/targets/TIC331133895/alias_offset_analysis/beat_alias_263_264_proof/observed_ratio_P_gaia_over_P_tess",
-   "value": 1.992406
+   "value": 1.992405
   },
   {
    "id": "p331_ratio_discrepancy_pct",
    "file": "data/results/photometry_result_x86_64.json",
    "pointer": "/targets/TIC331133895/alias_offset_analysis/beat_alias_263_264_proof/ratio_fractional_discrepancy_pct",
-   "value": 0.00091
+   "value": 0.00095
   },
   {
    "id": "p331_pred_dP_min",
@@ -65,25 +65,25 @@
    "id": "p331_obs_dP_min",
    "file": "data/results/photometry_result_x86_64.json",
    "pointer": "/targets/TIC331133895/alias_offset_analysis/beat_alias_263_264_proof/observed_delta_P_min",
-   "value": 54.319
+   "value": 54.325
   },
   {
    "id": "p331_etv_drift_bound_min",
    "file": "data/results/photometry_result_x86_64.json",
    "pointer": "/targets/TIC331133895/alias_offset_analysis/beat_alias_263_264_proof/etv_phase_drift_upper_bound_min",
-   "value": 0.4481
+   "value": 0.4747
   },
   {
    "id": "p331_etv_drift_pct",
    "file": "data/results/photometry_result_x86_64.json",
    "pointer": "/targets/TIC331133895/alias_offset_analysis/beat_alias_263_264_proof/etv_drift_max_fraction_of_offset_pct",
-   "value": 0.8249
+   "value": 0.8738
   },
   {
    "id": "p331_beat_period_d",
    "file": "data/results/photometry_result_x86_64.json",
    "pointer": "/targets/TIC331133895/alias_offset_analysis/beat_alias_263_264_proof/beat_period_d",
-   "value": 2606.57
+   "value": 2606.27
   },
   {
    "id": "p331_t2_phase_under_gaia",
@@ -101,31 +101,31 @@
    "id": "p331_r_adjacent",
    "file": "data/results/photometry_result_x86_64.json",
    "pointer": "/targets/TIC331133895/lockstep_etv_analysis/pearson_r_adjacent_pairs",
-   "value": 0.94852
+   "value": 0.95418
   },
   {
    "id": "p331_r_sector",
    "file": "data/results/photometry_result_x86_64.json",
    "pointer": "/targets/TIC331133895/lockstep_etv_analysis/pearson_r_sector_means",
-   "value": 0.98261
+   "value": 0.98273
   },
   {
    "id": "p331_etv_ptp_min",
    "file": "data/results/photometry_result_x86_64.json",
    "pointer": "/targets/TIC331133895/lockstep_etv_analysis/etv_ptp_all_min",
-   "value": 29.5727
+   "value": 31.3315
   },
   {
    "id": "p331_dphi",
    "file": "data/results/photometry_result_x86_64.json",
    "pointer": "/targets/TIC331133895/duration_ratio_eccentricity/delta_phi",
-   "value": 0.500061
+   "value": 0.500076
   },
   {
    "id": "p331_ecosw",
    "file": "data/results/photometry_result_x86_64.json",
    "pointer": "/targets/TIC331133895/duration_ratio_eccentricity/e_cos_omega",
-   "value": 9.6e-05
+   "value": 0.000119
   },
   {
    "id": "p331_gaia_ecosw",
@@ -137,31 +137,31 @@
    "id": "p331_R_T14",
    "file": "data/results/photometry_result_x86_64.json",
    "pointer": "/targets/TIC331133895/duration_ratio_eccentricity/T_14/ratio_D2_over_D1_mean",
-   "value": 0.967993
+   "value": 0.951428
   },
   {
    "id": "p331_esinw95_T14_b0",
    "file": "data/results/photometry_result_x86_64.json",
    "pointer": "/targets/TIC331133895/duration_ratio_eccentricity/T_14/abs_e_sin_omega_b0_95_upper",
-   "value": 0.037804
+   "value": 0.053931
   },
   {
    "id": "p331_esinw95_FWHM_b0",
    "file": "data/results/photometry_result_x86_64.json",
    "pointer": "/targets/TIC331133895/duration_ratio_eccentricity/FWHM/abs_e_sin_omega_b0_95_upper",
-   "value": 0.021846
+   "value": 0.031709
   },
   {
    "id": "p331_grazing_b03_FWHM",
    "file": "data/results/photometry_result_x86_64.json",
    "pointer": "/targets/TIC331133895/duration_ratio_eccentricity/FWHM/impact_parameter_sensitivity_bracket/1/full_preimage_abs_e_sin_omega_95_upper",
-   "value": 0.523354
+   "value": 0.524015
   },
   {
    "id": "p331_merge_b07_FWHM",
    "file": "data/results/photometry_result_x86_64.json",
    "pointer": "/targets/TIC331133895/duration_ratio_eccentricity/FWHM/impact_parameter_sensitivity_bracket/3/full_preimage_abs_e_sin_omega_95_upper",
-   "value": 0.086511
+   "value": 0.105732
   },
   {
    "id": "p331_contratio",
@@ -353,6 +353,32 @@
    "id": "s_controls_all_passed",
    "file": "data/results/scheduler_result_x86_64.json",
    "pointer": "/payload/controls/all_passed",
+   "value": true
+  },
+  {
+   "id": "p331_etv_rms_min",
+   "file": "data/results/photometry_result_x86_64.json",
+   "pointer": "/targets/TIC331133895/lockstep_etv_analysis/etv_rms_all_min",
+   "value": 9.6643
+  },
+  {
+   "id": "p331_n_eclipses",
+   "file": "data/results/photometry_result_x86_64.json",
+   "pointer": "/targets/TIC331133895/ephemeris_joint/n_eclipses",
+   "value": 25
+  },
+  {
+   "id": "p_roemer_excluded_files",
+   "file": "data/results/photometry_result_x86_64.json",
+   "pointer": "/qlp_roemer_drift_audit/excluded_files",
+   "value": [
+    "hlsp_qlp_tess_ffi_s0104-0000000331133895_tess_v01_llc.fits"
+   ]
+  },
+  {
+   "id": "p_nc5_pass",
+   "file": "data/results/photometry_result_x86_64.json",
+   "pointer": "/controls/NC5_qlp_frozen_roemer_drift_rejected/pass",
    "value": true
   }
  ]
