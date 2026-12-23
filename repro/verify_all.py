@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Standard-library verifier for gaia-tess-compact-triples-pamsr v1.1.0 (fail-loud, no network, no analysis re-run).
+"""Standard-library verifier for gaia-tess-compact-triples-pamsr v1.1.1 (fail-loud, no network, no analysis re-run).
 
 Checks:
   1. Every file is listed in SHA256SUMS with a matching hash; no unlisted files, no bytecode caches,
@@ -8,15 +8,16 @@ Checks:
      (100% untouched since v1.0.0), regenerating it from the verified photometry output reproduces the
      same bytes, and its Hypothesis B half-cycle return window for P_in = 23.635 d is [2025.7, 2049.5].
   3. Separate sealed V2 prediction data/PRE_REGISTERED_PREDICTION_TIC206461624_V2.json has SHA-256
-     5de44c3c...a42b (distinct from V1), matches the archival recovery output, and predicts the k=17
-     eclipse midpoint at 2027-04-18T22:04Z (BJD_TDB 2461514.418 +/- 0.016 d).
-  4. Archived x86_64 and aarch64 receipts for all four packages (photometry, scheduler, cov_mc,
-     archival_recovery) PASS with exit code 0 and identical cross-ISA digests, the public scripts
-     match their listed SHA-256, and every public cross-ISA digest recomputed from the distributed
-     result with the AST-loaded digest functions of the public script equals the stored value.
-  5. Every value listed in data/results/headline_values.json (86 values quoted in the paper) is
+     5de44c3c...a42b (distinct from V1, untouched since v1.1.0), matches both the archival_recovery and
+     zeroprior_recovery outputs, and predicts the k=17 eclipse midpoint at 2027-04-18T22:04Z
+     (BJD_TDB 2461514.418 +/- 0.016 d).
+  4. Archived x86_64 and aarch64 receipts for all five packages (photometry, scheduler, cov_mc,
+     archival_recovery, zeroprior_recovery) PASS with exit code 0 and identical cross-ISA digests,
+     the public scripts match their listed SHA-256, and every public cross-ISA digest recomputed from
+     the distributed result with the AST-loaded digest functions of the public script equals the stored value.
+  5. Every value listed in data/results/headline_values.json (104 values quoted in the paper) is
      present at its JSON pointer in the distributed results.
-  6. Eight negative controls must be caught.
+  6. Ten negative controls must be caught.
 
 Only the digest helper functions are loaded from src/ (via the AST); no analysis code is executed.
 """
@@ -29,11 +30,12 @@ import json
 import math
 import re
 import sys
+from fractions import Fraction
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "1.1.0"
-DOI = "10.5281/zenodo.25527535"
+VERSION = "1.1.1"
+DOI = "10.5281/zenodo.25548630"
 CONCEPT_DOI = "10.5281/zenodo.25496926"
 PRED_V1_FILE = "data/PRE_REGISTERED_PREDICTION_TIC206461624.json"
 PRED_V1_SHA256 = "5180e16ba064a414151a2b9b6f6aa6cf37214b7391c4941946103700b5199ffe"
@@ -45,14 +47,17 @@ EXECUTED_DIGEST = {
     "scheduler": "c49cc5789d8b0a0f3ccfdd79771afb40f17cbb708f3856660267defe0cff2578",
     "cov_mc": "3e0d66004f294206f8db831006d6567e3b54b8c16cbcc11a34d42376e3c51813",
     "archival_recovery": "daac52ff2ae45306d1b47033fa30126c9d52c06ecfc81da2bee95758d8720448",
+    "zeroprior_recovery": "5166e87925a4640978a4761051f15bcb81869205dd388997645846c6be6282ac",
 }
 DIGEST_FUNCS = {
     "photometry": ("_quantize_for_digest", "compute_cross_isa_digest"),
     "scheduler": ("canonical_json", "sha256_bytes"),
     "cov_mc": ("sha256_hex", "quantise", "digest_of"),
     "archival_recovery": ("sha", "qz"),
+    "zeroprior_recovery": ("qz",),
 }
 WB_NON_DIGEST_KEYS = {"cross_isa_digest", "machine", "python", "wall_s", "mode"}
+ZP_NON_DIGEST_KEYS = {"cross_isa_digest", "machine", "python", "wall_s"}
 SUMS_LINE = re.compile(r"^([0-9a-f]{64})  (\S.*)$")
 
 
@@ -110,7 +115,7 @@ def regenerate_prediction_bytes(pred: dict) -> bytes:
     return (json.dumps(pred, sort_keys=True, indent=2) + "\n").encode("utf-8")
 
 
-def check_predictions(phot: dict, cov_mc: dict, recov: dict) -> list[str]:
+def check_predictions(phot: dict, cov_mc: dict, recov: dict, zeroprior: dict) -> list[str]:
     errs: list[str] = []
     raw_v1 = (ROOT / PRED_V1_FILE).read_bytes()
     if sha256_bytes(raw_v1) != PRED_V1_SHA256:
@@ -138,6 +143,8 @@ def check_predictions(phot: dict, cov_mc: dict, recov: dict) -> list[str]:
     pred_v2 = json.loads(raw_v2)
     if recov["V2"]["sha256"] != PRED_V2_SHA256:
         errs.append("archival_recovery output stores a different V2 prediction SHA-256")
+    if zeroprior["v2_prediction_check"]["v2_sha256"] != PRED_V2_SHA256:
+        errs.append("zeroprior_recovery output stores a different V2 prediction SHA-256")
     first = pred_v2["eclipses"][0]
     if first["mid_geocentric_utc"] != "2027-04-18T22:04Z" or first["mid_bjd_tdb"] != 2461514.418:
         errs.append(f"V2 k=17 eclipse midpoint mismatch: {first}")
@@ -149,7 +156,7 @@ def load_digest_functions(script: Path, names: tuple[str, ...]) -> dict:
     body = [n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name in names]
     if sorted(n.name for n in body) != sorted(names):
         raise RuntimeError(f"digest functions {names} not found in {script.name}")
-    ns: dict = {"json": json, "hashlib": hashlib, "math": math, "Any": object}
+    ns: dict = {"json": json, "hashlib": hashlib, "math": math, "Fraction": Fraction, "Any": object}
     exec(compile(ast.Module(body=body, type_ignores=[]), str(script), "exec"), ns)
     return ns
 
@@ -165,6 +172,9 @@ def public_digest(pkg: str, ns: dict, result: dict, pkg_meta: dict) -> str:
     if pkg == "archival_recovery":
         core = {k: v for k, v in result.items() if k not in WB_NON_DIGEST_KEYS}
         return ns["sha"](json.dumps(ns["qz"](core), sort_keys=True).encode())
+    if pkg == "zeroprior_recovery":
+        core = {k: v for k, v in result.items() if k not in ZP_NON_DIGEST_KEYS}
+        return sha256_bytes(json.dumps(ns["qz"](core), sort_keys=True).encode())
     raise ValueError(f"unknown package {pkg}")
 
 
@@ -208,6 +218,10 @@ def check_receipts(rec: dict, results: dict, funcs: dict) -> list[str]:
         errs.append("[cov_mc] controls did not all pass")
     if not all(v is True for v in results["archival_recovery"]["controls"].values()):
         errs.append("[archival_recovery] controls did not all pass")
+    if not all(v is True for v in results["zeroprior_recovery"]["controls"].values()):
+        errs.append("[zeroprior_recovery] controls did not all pass")
+    if not all(v is True for v in results["zeroprior_recovery"]["acceptance"].values()):
+        errs.append("[zeroprior_recovery] acceptance gates did not all pass")
     return errs
 
 
@@ -228,7 +242,12 @@ def check_headlines(hv: dict, docs: dict) -> list[str]:
 
 def negative_controls(results: dict, funcs: dict, pkgs: dict, hv: dict, docs: dict) -> list[str]:
     errs: list[str] = []
-    phot, sched, cov_mc, recov = results["photometry"], results["scheduler"], results["cov_mc"], results["archival_recovery"]
+    phot = results["photometry"]
+    sched = results["scheduler"]
+    cov_mc = results["cov_mc"]
+    recov = results["archival_recovery"]
+    zp = results["zeroprior_recovery"]
+
     raw = (ROOT / PRED_V1_FILE).read_bytes()
     if sha256_bytes(raw.replace(b"2025.7", b"2023.8", 1)) == PRED_V1_SHA256:
         errs.append("NC1 failed: stale 2023.8 return-window edit not caught")
@@ -260,6 +279,14 @@ def negative_controls(results: dict, funcs: dict, pkgs: dict, hv: dict, docs: di
     bad_rec["joint_fit"]["parameters"]["P"]["mean"] = 214.4646
     if public_digest("archival_recovery", funcs["archival_recovery"], bad_rec, pkgs["archival_recovery"]) == public_digest("archival_recovery", funcs["archival_recovery"], recov, pkgs["archival_recovery"]):
         errs.append("NC8 failed: altering recovered orbital period left archival_recovery digest unchanged")
+    bad_zp = json.loads(json.dumps(zp))
+    bad_zp["phase1_photometry_only"]["posterior"]["P"]["mean"] = 214.374
+    if public_digest("zeroprior_recovery", funcs["zeroprior_recovery"], bad_zp, pkgs["zeroprior_recovery"]) == public_digest("zeroprior_recovery", funcs["zeroprior_recovery"], zp, pkgs["zeroprior_recovery"]):
+        errs.append("NC9 failed: altering zero-prior period left zeroprior_recovery digest unchanged")
+    bad_rv = json.loads(json.dumps(zp))
+    bad_rv["rv_resolution"]["catalogue_row"]["esa_removal_flag"] = 0
+    if public_digest("zeroprior_recovery", funcs["zeroprior_recovery"], bad_rv, pkgs["zeroprior_recovery"]) == public_digest("zeroprior_recovery", funcs["zeroprior_recovery"], zp, pkgs["zeroprior_recovery"]):
+        errs.append("NC10 failed: altering ESA removal_flag left zeroprior_recovery digest unchanged")
     return errs
 
 
@@ -271,7 +298,7 @@ def main() -> int:
         pkgs = {p["package"]: p for p in rec["packages"]}
         results = {name: load_json(p["distributed_result"]) for name, p in pkgs.items()}
         funcs = {name: load_digest_functions(ROOT / pkgs[name]["public_script"], DIGEST_FUNCS[name]) for name in pkgs}
-        failures += check_predictions(results["photometry"], results["cov_mc"], results["archival_recovery"])
+        failures += check_predictions(results["photometry"], results["cov_mc"], results["archival_recovery"], results["zeroprior_recovery"])
         failures += check_receipts(rec, results, funcs)
         hv = load_json("data/results/headline_values.json")
         docs = {pkgs[n]["distributed_result"]: results[n] for n in pkgs}
@@ -287,9 +314,9 @@ def main() -> int:
         "version": VERSION,
         "prediction_v1_sha256": PRED_V1_SHA256,
         "prediction_v2_sha256": PRED_V2_SHA256,
-        "packages_verified": 4,
+        "packages_verified": 5,
         "headline_values_checked": len(hv["values"]),
-        "negative_controls": "8/8 caught" if not nc else "FAILED",
+        "negative_controls": "10/10 caught" if not nc else "FAILED",
         "failures": failures,
         "verdict": "FAIL" if failures else "PASS",
     }

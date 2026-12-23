@@ -1,0 +1,2005 @@
+{
+ "acceptance": {
+  "all_loeo_gates": true,
+  "all_loeo_periods_ok": true,
+  "main_gate": true,
+  "rv_gate": true,
+  "seven_eclipses": true,
+  "unique_period": true,
+  "variant_gates": true
+ },
+ "comparison": {
+  "gaia_dr3": {
+   "P": 214.4646,
+   "eclipse_minus_this_d": 0.6444,
+   "sigma": 0.8485,
+   "tension_sigma": 0.759
+  },
+  "gaia_dr4_combined": {
+   "P": 215.1019,
+   "eclipse_minus_this_d": 0.0072,
+   "sigma": 0.1754,
+   "tension_sigma": 0.041
+  },
+  "gaia_dr4_rvs_two_body_orbit_row": {
+   "P": 214.374,
+   "eclipse_minus_this_d": 0.7351,
+   "sigma": 0.186,
+   "tension_sigma": 3.951
+  },
+  "note": "The photometric result was frozen before these values were read, so the agreement with DR4 and DR3 is a real comparison. Its strength is set by the Gaia error, not by the photometric one.",
+  "photometry_only": {
+   "P": 215.10902,
+   "sigma": 0.00082
+  }
+ },
+ "control_details": {
+  "C07_max_abs_z_when_withheld_eclipse_is_moved_2_d": 27.28,
+  "C12_shuffled_velocity_best_chi2": 188.0,
+  "injection_summary": {
+   "claimed_and_correct": 17,
+   "n": 24,
+   "null_events": 0,
+   "true_period_kept": 19,
+   "unique_period_claimed": 17,
+   "with_3_or_more_events": 19
+  },
+  "injections": [
+   {
+    "P": 96.8324,
+    "claimed": false,
+    "correct": false,
+    "dlnL_best_minus_second": null,
+    "found": null,
+    "n_events": 2,
+    "n_survivors": 0,
+    "true_period_survives": null
+   },
+   {
+    "P": 328.7014,
+    "claimed": false,
+    "correct": false,
+    "dlnL_best_minus_second": null,
+    "found": null,
+    "n_events": 2,
+    "n_survivors": 0,
+    "true_period_survives": null
+   },
+   {
+    "P": 111.7922,
+    "claimed": true,
+    "correct": true,
+    "dlnL_best_minus_second": null,
+    "found": 111.793,
+    "n_events": 5,
+    "n_survivors": 1,
+    "true_period_survives": true
+   },
+   {
+    "P": 48.4008,
+    "claimed": true,
+    "correct": true,
+    "dlnL_best_minus_second": null,
+    "found": 48.401,
+    "n_events": 15,
+    "n_survivors": 1,
+    "true_period_survives": true
+   },
+   {
+    "P": 153.356,
+    "claimed": true,
+    "correct": true,
+    "dlnL_best_minus_second": null,
+    "found": 153.357,
+    "n_events": 6,
+    "n_survivors": 1,
+    "true_period_survives": true
+   },
+   {
+    "P": 38.2829,
+    "claimed": true,
+    "correct": true,
+    "dlnL_best_minus_second": null,
+    "found": 38.283,
+    "n_events": 19,
+    "n_survivors": 1,
+    "true_period_survives": true
+   },
+   {
+    "P": 37.942,
+    "claimed": true,
+    "correct": true,
+    "dlnL_best_minus_second": null,
+    "found": 37.942,
+    "n_events": 21,
+    "n_survivors": 1,
+    "true_period_survives": true
+   },
+   {
+    "P": 180.7994,
+    "claimed": false,
+    "correct": true,
+    "dlnL_best_minus_second": 0.008,
+    "found": 180.799,
+    "n_events": 6,
+    "n_survivors": 2,
+    "true_period_survives": true
+   },
+   {
+    "P": 381.9695,
+    "claimed": false,
+    "correct": true,
+    "dlnL_best_minus_second": 3.361,
+    "found": 381.971,
+    "n_events": 3,
+    "n_survivors": 16,
+    "true_period_survives": true
+   },
+   {
+    "P": 163.209,
+    "claimed": true,
+    "correct": true,
+    "dlnL_best_minus_second": null,
+    "found": 163.209,
+    "n_events": 8,
+    "n_survivors": 1,
+    "true_period_survives": true
+   },
+   {
+    "P": 45.112,
+    "claimed": true,
+    "correct": true,
+    "dlnL_best_minus_second": null,
+    "found": 45.112,
+    "n_events": 19,
+    "n_survivors": 1,
+    "true_period_survives": true
+   },
+   {
+    "P": 117.9011,
+    "claimed": true,
+    "correct": true,
+    "dlnL_best_minus_second": null,
+    "found": 117.901,
+    "n_events": 7,
+    "n_survivors": 1,
+    "true_period_survives": true
+   },
+   {
+    "P": 49.1014,
+    "claimed": true,
+    "correct": true,
+    "dlnL_best_minus_second": null,
+    "found": 49.101,
+    "n_events": 14,
+    "n_survivors": 1,
+    "true_period_survives": true
+   },
+   {
+    "P": 32.4311,
+    "claimed": true,
+    "correct": true,
+    "dlnL_best_minus_second": null,
+    "found": 32.431,
+    "n_events": 23,
+    "n_survivors": 1,
+    "true_period_survives": true
+   },
+   {
+    "P": 93.9057,
+    "claimed": true,
+    "correct": true,
+    "dlnL_best_minus_second": null,
+    "found": 93.905,
+    "n_events": 6,
+    "n_survivors": 1,
+    "true_period_survives": true
+   },
+   {
+    "P": 115.1076,
+    "claimed": true,
+    "correct": true,
+    "dlnL_best_minus_second": null,
+    "found": 115.108,
+    "n_events": 4,
+    "n_survivors": 1,
+    "true_period_survives": true
+   },
+   {
+    "P": 109.4802,
+    "claimed": true,
+    "correct": true,
+    "dlnL_best_minus_second": null,
+    "found": 109.481,
+    "n_events": 6,
+    "n_survivors": 1,
+    "true_period_survives": true
+   },
+   {
+    "P": 98.082,
+    "claimed": true,
+    "correct": true,
+    "dlnL_best_minus_second": null,
+    "found": 98.083,
+    "n_events": 8,
+    "n_survivors": 1,
+    "true_period_survives": true
+   },
+   {
+    "P": 397.5789,
+    "claimed": false,
+    "correct": false,
+    "dlnL_best_minus_second": null,
+    "found": null,
+    "n_events": 1,
+    "n_survivors": 0,
+    "true_period_survives": null
+   },
+   {
+    "P": 264.4309,
+    "claimed": true,
+    "correct": true,
+    "dlnL_best_minus_second": null,
+    "found": 264.429,
+    "n_events": 5,
+    "n_survivors": 1,
+    "true_period_survives": true
+   },
+   {
+    "P": 67.8873,
+    "claimed": true,
+    "correct": true,
+    "dlnL_best_minus_second": null,
+    "found": 67.887,
+    "n_events": 5,
+    "n_survivors": 1,
+    "true_period_survives": true
+   },
+   {
+    "P": 63.4269,
+    "claimed": true,
+    "correct": true,
+    "dlnL_best_minus_second": null,
+    "found": 63.427,
+    "n_events": 9,
+    "n_survivors": 1,
+    "true_period_survives": true
+   },
+   {
+    "P": 218.3475,
+    "claimed": false,
+    "correct": false,
+    "dlnL_best_minus_second": null,
+    "found": null,
+    "n_events": 2,
+    "n_survivors": 0,
+    "true_period_survives": null
+   },
+   {
+    "P": 268.8289,
+    "claimed": false,
+    "correct": false,
+    "dlnL_best_minus_second": null,
+    "found": null,
+    "n_events": 2,
+    "n_survivors": 0,
+    "true_period_survives": null
+   }
+  ]
+ },
+ "controls": {
+  "C01_input_tamper_rejected": true,
+  "C02_orbit_constant_in_photometry_module_rejected": true,
+  "C03_circular_prior_detected": true,
+  "C04_half_period_survives_only_without_flat_visits": true,
+  "C05_shifted_event_breaks_the_solution": true,
+  "C06_unconverged_chains_rejected": true,
+  "C07_withheld_eclipse_moved_2_d_fails": true,
+  "C08_other_injected_periods_found_and_null_silent": true,
+  "C09_exact_fraction_interval_is_tight": true,
+  "C10_catalogue_row_period_infeasible_for_eclipses": true,
+  "C11_catalogue_row_fails_velocity_test_final_orbit_passes": true,
+  "C12_shuffled_velocities_give_no_orbit": true,
+  "C13_sealed_predictions_untouched": true,
+  "C14_sampler_shear_is_invertible_and_moves_only_q_and_T50": true
+ },
+ "cross_isa_digest": "5166e87925a4640978a4761051f15bcb81869205dd388997645846c6be6282ac",
+ "disclosures": [
+  "The analyst knew the Gaia periods and the v1.1.0 archival-recovery result before writing this code. Phase 1 is independent of Gaia orbits in its inputs and code, not blind in the sense of a new observer.",
+  "The eclipse-detection thresholds come from the v1.1.0 archival-recovery fit, where they were tuned on visits outside the Gaia-predicted windows. Here they are applied to every epoch. With no Gaia-aware baseline the cycle 9 visit measures 0.0986 mag, just under the 0.10 rule, so it is not used to find the period.",
+  "Limits on eclipse length (1.5 d) and radius ratio (0.38 to 0.80) were set by hand.",
+  "An earlier development run sampled nine periods per candidate in the flat-visit test and could reject a true period. This version solves the test exactly over each whole interval. The sampler variable was also changed from b^2 to b, and steps now follow the bend of the grazing-eclipse ridge, because six of the seven leave-one-out fits in that development run had too few effective samples. The prior, uniform in b, and the convergence gate are unchanged.",
+  "Earlier development revisions failed convergence on the quadratic-ephemeris fit and on one main chain stuck at nearly grazing geometry (b above 0.9), where the ridge was drawn inaccurately. The released revision measures the ridge there and starts the chains at spread-out points along it.",
+  "The impact parameter is cut at b = 0.949. The posterior is not zero there, so upper limits on b, radius ratio and derived sizes depend on the cut. Period and timing do not."
+ ],
+ "inputs": {
+  "orbit_tar": "0bcb499639334c171fc59ca9553488ead832788e88f8cbc669a9f99c46536df0",
+  "phot_tar": "89c060ae0997465a3339981ab079f5b5bffe3e41e9ffceb013f307e96c6488b5"
+ },
+ "machine": "x86_64",
+ "mode": "full",
+ "phase1_photometry_only": {
+  "acceptance": [
+   0.241,
+   0.24,
+   0.239,
+   0.233
+  ],
+  "asas3_backward_check": {
+   "fraction_of_points_dimmer_than_0p10": 0.0307,
+   "n": 652,
+   "note": "Single exposures without comparison stars. Supporting only.",
+   "predicted_in_eclipse": [
+    {
+     "k": -22,
+     "observed": 0.13,
+     "predicted": 0.113,
+     "t": 2453124.8796,
+     "z": 0.46
+    },
+    {
+     "k": -15,
+     "observed": 0.375,
+     "predicted": 0.296,
+     "t": 2454630.8465,
+     "z": 2.13
+    }
+   ],
+   "scatter_mag": 0.0371
+  },
+  "camera_sigma": {
+   "V/ba": 0.00704,
+   "V/be": 0.0089,
+   "g/bA": 0.00717,
+   "g/bE": 0.0093,
+   "g/bi": 0.01086,
+   "g/bm": 0.01147,
+   "g/bq": 0.0126
+  },
+  "chance_alignment": {
+   "false_alarm_upper95": 0.0015,
+   "rule": "event times drawn from the real visit times; the Gaia transit pair kept",
+   "trials": 2000,
+   "trials_with_a_surviving_period": 0,
+   "trials_with_any_period_before_flat_test": 204
+  },
+  "chi2_in_eclipse": 5.64,
+  "diagnostics": {
+   "P": {
+    "ess_bulk": 19953.0,
+    "ess_tail": 19889.0,
+    "rhat": 1.0001
+   },
+   "T50": {
+    "ess_bulk": 19604.0,
+    "ess_tail": 19364.0,
+    "rhat": 0.9999
+   },
+   "T_mid_k8": {
+    "ess_bulk": 20216.0,
+    "ess_tail": 19281.0,
+    "rhat": 1.0
+   },
+   "b": {
+    "ess_bulk": 19732.0,
+    "ess_tail": 19019.0,
+    "rhat": 1.0001
+   },
+   "q": {
+    "ess_bulk": 19830.0,
+    "ess_tail": 19302.0,
+    "rhat": 1.0
+   }
+  },
+  "eclipse_duty_cycle": 0.00425,
+  "events": [
+   {
+    "D": 0.29533,
+    "cam": "Gaia",
+    "ens": 0.0,
+    "kind": "gaia",
+    "n": 1,
+    "t": 2457857.6105
+   },
+   {
+    "D": 0.1652,
+    "cam": "Gaia",
+    "ens": 0.0,
+    "kind": "gaia",
+    "n": 1,
+    "t": 2457857.78667
+   },
+   {
+    "D": 0.2646,
+    "cam": "g/bi",
+    "ens": 0.00795,
+    "kind": "single",
+    "n": 1,
+    "t": 2458072.54585
+   },
+   {
+    "D": 0.29775,
+    "cam": "g/bi",
+    "ens": -0.00095,
+    "kind": "confirmed",
+    "n": 3,
+    "t": 2458287.82496
+   },
+   {
+    "D": 0.1198,
+    "cam": "g/bE",
+    "ens": -0.0028,
+    "kind": "confirmed",
+    "n": 3,
+    "t": 2458717.7198
+   },
+   {
+    "D": 0.32985,
+    "cam": "g/bE",
+    "ens": 0.00065,
+    "kind": "confirmed",
+    "n": 3,
+    "t": 2460438.84673
+   },
+   {
+    "D": 0.12175,
+    "cam": "g/bi",
+    "ens": 0.0087,
+    "kind": "confirmed",
+    "n": 3,
+    "t": 2461299.57151
+   }
+  ],
+  "gate_pass": true,
+  "in_eclipse_data": {
+   "0": [
+    {
+     "band": "G",
+     "model": 0.295,
+     "observed": 0.2953,
+     "sigma": 0.004,
+     "t": 2457857.6105
+    },
+    {
+     "band": "B",
+     "model": 0.3013,
+     "observed": 0.3035,
+     "sigma": 0.006,
+     "t": 2457857.61083
+    },
+    {
+     "band": "R",
+     "model": 0.2898,
+     "observed": 0.2871,
+     "sigma": 0.006,
+     "t": 2457857.61092
+    },
+    {
+     "band": "G",
+     "model": 0.1659,
+     "observed": 0.1652,
+     "sigma": 0.004,
+     "t": 2457857.78667
+    },
+    {
+     "band": "B",
+     "model": 0.164,
+     "observed": 0.1691,
+     "sigma": 0.006,
+     "t": 2457857.787
+    },
+    {
+     "band": "R",
+     "model": 0.1665,
+     "observed": 0.1634,
+     "sigma": 0.006,
+     "t": 2457857.78709
+    }
+   ],
+   "1": [
+    {
+     "band": "g",
+     "model": 0.2798,
+     "observed": 0.2646,
+     "sigma": 0.0185,
+     "t": 2458072.54585
+    }
+   ],
+   "12": [
+    {
+     "band": "g",
+     "model": 0.3095,
+     "observed": 0.3298,
+     "sigma": 0.0121,
+     "t": 2460438.84673
+    }
+   ],
+   "13": [
+    {
+     "band": "g",
+     "model": 0.0032,
+     "observed": 0.0109,
+     "sigma": 0.0121,
+     "t": 2460653.54262
+    }
+   ],
+   "16": [
+    {
+     "band": "g",
+     "model": 0.1182,
+     "observed": 0.1217,
+     "sigma": 0.0141,
+     "t": 2461299.57151
+    }
+   ],
+   "2": [
+    {
+     "band": "g",
+     "model": 0.3056,
+     "observed": 0.2978,
+     "sigma": 0.0141,
+     "t": 2458287.82496
+    }
+   ],
+   "4": [
+    {
+     "band": "g",
+     "model": 0.1181,
+     "observed": 0.1198,
+     "sigma": 0.0121,
+     "t": 2458717.7198
+    }
+   ],
+   "9": [
+    {
+     "band": "g",
+     "model": 0.0986,
+     "observed": 0.0986,
+     "sigma": 0.0164,
+     "t": 2459793.82747
+    }
+   ]
+  },
+  "leave_one_eclipse_out": [
+   {
+    "P_train": 215.10918,
+    "P_train_sd": 0.00212,
+    "chi2_withheld": 2.8,
+    "depth_tests": [
+     {
+      "band": "G",
+      "observed": 0.2953,
+      "predicted": 0.3026,
+      "predicted_sd": 0.0112,
+      "t": 2457857.6105,
+      "z": -0.61
+     },
+     {
+      "band": "B",
+      "observed": 0.3035,
+      "predicted": 0.3049,
+      "predicted_sd": 0.011,
+      "t": 2457857.6108,
+      "z": -0.11
+     },
+     {
+      "band": "R",
+      "observed": 0.2871,
+      "predicted": 0.3004,
+      "predicted_sd": 0.0121,
+      "t": 2457857.6109,
+      "z": -0.98
+     },
+     {
+      "band": "G",
+      "observed": 0.1652,
+      "predicted": 0.1637,
+      "predicted_sd": 0.0305,
+      "t": 2457857.7867,
+      "z": 0.05
+     },
+     {
+      "band": "B",
+      "observed": 0.1691,
+      "predicted": 0.1615,
+      "predicted_sd": 0.0312,
+      "t": 2457857.787,
+      "z": 0.24
+     },
+     {
+      "band": "R",
+      "observed": 0.1634,
+      "predicted": 0.1648,
+      "predicted_sd": 0.03,
+      "t": 2457857.7871,
+      "z": -0.05
+     }
+    ],
+    "dlnL_best_minus_second": 223.6,
+    "gate": true,
+    "grade": "gaia",
+    "k": 0,
+    "least_ess": 18018.0,
+    "max_abs_z": 0.98,
+    "midpoint_branches": [
+     {
+      "branch": "eclipse mid before the visit",
+      "observed_minus_predicted_h": -0.102,
+      "sigma_h": 0.528,
+      "weight": 1.0,
+      "z": -0.19
+     }
+    ],
+    "n_survivors": 1,
+    "n_training_events": 5,
+    "n_withheld": 9,
+    "predicted_mid_bjd_tdb": 2457857.5536,
+    "predicted_mid_sd_h": 0.461,
+    "survivor_periods": [
+     215.109
+    ],
+    "unique_period_without_it": true,
+    "worst_rhat": 1.0001
+   },
+   {
+    "P_train": 215.1092,
+    "P_train_sd": 0.00081,
+    "chi2_withheld": 4.7,
+    "depth_tests": [
+     {
+      "band": "g",
+      "observed": 0.2646,
+      "predicted": 0.283,
+      "predicted_sd": 0.0143,
+      "t": 2458072.5458,
+      "z": -0.79
+     }
+    ],
+    "dlnL_best_minus_second": 18.1,
+    "gate": true,
+    "grade": "single",
+    "k": 1,
+    "least_ess": 18045.0,
+    "max_abs_z": 0.79,
+    "midpoint_branches": [
+     {
+      "branch": "eclipse mid before the visit",
+      "observed_minus_predicted_h": -5.875,
+      "sigma_h": 0.848,
+      "weight": 0.499,
+      "z": -6.93
+     },
+     {
+      "branch": "eclipse mid after the visit",
+      "observed_minus_predicted_h": 0.292,
+      "sigma_h": 0.876,
+      "weight": 0.501,
+      "z": 0.33
+     }
+    ],
+    "n_survivors": 2,
+    "n_training_events": 6,
+    "n_withheld": 6,
+    "predicted_mid_bjd_tdb": 2458072.6618,
+    "predicted_mid_sd_h": 0.137,
+    "survivor_periods": [
+     215.109,
+     430.219
+    ],
+    "unique_period_without_it": false,
+    "worst_rhat": 1.0003
+   },
+   {
+    "P_train": 215.1091,
+    "P_train_sd": 0.00082,
+    "chi2_withheld": 1.3,
+    "depth_tests": [
+     {
+      "band": "g",
+      "observed": 0.2978,
+      "predicted": 0.3062,
+      "predicted_sd": 0.0054,
+      "t": 2458287.825,
+      "z": -0.56
+     }
+    ],
+    "dlnL_best_minus_second": 370.7,
+    "gate": true,
+    "grade": "confirmed",
+    "k": 2,
+    "least_ess": 18107.0,
+    "max_abs_z": 0.56,
+    "midpoint_branches": [
+     {
+      "branch": "eclipse mid before the visit",
+      "observed_minus_predicted_h": -0.342,
+      "sigma_h": 0.841,
+      "weight": 0.484,
+      "z": -0.41
+     },
+     {
+      "branch": "eclipse mid after the visit",
+      "observed_minus_predicted_h": 2.761,
+      "sigma_h": 0.903,
+      "weight": 0.516,
+      "z": 3.06
+     }
+    ],
+    "n_survivors": 1,
+    "n_training_events": 6,
+    "n_withheld": 7,
+    "predicted_mid_bjd_tdb": 2458287.7724,
+    "predicted_mid_sd_h": 0.127,
+    "survivor_periods": [
+     215.109
+    ],
+    "unique_period_without_it": true,
+    "worst_rhat": 1.0001
+   },
+   {
+    "P_train": 215.10923,
+    "P_train_sd": 0.00081,
+    "chi2_withheld": 5.1,
+    "depth_tests": [
+     {
+      "band": "g",
+      "observed": 0.1198,
+      "predicted": 0.1147,
+      "predicted_sd": 0.0357,
+      "t": 2458717.7198,
+      "z": 0.13
+     }
+    ],
+    "dlnL_best_minus_second": 373.7,
+    "gate": true,
+    "grade": "confirmed",
+    "k": 4,
+    "least_ess": 16491.0,
+    "max_abs_z": 0.13,
+    "midpoint_branches": [
+     {
+      "branch": "eclipse mid after the visit",
+      "observed_minus_predicted_h": -0.084,
+      "sigma_h": 0.57,
+      "weight": 1.0,
+      "z": -0.15
+     }
+    ],
+    "n_survivors": 1,
+    "n_training_events": 6,
+    "n_withheld": 10,
+    "predicted_mid_bjd_tdb": 2458717.9929,
+    "predicted_mid_sd_h": 0.339,
+    "survivor_periods": [
+     215.109
+    ],
+    "unique_period_without_it": true,
+    "worst_rhat": 1.0003
+   },
+   {
+    "P_train": 215.10906,
+    "P_train_sd": 0.00087,
+    "chi2_withheld": 1.2,
+    "depth_tests": [
+     {
+      "band": "g",
+      "observed": 0.0986,
+      "predicted": 0.1002,
+      "predicted_sd": 0.0091,
+      "t": 2459793.8275,
+      "z": -0.09
+     }
+    ],
+    "dlnL_best_minus_second": 373.4,
+    "gate": true,
+    "grade": "below threshold",
+    "k": 9,
+    "least_ess": 17467.0,
+    "max_abs_z": 0.09,
+    "midpoint_branches": [
+     {
+      "branch": "eclipse mid before the visit",
+      "observed_minus_predicted_h": -0.133,
+      "sigma_h": 0.498,
+      "weight": 0.5,
+      "z": -0.27
+     },
+     {
+      "branch": "eclipse mid after the visit",
+      "observed_minus_predicted_h": 14.125,
+      "sigma_h": 0.498,
+      "weight": 0.5,
+      "z": 28.36
+     }
+    ],
+    "n_survivors": 1,
+    "n_training_events": 7,
+    "n_withheld": 7,
+    "predicted_mid_bjd_tdb": 2459793.536,
+    "predicted_mid_sd_h": 0.18,
+    "survivor_periods": [
+     215.109
+    ],
+    "unique_period_without_it": true,
+    "worst_rhat": 1.0002
+   },
+   {
+    "P_train": 215.10893,
+    "P_train_sd": 0.00085,
+    "chi2_withheld": 9.2,
+    "depth_tests": [
+     {
+      "band": "g",
+      "observed": 0.3298,
+      "predicted": 0.3079,
+      "predicted_sd": 0.0046,
+      "t": 2460438.8467,
+      "z": 1.7
+     }
+    ],
+    "dlnL_best_minus_second": 361.8,
+    "gate": true,
+    "grade": "confirmed",
+    "k": 12,
+    "least_ess": 18070.0,
+    "max_abs_z": 1.7,
+    "midpoint_branches": [
+     {
+      "branch": "eclipse mid before the visit",
+      "observed_minus_predicted_h": -1.213,
+      "sigma_h": 0.563,
+      "weight": 0.448,
+      "z": -2.15
+     },
+     {
+      "branch": "eclipse mid after the visit",
+      "observed_minus_predicted_h": 0.255,
+      "sigma_h": 0.606,
+      "weight": 0.552,
+      "z": 0.42
+     }
+    ],
+    "n_survivors": 1,
+    "n_training_events": 6,
+    "n_withheld": 7,
+    "predicted_mid_bjd_tdb": 2460438.8635,
+    "predicted_mid_sd_h": 0.231,
+    "survivor_periods": [
+     215.11
+    ],
+    "unique_period_without_it": true,
+    "worst_rhat": 1.0001
+   },
+   {
+    "P_train": 215.10872,
+    "P_train_sd": 0.00163,
+    "chi2_withheld": 6.8,
+    "depth_tests": [
+     {
+      "band": "g",
+      "observed": 0.1217,
+      "predicted": 0.1157,
+      "predicted_sd": 0.0273,
+      "t": 2461299.5715,
+      "z": 0.2
+     }
+    ],
+    "dlnL_best_minus_second": 357.7,
+    "gate": true,
+    "grade": "confirmed",
+    "k": 16,
+    "least_ess": 17840.0,
+    "max_abs_z": 0.2,
+    "midpoint_branches": [
+     {
+      "branch": "eclipse mid before the visit",
+      "observed_minus_predicted_h": 0.137,
+      "sigma_h": 0.652,
+      "weight": 0.5,
+      "z": 0.21
+     },
+     {
+      "branch": "eclipse mid after the visit",
+      "observed_minus_predicted_h": 13.148,
+      "sigma_h": 0.652,
+      "weight": 0.5,
+      "z": 20.16
+     }
+    ],
+    "n_survivors": 1,
+    "n_training_events": 6,
+    "n_withheld": 7,
+    "predicted_mid_bjd_tdb": 2461299.2948,
+    "predicted_mid_sd_h": 0.543,
+    "survivor_periods": [
+     215.108
+    ],
+    "unique_period_without_it": true,
+    "worst_rhat": 1.0001
+   }
+  ],
+  "leave_one_out_summary": {
+   "chi2": 5.3,
+   "depth_tests": 12,
+   "largest_abs_z": 1.7,
+   "n": 7,
+   "without_a_unique_period_from_events_alone": [
+    1
+   ]
+  },
+  "longest_eclipse_allowed_d": 1.5,
+  "max_abs_resid_in_eclipse_sigma": 1.68,
+  "n_asassn_exposures": 3680,
+  "n_data": 1565,
+  "n_draws": 20000,
+  "n_in_eclipse": 13,
+  "n_visits": 1436,
+  "posterior": {
+   "P": {
+    "mean": 215.10902,
+    "q025": 215.10736,
+    "q16": 215.1082,
+    "q50": 215.10904,
+    "q84": 215.10984,
+    "q975": 215.11055,
+    "sd": 0.00082
+   },
+   "T14": {
+    "mean": 0.91388,
+    "q025": 0.8329,
+    "q16": 0.86244,
+    "q50": 0.91805,
+    "q84": 0.9604,
+    "q975": 0.98703,
+    "sd": 0.04403
+   },
+   "T_mid_k0": {
+    "mean": 2457857.55459,
+    "q025": 2457857.54367,
+    "q16": 2457857.54889,
+    "q50": 2457857.55453,
+    "q84": 2457857.5603,
+    "q975": 2457857.56598,
+    "sd": 0.00571
+   },
+   "T_mid_k8": {
+    "mean": 2459578.42674,
+    "q025": 2459578.41363,
+    "q16": 2459578.42006,
+    "q50": 2459578.42671,
+    "q84": 2459578.43342,
+    "q975": 2459578.43985,
+    "sd": 0.00672
+   },
+   "b": {
+    "mean": 0.44782,
+    "q025": 0.04854,
+    "q16": 0.2542,
+    "q50": 0.46473,
+    "q84": 0.62231,
+    "q975": 0.80827,
+    "sd": 0.18821
+   },
+   "k": {
+    "mean": 0.48681,
+    "q025": 0.45112,
+    "q16": 0.4562,
+    "q50": 0.46956,
+    "q84": 0.5166,
+    "q975": 0.62942,
+    "sd": 0.04551
+   }
+  },
+  "prior": "uniform: P in [10,500] d, T_mid, q, b, T50. No orbit, no cycle numbers.",
+  "sampler": "random-walk Metropolis-Hastings, 4 chains, pure-stdlib Python",
+  "search": {
+   "hypotheses": [
+    {
+     "P_hi": 215.2053,
+     "P_lo": 215.03504,
+     "P_ranges_reaching_it": [
+      [
+       215.09142,
+       215.1351
+      ]
+     ],
+     "cycles": [
+      0,
+      0,
+      1,
+      2,
+      4,
+      12,
+      16
+     ],
+     "dlnL_vs_constant": 7569.4,
+     "least_flat_visits_in_eclipse": 0
+    },
+    {
+     "P_hi": 107.60265,
+     "P_lo": 107.51752,
+     "P_ranges_reaching_it": [
+      [
+       107.55242,
+       107.56407
+      ]
+     ],
+     "cycles": [
+      0,
+      0,
+      2,
+      4,
+      8,
+      24,
+      32
+     ],
+     "dlnL_vs_constant": 7198.2,
+     "least_flat_visits_in_eclipse": 2
+    },
+    {
+     "P_hi": 53.80133,
+     "P_lo": 53.75876,
+     "P_ranges_reaching_it": [
+      [
+       53.77753,
+       53.78031
+      ]
+     ],
+     "cycles": [
+      0,
+      0,
+      4,
+      8,
+      16,
+      48,
+      64
+     ],
+     "dlnL_vs_constant": 6819.0,
+     "least_flat_visits_in_eclipse": 4
+    },
+    {
+     "P_hi": 71.7351,
+     "P_lo": 71.67835,
+     "P_ranges_reaching_it": [
+      [
+       71.70759,
+       71.70809
+      ]
+     ],
+     "cycles": [
+      0,
+      0,
+      3,
+      6,
+      12,
+      36,
+      48
+     ],
+     "dlnL_vs_constant": 6759.6,
+     "least_flat_visits_in_eclipse": 8
+    },
+    {
+     "P_hi": 35.86755,
+     "P_lo": 35.83917,
+     "P_ranges_reaching_it": [
+      [
+       35.8538,
+       35.85404
+      ]
+     ],
+     "cycles": [
+      0,
+      0,
+      6,
+      12,
+      24,
+      72,
+      96
+     ],
+     "dlnL_vs_constant": 6437.8,
+     "least_flat_visits_in_eclipse": 19
+    },
+    {
+     "P_hi": 26.90066,
+     "P_lo": 26.87938,
+     "P_ranges_reaching_it": [
+      [
+       26.88877,
+       26.8893
+      ],
+      [
+       26.88998,
+       26.89015
+      ]
+     ],
+     "cycles": [
+      0,
+      0,
+      8,
+      16,
+      32,
+      96,
+      128
+     ],
+     "dlnL_vs_constant": 6396.7,
+     "least_flat_visits_in_eclipse": 22
+    },
+    {
+     "P_hi": 43.04106,
+     "P_lo": 43.00701,
+     "P_ranges_reaching_it": [
+      [
+       43.02404,
+       43.02432
+      ]
+     ],
+     "cycles": [
+      0,
+      0,
+      5,
+      10,
+      20,
+      60,
+      80
+     ],
+     "dlnL_vs_constant": 6345.8,
+     "least_flat_visits_in_eclipse": 10
+    },
+    {
+     "P_hi": 30.74361,
+     "P_lo": 30.71929,
+     "P_ranges_reaching_it": [
+      [
+       30.73004,
+       30.73041
+      ]
+     ],
+     "cycles": [
+      0,
+      0,
+      7,
+      14,
+      28,
+      84,
+      112
+     ],
+     "dlnL_vs_constant": 5848.5,
+     "least_flat_visits_in_eclipse": 20
+    },
+    {
+     "P_hi": 11.95585,
+     "P_lo": 11.94639,
+     "P_ranges_reaching_it": [
+      [
+       11.95084,
+       11.95089
+      ]
+     ],
+     "cycles": [
+      0,
+      0,
+      18,
+      36,
+      72,
+      216,
+      288
+     ],
+     "dlnL_vs_constant": 5604.0,
+     "least_flat_visits_in_eclipse": 55
+    },
+    {
+     "P_hi": 23.9117,
+     "P_lo": 23.89278,
+     "P_ranges_reaching_it": [
+      [
+       23.90168,
+       23.90181
+      ]
+     ],
+     "cycles": [
+      0,
+      0,
+      9,
+      18,
+      36,
+      108,
+      144
+     ],
+     "dlnL_vs_constant": 5600.6,
+     "least_flat_visits_in_eclipse": 24
+    },
+    {
+     "P_hi": 17.93378,
+     "P_lo": 17.91959,
+     "P_ranges_reaching_it": [
+      [
+       17.9261,
+       17.9262
+      ],
+      [
+       17.9269,
+       17.92702
+      ]
+     ],
+     "cycles": [
+      0,
+      0,
+      12,
+      24,
+      48,
+      144,
+      192
+     ],
+     "dlnL_vs_constant": 5445.1,
+     "least_flat_visits_in_eclipse": 29
+    },
+    {
+     "P_hi": 19.56412,
+     "P_lo": 19.54864,
+     "P_ranges_reaching_it": [
+      [
+       19.55612,
+       19.55639
+      ],
+      [
+       19.55656,
+       19.55662
+      ],
+      [
+       19.55758,
+       19.55774
+      ]
+     ],
+     "cycles": [
+      0,
+      0,
+      11,
+      22,
+      44,
+      132,
+      176
+     ],
+     "dlnL_vs_constant": 5278.5,
+     "least_flat_visits_in_eclipse": 35
+    },
+    {
+     "P_hi": 21.52053,
+     "P_lo": 21.5035,
+     "P_ranges_reaching_it": [
+      [
+       21.51278,
+       21.51281
+      ]
+     ],
+     "cycles": [
+      0,
+      0,
+      10,
+      20,
+      40,
+      120,
+      160
+     ],
+     "dlnL_vs_constant": 5068.7,
+     "least_flat_visits_in_eclipse": 26
+    },
+    {
+     "P_hi": 15.37181,
+     "P_lo": 15.35965,
+     "P_ranges_reaching_it": [
+      [
+       15.36502,
+       15.3652
+      ],
+      [
+       15.36525,
+       15.36537
+      ]
+     ],
+     "cycles": [
+      0,
+      0,
+      14,
+      28,
+      56,
+      168,
+      224
+     ],
+     "dlnL_vs_constant": 4870.4,
+     "least_flat_visits_in_eclipse": 38
+    },
+    {
+     "P_hi": 12.65913,
+     "P_lo": 12.64912,
+     "P_ranges_reaching_it": [
+      [
+       12.65361,
+       12.65365
+      ]
+     ],
+     "cycles": [
+      0,
+      0,
+      17,
+      34,
+      68,
+      204,
+      272
+     ],
+     "dlnL_vs_constant": 4836.6,
+     "least_flat_visits_in_eclipse": 58
+    },
+    {
+     "P_hi": 13.45033,
+     "P_lo": 13.43969,
+     "P_ranges_reaching_it": [
+      [
+       13.44459,
+       13.44465
+      ]
+     ],
+     "cycles": [
+      0,
+      0,
+      16,
+      32,
+      64,
+      192,
+      256
+     ],
+     "dlnL_vs_constant": 4829.1,
+     "least_flat_visits_in_eclipse": 60
+    },
+    {
+     "P_hi": 10.76027,
+     "P_lo": 10.75175,
+     "P_ranges_reaching_it": [
+      [
+       10.75551,
+       10.75554
+      ],
+      [
+       10.75558,
+       10.7556
+      ]
+     ],
+     "cycles": [
+      0,
+      0,
+      20,
+      40,
+      80,
+      240,
+      320
+     ],
+     "dlnL_vs_constant": 4808.4,
+     "least_flat_visits_in_eclipse": 60
+    },
+    {
+     "P_hi": 14.34702,
+     "P_lo": 14.33567,
+     "P_ranges_reaching_it": [
+      [
+       14.34162,
+       14.34162
+      ],
+      [
+       14.34165,
+       14.34167
+      ]
+     ],
+     "cycles": [
+      0,
+      0,
+      15,
+      30,
+      60,
+      180,
+      240
+     ],
+     "dlnL_vs_constant": 4760.2,
+     "least_flat_visits_in_eclipse": 44
+    },
+    {
+     "P_hi": 16.55425,
+     "P_lo": 16.54116,
+     "P_ranges_reaching_it": [
+      [
+       16.54713,
+       16.54721
+      ]
+     ],
+     "cycles": [
+      0,
+      0,
+      13,
+      26,
+      52,
+      156,
+      208
+     ],
+     "dlnL_vs_constant": 4406.0,
+     "least_flat_visits_in_eclipse": 41
+    },
+    {
+     "P_hi": 10.24787,
+     "P_lo": 10.23976,
+     "P_ranges_reaching_it": [
+      [
+       10.2434,
+       10.24347
+      ]
+     ],
+     "cycles": [
+      0,
+      0,
+      21,
+      42,
+      84,
+      252,
+      336
+     ],
+     "dlnL_vs_constant": 3607.8,
+     "least_flat_visits_in_eclipse": 76
+    },
+    {
+     "P_hi": 11.32659,
+     "P_lo": 11.31763,
+     "P_ranges_reaching_it": [
+      [
+       11.32166,
+       11.32171
+      ]
+     ],
+     "cycles": [
+      0,
+      0,
+      19,
+      38,
+      76,
+      228,
+      304
+     ],
+     "dlnL_vs_constant": -51.0,
+     "least_flat_visits_in_eclipse": 69
+    }
+   ],
+   "n_events": 7,
+   "n_period_hypotheses": 21,
+   "n_surviving_shape_free": 1
+  },
+  "search_range_d": [
+   10,
+   500
+  ],
+  "variants": {
+   "asassn_only_no_gaia_data_at_all": {
+    "P": {
+     "mean": 215.10919,
+     "q025": 215.10504,
+     "q16": 215.10707,
+     "q50": 215.1092,
+     "q84": 215.11128,
+     "q975": 215.11327,
+     "sd": 0.00209
+    },
+    "best_two": [
+     {
+      "P": 215.108,
+      "cycles": [
+       0,
+       1,
+       3,
+       11,
+       15
+      ],
+      "dlnL": 799.6,
+      "flat": 0
+     },
+     {
+      "P": 107.56,
+      "cycles": [
+       0,
+       2,
+       6,
+       22,
+       30
+      ],
+      "dlnL": 591.5,
+      "flat": 1
+     }
+    ],
+    "diagnostics": {
+     "P": {
+      "ess_bulk": 19251.0,
+      "ess_tail": 19282.0,
+      "rhat": 1.0001
+     },
+     "T50": {
+      "ess_bulk": 19342.0,
+      "ess_tail": 19300.0,
+      "rhat": 1.0
+     },
+     "T_mid_k8": {
+      "ess_bulk": 19544.0,
+      "ess_tail": 19384.0,
+      "rhat": 1.0001
+     },
+     "b": {
+      "ess_bulk": 19182.0,
+      "ess_tail": 19637.0,
+      "rhat": 0.9999
+     },
+     "q": {
+      "ess_bulk": 19125.0,
+      "ess_tail": 19212.0,
+      "rhat": 1.0
+     }
+    },
+    "gate": true,
+    "n_surviving": 1
+   },
+   "limb_darkening_u1+0.1_shift_in_P": 1e-05,
+   "limb_darkening_u1-0.1_shift_in_P": 0.0,
+   "quadratic_ephemeris": {
+    "P_at_k8": {
+     "mean": 215.10901,
+     "q025": 215.10716,
+     "q16": 215.10812,
+     "q50": 215.10905,
+     "q84": 215.10991,
+     "q975": 215.11069,
+     "sd": 0.0009
+    },
+    "Q_d_per_cycle2": {
+     "mean": 3e-05,
+     "q025": -0.00049,
+     "q16": -0.00024,
+     "q50": 2e-05,
+     "q84": 0.0003,
+     "q975": 0.00058,
+     "sd": 0.00027
+    },
+    "Q_over_sd": 0.11,
+    "diagnostics": {
+     "P": {
+      "ess_bulk": 19211.0,
+      "ess_tail": 19652.0,
+      "rhat": 1.0002
+     },
+     "Q": {
+      "ess_bulk": 19382.0,
+      "ess_tail": 19376.0,
+      "rhat": 1.0
+     },
+     "T50": {
+      "ess_bulk": 18283.0,
+      "ess_tail": 19148.0,
+      "rhat": 1.0001
+     },
+     "T_mid_k8": {
+      "ess_bulk": 19275.0,
+      "ess_tail": 19526.0,
+      "rhat": 1.0001
+     },
+     "b": {
+      "ess_bulk": 18211.0,
+      "ess_tail": 19321.0,
+      "rhat": 1.0002
+     },
+     "q": {
+      "ess_bulk": 17830.0,
+      "ess_tail": 19166.0,
+      "rhat": 1.0001
+     }
+    },
+    "gate": true
+   },
+   "without_the_single_exposure_event": {
+    "n_events": 6,
+    "note": "Events alone then allow twice the period; the likelihood of all visits (which contains the k=1 and k=9 visits) separates the two.",
+    "survivors": [
+     {
+      "P": 215.109,
+      "cycles": [
+       0,
+       0,
+       2,
+       4,
+       12,
+       16
+      ],
+      "dlnL": 7569.3
+     },
+     {
+      "P": 430.218,
+      "cycles": [
+       0,
+       0,
+       1,
+       2,
+       6,
+       8
+      ],
+      "dlnL": 7449.7
+     }
+    ]
+   }
+  }
+ },
+ "phase1_sha256_frozen_before_orbit_files_were_opened": "fd1f52ff78db304f92f86839806be99a815abb2b2a4f6133a409e44708650fe2",
+ "priority_status": "Priority is unassessed",
+ "python": "3.14.4",
+ "release": "gaia-tess-compact-triples-pamsr",
+ "rv_resolution": {
+  "blind_harmonic_scan": {
+   "best_P": 215.081,
+   "best_elsewhere_P": 430.215,
+   "best_elsewhere_chi2": 109.84,
+   "chi2": 33.09,
+   "range_d": [
+    10,
+    500
+   ]
+  },
+  "catalogue_row": {
+   "chi2_best_kepler": 8.43,
+   "chi2_of_final_dr4_orbit_on_same_rvs": 10.82,
+   "chi2_on_the_21_epoch_rvs": 33.13,
+   "eccentricity_offset_sigma": 5.58,
+   "eccentricity_row_vs_final": [
+    0.4904,
+    0.3846,
+    0.019
+   ],
+   "esa_removal_flag": 2,
+   "meaning": "ESA documents that P, t_periastron, e, inclination and omega in this table are copied from a preliminary astrometric orbit; only K and gamma were fitted to spectra. It is not a velocity period.",
+   "on_esa_exclusion_list": true,
+   "predicted_2017_conjunction_minus_eclipse_d": -4.214,
+   "source": "gaiadr4.rvs_two_body_orbit"
+  },
+  "eclipse_minus_rv_period_sigma": -0.296,
+  "half_period_chi2": 607.7,
+  "hypotheses": {
+   "a_companion_light": {
+    "double_lined_epoch_table_rows": 0,
+    "flagged_double_lined_by_gaia": false,
+    "tests": {
+     "flux_ratio_0.041": {
+      "chi2": 8.42,
+      "largest_rv_bias_km_s": 1.89,
+      "period_shift_d": -0.0121
+     },
+     "flux_ratio_0.207": {
+      "chi2": 8.42,
+      "largest_rv_bias_km_s": 8.15,
+      "period_shift_d": -0.0398
+     }
+    },
+    "verdict": "excluded as the cause: even five times the upper-limit flux ratio moves the period by far less than 0.74 d"
+   },
+   "b_inner_binary": {
+    "amplitude_km_s": 1.11,
+    "best_inner_P": 25.473,
+    "delta_chi2": 4.14,
+    "dof": 15,
+    "frequency_offset_in_resolution_elements": 0.0295,
+    "n_permutations": 200,
+    "outer_period_range_over_inner_periods": [
+     214.999,
+     215.488
+    ],
+    "outer_period_with_best_inner": 215.242,
+    "permutation_p": 0.552,
+    "residual_chi2": 8.43,
+    "verdict": "no evidence for one, and none is needed; 214.374 and 215.110 d are the same periodogram peak, so they are not sampling aliases"
+   },
+   "c_apsidal_motion": {
+    "general_relativity_deg_per_cycle": 2e-05,
+    "implied_departure_from_linear_ephemeris_h": 0.75,
+    "needed_deg_per_cycle": -0.6116,
+    "quadratic_term_from_eclipses": {
+     "mean": 3e-05,
+     "q025": -0.00049,
+     "q16": -0.00024,
+     "q50": 2e-05,
+     "q84": 0.0003,
+     "q975": 0.00058,
+     "sd": 0.00027
+    },
+    "quadratic_term_needed_d_per_cycle2": 0.00071,
+    "verdict": "disfavoured, not needed: it would take at least 2.5 sigma more curvature than the eclipses show and is far above the general-relativity rate"
+   },
+   "d_single_epochs": {
+    "P_max": 215.369,
+    "P_min": 214.737,
+    "leave_one_out": [
+     {
+      "P": 215.356,
+      "dropped": 2456981.39,
+      "err": 0.475
+     },
+     {
+      "P": 215.264,
+      "dropped": 2457172.599,
+      "err": 0.445
+     },
+     {
+      "P": 215.286,
+      "dropped": 2457195.176,
+      "err": 0.464
+     },
+     {
+      "P": 215.369,
+      "dropped": 2457329.949,
+      "err": 0.808
+     },
+     {
+      "P": 215.184,
+      "dropped": 2457379.354,
+      "err": 0.441
+     },
+     {
+      "P": 215.225,
+      "dropped": 2457518.232,
+      "err": 0.427
+     },
+     {
+      "P": 215.177,
+      "dropped": 2457569.149,
+      "err": 0.45
+     },
+     {
+      "P": 215.235,
+      "dropped": 2457705.422,
+      "err": 0.443
+     },
+     {
+      "P": 215.237,
+      "dropped": 2457741.216,
+      "err": 0.441
+     },
+     {
+      "P": 215.237,
+      "dropped": 2457857.611,
+      "err": 0.441
+     },
+     {
+      "P": 215.231,
+      "dropped": 2457894.266,
+      "err": 0.441
+     },
+     {
+      "P": 215.133,
+      "dropped": 2458031.796,
+      "err": 0.44
+     },
+     {
+      "P": 215.263,
+      "dropped": 2458031.87,
+      "err": 0.447
+     },
+     {
+      "P": 215.247,
+      "dropped": 2458047.374,
+      "err": 0.443
+     },
+     {
+      "P": 215.229,
+      "dropped": 2458218.575,
+      "err": 0.44
+     },
+     {
+      "P": 215.233,
+      "dropped": 2458238.329,
+      "err": 0.452
+     },
+     {
+      "P": 215.255,
+      "dropped": 2458270.315,
+      "err": 0.444
+     },
+     {
+      "P": 215.225,
+      "dropped": 2458593.372,
+      "err": 0.436
+     },
+     {
+      "P": 215.264,
+      "dropped": 2458646.115,
+      "err": 0.471
+     },
+     {
+      "P": 215.35,
+      "dropped": 2458780.28,
+      "err": 0.475
+     },
+     {
+      "P": 214.737,
+      "dropped": 2458830.855,
+      "err": 0.769
+     }
+    ],
+    "verdict": "no single velocity produces the catalogue period"
+   }
+  },
+  "kepler_19_used_by_gaia": {
+   "K": 16.296,
+   "P": 215.2308,
+   "P_err": 0.441,
+   "T_conj_bjd_tdb": 2457861.917,
+   "T_conj_err": 6.31,
+   "chi2": 8.237,
+   "e": 0.3872,
+   "gamma": -7.412,
+   "omega_deg": 282.78
+  },
+  "kepler_P_fixed_to_catalogue_row": {
+   "K": 16.177,
+   "P": 214.374,
+   "P_err": 0.0,
+   "T_conj_bjd_tdb": 2457861.555,
+   "T_conj_err": 6.163,
+   "chi2": 12.841,
+   "e": 0.3907,
+   "gamma": -7.445,
+   "omega_deg": 283.12
+  },
+  "kepler_P_fixed_to_eclipse": {
+   "K": 16.297,
+   "P": 215.109,
+   "P_err": 0.0,
+   "T_conj_bjd_tdb": 2457861.659,
+   "T_conj_err": 5.964,
+   "chi2": 8.515,
+   "e": 0.3858,
+   "gamma": -7.447,
+   "omega_deg": 283.07
+  },
+  "kepler_all21": {
+   "K": 16.31,
+   "P": 215.2369,
+   "P_err": 0.4408,
+   "T_conj_bjd_tdb": 2457861.434,
+   "T_conj_err": 5.972,
+   "chi2": 8.425,
+   "e": 0.3848,
+   "gamma": -7.458,
+   "omega_deg": 283.46
+  },
+  "n_epochs": 21,
+  "posterior": {
+   "P": {
+    "mean": 215.2347,
+    "q025": 214.4273,
+    "q16": 214.8128,
+    "q50": 215.2273,
+    "q84": 215.6577,
+    "q975": 216.0917,
+    "sd": 0.4242
+   },
+   "T_conj": {
+    "mean": 2457861.404,
+    "q025": 2457851.149,
+    "q16": 2457855.962,
+    "q50": 2457861.201,
+    "q84": 2457866.874,
+    "q975": 2457872.62,
+    "sd": 5.483
+   },
+   "diagnostics": {
+    "K": {
+     "ess_bulk": 18464.0,
+     "ess_tail": 21604.0,
+     "rhat": 1.0002
+    },
+    "P": {
+     "ess_bulk": 19703.0,
+     "ess_tail": 22622.0,
+     "rhat": 1.0002
+    },
+    "T_conj": {
+     "ess_bulk": 19472.0,
+     "ess_tail": 20988.0,
+     "rhat": 1.0001
+    },
+    "gamma": {
+     "ess_bulk": 20729.0,
+     "ess_tail": 22503.0,
+     "rhat": 0.9999
+    },
+    "h": {
+     "ess_bulk": 19373.0,
+     "ess_tail": 21493.0,
+     "rhat": 1.0002
+    },
+    "k": {
+     "ess_bulk": 19001.0,
+     "ess_tail": 21315.0,
+     "rhat": 1.0
+    }
+   },
+   "gate": true
+  },
+  "rave_2006_check": {
+   "err": 0.93,
+   "note": "1 km/s added for the zero-point difference. Weak test.",
+   "predicted_from_gaia_rvs_and_eclipse_period": 9.89,
+   "predicted_sd": 1.0,
+   "rv": 7.52,
+   "z": -1.4
+  },
+  "rv_conjunction_minus_eclipse_mid_d": 3.85,
+  "rv_conjunction_minus_eclipse_mid_sigma": 0.702,
+  "twin_eclipse_alternative": {
+   "P": 430.218,
+   "chi2": 484.3,
+   "note": "Photometry alone fixes the interval between eclipses. A twin system with two equal eclipses per orbit would have twice the period; the velocities exclude it."
+  }
+ },
+ "schema": "tic206461624_zeroprior_recovery_v1_1_1",
+ "spectroscopy_archives": [
+  {
+   "http": 200,
+   "name": "eso_obscore",
+   "spectra": 0,
+   "status": "ok"
+  },
+  {
+   "http": 200,
+   "name": "eso_raw",
+   "spectra": 0,
+   "status": "ok"
+  },
+  {
+   "http": 200,
+   "name": "rave_dr6",
+   "spectra": 1,
+   "status": "ok"
+  },
+  {
+   "http": 200,
+   "name": "galah_dr3",
+   "spectra": 0,
+   "status": "ok"
+  },
+  {
+   "http": 200,
+   "name": "apogee_dr17",
+   "spectra": 0,
+   "status": "ok"
+  },
+  {
+   "http": 200,
+   "name": "lamost_dr7",
+   "spectra": 0,
+   "status": "ok"
+  },
+  {
+   "http": 200,
+   "name": "hermes_galah_dr4",
+   "spectra": null,
+   "status": "query failed, unknown"
+  }
+ ],
+ "status": "COMPLETE",
+ "v2_prediction_check": {
+  "difference_min": -14.5,
+  "note": "V2 is not changed or replaced. This shows the Gaia prior in the earlier fit did not drive it.",
+  "v2_mid_2027": 2461514.418,
+  "v2_sha256": "5de44c3c6519db0b44ecf95432ad25a8a65a8aaecccde6fbbe86b86874e2a42b",
+  "v2_sigma_d": 0.016,
+  "zero_prior_mid_2027": 2461514.4079,
+  "zero_prior_sd": 0.0127
+ },
+ "verdict": "PASS",
+ "visuals_sha256": {
+  "fig1_period_search.svg": "124a607110a15adb41afcc2ac793a1ed84a02e1b96365fa819e5ede1fd3f9aa6",
+  "fig2_folded_zero_prior.svg": "70c801df7d49624ce3932a3554692b70c59a3a6445b66ee0806eb7b58ff27236",
+  "fig3_leave_one_out.svg": "0c3d8a1a7bbdb86e18cfe38890e9843f1ab7b8adc60d67c07f61f00e0db1ab5e",
+  "fig4_velocities.svg": "ff70631da793092c4f02e1958d86452641ec0f673bdac66b6575d639e5b16a84",
+  "fig5_periods.svg": "60b7b679e857b2c5dc6aade124d927a4f573877586c58af7e5ad5d310c45a7b1",
+  "report.html": "54ba54bde5b96a1621d778871898231630fe46d19adbd322c1ba6859e4eafefe"
+ },
+ "wall_s": 628.0
+}

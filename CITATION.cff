@@ -2,9 +2,9 @@ cff-version: 1.2.0
 message: "If you use this paper, code or data, please cite it as below, together with the Gaia DR3 and TESS data releases and the prior work credited in the paper."
 type: software
 title: "Real-Sky ESA Gaia DR3 and NASA TESS Disambiguation of Unstudied Compact Hierarchical Triples with Minimum-Epoch Adaptive Follow-Up Scheduling"
-version: "1.1.0"
-doi: "10.5281/zenodo.25527535"
-date-released: "2026-12-22"
+version: "1.1.1"
+doi: "10.5281/zenodo.25548630"
+date-released: "2026-12-23"
 license: Apache-2.0
 repository-code: "https://github.com/Keven-Crick/gaia-tess-compact-triples-pamsr"
 authors:
@@ -15,8 +15,11 @@ authors:
     affiliation: "Independent Researcher"
 identifiers:
   - type: doi
+    value: "10.5281/zenodo.25548630"
+    description: "Version DOI (1.1.1)"
+  - type: doi
     value: "10.5281/zenodo.25527535"
-    description: "Version DOI (1.1.0)"
+    description: "Version DOI (1.1.0, superseded by 1.1.1)"
   - type: doi
     value: "10.5281/zenodo.25516459"
     description: "Version DOI (1.0.2, superseded by 1.1.0)"
@@ -117,3 +120,14 @@ references:
         given-names: "B. Scott"
     doi: "10.1086/655938"
     year: 2010
+  - type: article
+    title: "Gaia Data Release 4: Spectroscopic characterisation of astrometric binaries via a line integral analysis of Gaia RVS spectra"
+    authors:
+      - family-names: "Bashi"
+        given-names: "D."
+      - family-names: "Mazeh"
+        given-names: "T."
+      - family-names: "Faigler"
+        given-names: "S."
+    url: "https://arxiv.org/abs/2612.02782"
+    year: 2026

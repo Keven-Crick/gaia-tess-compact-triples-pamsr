@@ -1,14 +1,16 @@
 {
  "release": "gaia-tess-compact-triples-pamsr",
- "version": "1.1.0",
- "date": "2026-12-21",
- "doi": "10.5281/zenodo.25527535",
+ "version": "1.1.1",
+ "date": "2026-12-23",
+ "doi": "10.5281/zenodo.25548630",
  "concept_doi": "10.5281/zenodo.25496926",
- "scope_note": "Archived results of two independent full-mode runs of each analysis script, one on an x86_64 host and one on an aarch64 host, under python3 -B -u -E -s -S against byte-pinned input tarballs. Both architectures produced the same cross-ISA digest for each script. The public scripts in src/ differ from the executed scripts only in comments, docstrings, report and figure titles, three result-key names, the schema and package strings, default input file names, and two renamed identifiers; their abstract syntax trees are identical once string constants are blanked and the two identifiers are mapped. public_cross_isa_digest is the digest the public scripts compute from the distributed result files; it was derived from the archived outputs, not from a fresh run. Priority is unassessed.",
+ "scope_note": "Archived results of two independent full-mode runs of each of the five analysis packages, one on an x86_64 host and one on an aarch64 host, under python3 -B -u -E -s -S against byte-pinned input tarballs. Both architectures produced the same cross-ISA digest for every package. The public scripts in src/ differ from the executed scripts only in comments, docstrings, report and figure titles, metadata key names, schema/package strings, default work/input file names, and two renamed identifiers; their abstract syntax trees are identical once string constants are blanked and those metadata keys/identifiers are mapped. public_cross_isa_digest is the digest the public scripts compute from the distributed result files; it was derived from the archived outputs, not from a fresh run. Priority is unassessed.",
  "input_tarball_sha256": {
   "tess-lightcurves-20261221.tar": "82d0db13b2fb2464b3b02cbb4ba7cd0e153b4eff633bece32b513924ca9e19f6",
   "archival-epochs.tar": "2cebfa67c390b88e5f2791a0d70977f67d8accb73df2d99087f2167349ac0f37",
-  "gaia-catalogs-20261221.tar": "7630ca0dfbd2cbe121d77898e321eee43eef426bd8f5391e3eb744b0a31e42c6"
+  "gaia-catalogs-20261221.tar": "7630ca0dfbd2cbe121d77898e321eee43eef426bd8f5391e3eb744b0a31e42c6",
+  "tic206461624-archival.tar": "89c060ae0997465a3339981ab079f5b5bffe3e41e9ffceb013f307e96c6488b5",
+  "tic206461624-orbit-inputs.tar": "0bcb499639334c171fc59ca9553488ead832788e88f8cbc669a9f99c46536df0"
  },
  "preregistered_prediction": {
   "file": "data/PRE_REGISTERED_PREDICTION_TIC206461624.json",
@@ -144,6 +146,35 @@
      "wall_s": 110.2,
      "executed_cross_isa_digest": "daac52ff2ae45306d1b47033fa30126c9d52c06ecfc81da2bee95758d8720448",
      "executed_result_sha256": "6e7c8e87a969540de1a73307f5568d61a2752aa24b1d877d9059ebb786c8b0fd"
+    }
+   }
+  },
+  {
+   "package": "zeroprior_recovery",
+   "public_script": "src/zeroprior_recovery/run_zeroprior.py",
+   "public_script_sha256": "e3025f2bd0264e8fa1f5db2ccc7a078ac74a20375997b3d02343097efdd8875c",
+   "executed_script_sha256": "c3edfe65ae9b6e6d3d94da494f975c2cbeeb22de09fe98978b20f2dea86d48b8",
+   "distributed_result": "data/results/tic206461624_zeroprior_x86_64.json",
+   "public_cross_isa_digest": "599911e62e059fe3cfc84b7b96ecaa12b6a70b73879b404dd0bdaf059cc45e6d",
+   "phase1_sha256_frozen_before_orbit_files_were_opened": "fd1f52ff78db304f92f86839806be99a815abb2b2a4f6133a409e44708650fe2",
+   "runs": {
+    "x86_64": {
+     "exit_code": 0,
+     "status": "COMPLETE",
+     "verdict": "PASS",
+     "python_version": "3.14.4",
+     "wall_s": 628.0,
+     "executed_cross_isa_digest": "5166e87925a4640978a4761051f15bcb81869205dd388997645846c6be6282ac",
+     "executed_result_sha256": "5c9dad1c8d425c6b293fad7331dae42f753ce0c5341c122576b54236fb1d66c6"
+    },
+    "aarch64": {
+     "exit_code": 0,
+     "status": "COMPLETE",
+     "verdict": "PASS",
+     "python_version": "3.14.4",
+     "wall_s": 623.2,
+     "executed_cross_isa_digest": "5166e87925a4640978a4761051f15bcb81869205dd388997645846c6be6282ac",
+     "executed_result_sha256": "38deed4b951c675182c6fa4e4f5e2562a5f9c07c934b4eb4f9d133b00b243822"
     }
    }
   }

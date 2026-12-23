@@ -1,5 +1,5 @@
 {
- "version": "1.1.0",
+ "version": "1.1.1",
  "values": [
   {
    "id": "p331_tess_period_d",
@@ -524,6 +524,114 @@
    "file": "data/results/tic206461624_archival_recovery_x86_64.json",
    "pointer": "/V2/sha256",
    "value": "5de44c3c6519db0b44ecf95432ad25a8a65a8aaecccde6fbbe86b86874e2a42b"
+  },
+  {
+   "id": "zp_n_hypotheses",
+   "file": "data/results/tic206461624_zeroprior_x86_64.json",
+   "pointer": "/phase1_photometry_only/search/n_period_hypotheses",
+   "value": 21
+  },
+  {
+   "id": "zp_n_surviving",
+   "file": "data/results/tic206461624_zeroprior_x86_64.json",
+   "pointer": "/phase1_photometry_only/search/n_surviving_shape_free",
+   "value": 1
+  },
+  {
+   "id": "zp_P_mean_d",
+   "file": "data/results/tic206461624_zeroprior_x86_64.json",
+   "pointer": "/phase1_photometry_only/posterior/P/mean",
+   "value": 215.10902
+  },
+  {
+   "id": "zp_P_sd_d",
+   "file": "data/results/tic206461624_zeroprior_x86_64.json",
+   "pointer": "/phase1_photometry_only/posterior/P/sd",
+   "value": 0.00082
+  },
+  {
+   "id": "zp_asassn_only_P_d",
+   "file": "data/results/tic206461624_zeroprior_x86_64.json",
+   "pointer": "/phase1_photometry_only/variants/asassn_only_no_gaia_data_at_all/P/mean",
+   "value": 215.10919
+  },
+  {
+   "id": "zp_asassn_only_P_sd_d",
+   "file": "data/results/tic206461624_zeroprior_x86_64.json",
+   "pointer": "/phase1_photometry_only/variants/asassn_only_no_gaia_data_at_all/P/sd",
+   "value": 0.00209
+  },
+  {
+   "id": "zp_dr4_combined_sigma",
+   "file": "data/results/tic206461624_zeroprior_x86_64.json",
+   "pointer": "/comparison/gaia_dr4_combined/tension_sigma",
+   "value": 0.041
+  },
+  {
+   "id": "zp_dr3_sigma",
+   "file": "data/results/tic206461624_zeroprior_x86_64.json",
+   "pointer": "/comparison/gaia_dr3/tension_sigma",
+   "value": 0.759
+  },
+  {
+   "id": "zp_chance_surviving",
+   "file": "data/results/tic206461624_zeroprior_x86_64.json",
+   "pointer": "/phase1_photometry_only/chance_alignment/trials_with_a_surviving_period",
+   "value": 0
+  },
+  {
+   "id": "zp_inj_claimed_correct",
+   "file": "data/results/tic206461624_zeroprior_x86_64.json",
+   "pointer": "/control_details/injection_summary/claimed_and_correct",
+   "value": 17
+  },
+  {
+   "id": "zp_loeo_max_abs_z",
+   "file": "data/results/tic206461624_zeroprior_x86_64.json",
+   "pointer": "/phase1_photometry_only/leave_one_out_summary/largest_abs_z",
+   "value": 1.7
+  },
+  {
+   "id": "zp_v2_diff_min",
+   "file": "data/results/tic206461624_zeroprior_x86_64.json",
+   "pointer": "/v2_prediction_check/difference_min",
+   "value": -14.5
+  },
+  {
+   "id": "zp_rv_esa_removal_flag",
+   "file": "data/results/tic206461624_zeroprior_x86_64.json",
+   "pointer": "/rv_resolution/catalogue_row/esa_removal_flag",
+   "value": 2
+  },
+  {
+   "id": "zp_rv_cat_chi2",
+   "file": "data/results/tic206461624_zeroprior_x86_64.json",
+   "pointer": "/rv_resolution/catalogue_row/chi2_on_the_21_epoch_rvs",
+   "value": 33.13
+  },
+  {
+   "id": "zp_rv_kepler_chi2",
+   "file": "data/results/tic206461624_zeroprior_x86_64.json",
+   "pointer": "/rv_resolution/kepler_all21/chi2",
+   "value": 8.425
+  },
+  {
+   "id": "zp_rv_post_P_d",
+   "file": "data/results/tic206461624_zeroprior_x86_64.json",
+   "pointer": "/rv_resolution/posterior/P/mean",
+   "value": 215.2347
+  },
+  {
+   "id": "zp_rv_post_P_sd_d",
+   "file": "data/results/tic206461624_zeroprior_x86_64.json",
+   "pointer": "/rv_resolution/posterior/P/sd",
+   "value": 0.4242
+  },
+  {
+   "id": "zp_rv_eclipse_sigma",
+   "file": "data/results/tic206461624_zeroprior_x86_64.json",
+   "pointer": "/rv_resolution/eclipse_minus_rv_period_sigma",
+   "value": -0.296
   }
  ]
 }

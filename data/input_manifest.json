@@ -27,6 +27,21 @@
    "used_by": [
     "src/followup_scheduler.py (in_cat)"
    ]
+  },
+  "tic206461624-archival.tar": {
+   "sha256": "89c060ae0997465a3339981ab079f5b5bffe3e41e9ffceb013f307e96c6488b5",
+   "members": "ASAS-SN Sky Patrol v3 target & 5 comparison-star light curves, Gaia DR4 epoch photometry, ASAS-3 archival photometry, Gaia DR4 NSS/RVS orbit rows, and sealed V1 prediction",
+   "used_by": [
+    "src/archival_recovery/run_recovery.py (in_tar)",
+    "src/zeroprior_recovery/run_zeroprior.py (phot_tar)"
+   ]
+  },
+  "tic206461624-orbit-inputs.tar": {
+   "sha256": "0bcb499639334c171fc59ca9553488ead832788e88f8cbc669a9f99c46536df0",
+   "members": "Gaia DR4 EPOCH_PARAMETERS_RVS_SINGLE.csv (21 epoch radial velocities), EPOCH_FLAGS_NSS.csv, ESA_KNOWN_ISSUE_LIA.csv (2026-12-02 exclusion list), and archival spectroscopy query snapshots",
+   "used_by": [
+    "src/zeroprior_recovery/run_zeroprior.py (orbit_tar; unpacked only after Phase 1 photometry digest is frozen)"
+   ]
   }
  },
  "member_sha256_as_analysed": {
